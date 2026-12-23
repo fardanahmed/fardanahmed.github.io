@@ -1,0 +1,64 @@
+---
+interface Props { slug: string; home?: boolean }
+const { slug, home } = Astro.props;
+---
+
+{slug === 'clinical-lab-portal' && (
+  <div class="try" data-scan>
+    <p>One field below was read wrong. Compare it with the handwriting and pick it.</p>
+    <div class="scan">
+      <div class="hand" role="img" aria-label="Handwritten form: Sara Malik, blood sample, 14 March">
+        <p>Sara Malik</p><p>Blood sample</p><p>14 March</p>
+      </div>
+      <ul>
+        <li><button type="button"><b>Patient</b><span>Sara Malik</span></button></li>
+        <li><button type="button"><b>Sample</b><span>Blood sample</span></button></li>
+        <li><button type="button" data-fix="14 March"><b>Date</b><span>19 March</span></button></li>
+      </ul>
+    </div>
+    <p class="say" role="status">The patient is made up.</p>
+  </div>
+)}
+
+{slug === 'client-reporting-engine' && (
+  <div class="try" data-feed>
+    <p>Untick a source and see what the report prints.</p>
+    <table class="feed">
+      <caption class="sr-only">Sample monthly report with made-up numbers</caption>
+      <tbody>
+        <tr><th scope="row"><label><input type="checkbox" value="Google Analytics" checked />Website visits</label></th><td>4,210</td></tr>
+        <tr><th scope="row"><label><input type="checkbox" value="Google Ads" checked />Ad clicks</label></th><td>386</td></tr>
+        <tr><th scope="row"><label><input type="checkbox" value="Search Console" checked />Search clicks</label></th><td>1,094</td></tr>
+        <tr><th scope="row"><label><input type="checkbox" value="Meta" checked />Social reach</label></th><td>12,870</td></tr>
+      </tbody>
+    </table>
+    <p class="say">The numbers are made up.</p>
+  </div>
+)}
+
+{slug === 'time-off-service' && (
+  <div class="try">
+    {home ? (
+      <>
+        <p>Your requests from the form at the top:</p>
+        <ul class="log" id="log"><li>Nothing sent yet.</li></ul>
+      </>
+    ) : (
+      <>
+        <p>The form on the home page follows the same rules. Switch the HR system off there and send a request.</p>
+        <p style="margin-top:1.25rem"><a class="btn dark" href={`${import.meta.env.BASE_URL}#ask`}>Try to break it</a></p>
+      </>
+    )}
+  </div>
+)}
+
+{slug === 'nexushq' && (
+  <div class="try" data-race>
+    <p>Watch both home pages load, in real time.</p>
+    <div class="race run">
+      <div>Before, 3.6 seconds<div class="lane" style="--t:3.6s"><i></i></div></div>
+      <div>After, 1.65 seconds<div class="lane" style="--t:1.65s"><i></i></div></div>
+    </div>
+    <button class="btn dark" type="button">Load them again</button>
+  </div>
+)}

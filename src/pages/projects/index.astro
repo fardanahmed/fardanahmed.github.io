@@ -1,79 +1,31 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Row from '../../components/Row.astro';
+import Contact from '../../components/Contact.astro';
+import { projects, smaller } from '../../data/projects';
 ---
 
 <Base
-  title="Projects | Fardan Ahmed Khan"
-  description="A clinical-lab OCR portal, a client-reporting engine, NexusHQ, a NestJS time-off service and a security audit, each with what I built and the result."
+  title="Projects by Fardan Ahmed Khan, software engineer"
+  description="A clinical-lab OCR portal, a client-reporting engine, a NestJS leave service and a site that loads in half the time. What I built and how I checked it."
 >
-  <h1 class="text-section">Projects</h1>
-
-  <article class="mt-10">
-    <h2 class="text-title">Clinical-lab portal, Averywell</h2>
-    <p class="mt-2">Turns handwritten doctors' order forms into checked patient records for a diagnostics lab.</p>
-    <Row label="What I built">
-      <p>Form intake with OCR: each scan sits beside the extracted fields, so staff can check every record before it is saved.</p>
-      <p>Sign-in with admin, staff and viewer roles and an audit log, so every change is traceable.</p>
-      <p>Patient and case lists, lab-result upload from Excel, search and a dashboard.</p>
-    </Row>
-    <Row label="Result"><p>Sole developer. It runs on a staging server and is not in daily use yet. An accessibility scan of seven pages finds no problems since the November 2026 update. 26 automated tests.</p></Row>
-    <Row label="Stack"><p>Next.js, React, TypeScript; Express, Prisma, PostgreSQL; Azure Document Intelligence OCR.</p></Row>
-  </article>
-
-  <article class="mt-12">
-    <h2 class="text-title">Client-reporting engine</h2>
-    <p class="mt-2">Monthly performance reports for a hospitality marketing agency's hotel clients.</p>
-    <Row label="What I built">
-      <p>Hotel revenue exports and six marketing data sources combined into one monthly report per client, as a PDF.</p>
-      <p>Every missing figure is labelled with its reason, so a blank is never read as a real number.</p>
-    </Row>
-    <Row label="Result"><p>41 tests check the figures against known-good numbers.</p></Row>
-    <Row label="Stack"><p>TypeScript, Node.js, Next.js, Vitest; GA4, Google Ads, Meta and Search Console APIs.</p></Row>
-    <Row label="Link"><p>None. Client work.</p></Row>
-  </article>
-
-  <article class="mt-12">
-    <h2 class="text-title">NexusHQ</h2>
-    <p class="mt-2">Marketing site and API for a coaching-practice product idea.</p>
-    <Row label="Result">
-      <p>Home page load cut from 3.6 s to 1.65 s on a slow connection.</p>
-      <p>Every problem an accessibility scan found on six pages is fixed. 13 end-to-end tests run on every change.</p>
-      <p>REST API with sign-in, input checks and rate limits on public forms, covered by 11 tests.</p>
-    </Row>
-    <Row label="Stack"><p>Astro, React, Tailwind, TypeScript; Express, MongoDB; Playwright.</p></Row>
-    <Row label="Link">
-      <p><a href="https://github.com/fardanahmed/nexushq">github.com/fardanahmed/nexushq</a></p>
-      <p><a href="https://github.com/fardanahmed/nexushq-backend">github.com/fardanahmed/nexushq-backend</a></p>
-    </Row>
-  </article>
-
-  <article class="mt-12">
-    <h2 class="text-title">Time-Off microservice</h2>
-    <p class="mt-2">Leave-request service that stays correct while the HR system it depends on is down.</p>
-    <Row label="What I built">
-      <p>The leave-request flow, with balances checked against the HR system before approval.</p>
-      <p>If the HR system is down, the request is saved as an error and nothing is approved. A nightly job refreshes the balances.</p>
-    </Row>
-    <Row label="Result"><p>Design document first, then 23 tests against a mock HR system.</p></Row>
-    <Row label="Stack"><p>NestJS, TypeORM, SQLite, Jest.</p></Row>
-    <Row label="Link"><p><a href="https://github.com/fardanahmed/time-off-service">github.com/fardanahmed/time-off-service</a></p></Row>
-  </article>
-
-  <article class="mt-12">
-    <h2 class="text-title">Security audit, ReliablyME</h2>
-    <p class="mt-2">Cloud and code security review for a start-up before its move to Azure.</p>
-    <Row label="What I did">
-      <p>Audited the Azure account and 56 GitHub repositories. The findings stay with the company.</p>
-    </Row>
-    <Row label="Result"><p>Reports for the team; branch protection and dependency alerts on the main app; a plan to move 8+ servers to Azure.</p></Row>
-    <Row label="Link"><p>None. Client work.</p></Row>
-  </article>
-
-  <article class="mt-12">
-    <h2 class="text-title">PBAC</h2>
-    <p class="mt-2">Small expense-approval app. Only people with the approver permission can approve or reject. 6 tests.</p>
-    <Row label="Stack"><p>Python, Django.</p></Row>
-    <Row label="Link"><p><a href="https://github.com/fardanahmed/pbac">github.com/fardanahmed/pbac</a></p></Row>
-  </article>
+  <div class="wrap page">
+    <h1>Projects</h1>
+    <div class="sheet white">
+      <dl class="facts">
+        {projects.map((p) => (
+          <div>
+            <dt><a href={`${import.meta.env.BASE_URL}projects/${p.slug}/`}>{p.name}</a></dt>
+            <dd>{p.line}</dd>
+          </div>
+        ))}
+        {smaller.map((s) => (
+          <div>
+            <dt>{s.href ? <a href={s.href}>{s.name}</a> : s.name}</dt>
+            <dd>{s.text}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+  <Contact />
 </Base>

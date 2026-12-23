@@ -1,49 +1,37 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Row from '../../components/Row.astro';
+import Contact from '../../components/Contact.astro';
 ---
 
 <Base
   title="About | Fardan Ahmed Khan"
   description="Full-stack software engineer in Lahore, Pakistan. BSc Computer Science, University of the People. Open to remote roles and relocation."
 >
-  <h1 class="text-section">About</h1>
-
-  <div class="mt-8 max-w-[62ch] space-y-5">
-    <p>I'm Fardan Ahmed Khan, a full-stack software engineer in Lahore, Pakistan.</p>
-    <p>I started in 2019, writing browser automation in C# and Selenium. Then I studied computer science part-time while working.</p>
-    <p>I build complete web products and test what I build. I'm open to remote roles and to relocation.</p>
+  <div class="wrap page">
+    <h1>About me</h1>
+    <p class="lede">I started in 2019, writing browser automation in C# and Selenium. Then I studied computer science part-time while working.</p>
+    <p class="lede">Now I build web products from the database to the page. I am open to remote roles and to relocation.</p>
+    <div class="sheet white">
+      <h2 id="work">Work</h2>
+      <dl class="facts">
+        <div><dt>Sep 2026 to present</dt><dd>Contract Web Developer for a hospitality marketing agency in the USA. I built the reporting engine and move WordPress sites to Webflow.</dd></div>
+        <div><dt>Feb 2026 to present</dt><dd>Software Engineer at Averywell, part-time. I joined through an internship programme and built the lab portal.</dd></div>
+        <div><dt>Jan to Feb 2026</dt><dd>Cloud and Security Intern at ReliablyME. I did the cloud and code audit.</dd></div>
+        <div><dt>2019 to 2021</dt><dd>Junior Software Developer at CAA Financial. I automated six insurance carriers' portals in C# and Selenium.</dd></div>
+      </dl>
+      <h2 id="study">Education</h2>
+      <dl class="facts">
+        <div><dt>2020 to Apr 2026</dt><dd>BSc Computer Science, University of the People in the USA, accredited by WSCUC. CGPA 3.30. I studied part-time online while working.</dd></div>
+      </dl>
+      <h2 id="skills">Skills</h2>
+      <dl class="facts">
+        <div><dt>Languages</dt><dd>TypeScript, JavaScript, Python, C#, SQL.</dd></div>
+        <div><dt>Web</dt><dd>React, Next.js, Node.js, Express, NestJS, REST APIs, PostgreSQL, MongoDB.</dd></div>
+        <div><dt>Cloud and CI</dt><dd>Azure, Docker, GitHub Actions.</dd></div>
+        <div><dt>Testing</dt><dd>Playwright, Vitest, Jest, Selenium.</dd></div>
+        <div><dt>AI</dt><dd>Azure Document Intelligence (OCR), Gemini API, Claude Code, MCP servers.</dd></div>
+      </dl>
+    </div>
   </div>
-
-  <section class="mt-10" aria-labelledby="work">
-    <h2 id="work" class="mb-2 text-title">Work</h2>
-    <Row label="Sep 2026 to present">
-      <p>Contract Web Developer, a hospitality marketing agency (USA). The reporting engine and WordPress-to-Webflow migrations.</p>
-    </Row>
-    <Row label="Feb 2026 to present">
-      <p>Software Engineer, Averywell, part-time. Joined through an internship programme; built the lab portal.</p>
-    </Row>
-    <Row label="Jan to Feb 2026">
-      <p>Cloud and Security Intern, ReliablyME. The security audit.</p>
-    </Row>
-    <Row label="2019 to 2021">
-      <p>Junior Software Developer, CAA Financial. C# and Selenium automation for six insurance carriers' portals.</p>
-    </Row>
-  </section>
-
-  <section class="mt-10" aria-labelledby="study">
-    <h2 id="study" class="mb-2 text-title">Education</h2>
-    <Row label="2020 to Apr 2026">
-      <p>BSc Computer Science, University of the People (USA, WSCUC-accredited). CGPA 3.30. Studied part-time online while working.</p>
-    </Row>
-  </section>
-
-  <section class="mt-10" aria-labelledby="skills">
-    <h2 id="skills" class="mb-2 text-title">Skills</h2>
-    <Row label="Languages"><p>TypeScript, JavaScript, Python, C#, SQL.</p></Row>
-    <Row label="Web"><p>React, Next.js, Node.js, Express, NestJS, REST APIs, PostgreSQL, MongoDB.</p></Row>
-    <Row label="Cloud and CI"><p>Azure, Docker, GitHub Actions.</p></Row>
-    <Row label="Testing"><p>Playwright, Vitest, Jest, Selenium.</p></Row>
-    <Row label="AI"><p>Azure Document Intelligence (OCR), Gemini API, Claude Code, MCP servers.</p></Row>
-  </section>
+  <Contact />
 </Base>

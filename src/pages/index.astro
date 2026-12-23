@@ -1,72 +1,85 @@
 ---
 import Base from '../layouts/Base.astro';
-import Row from '../components/Row.astro';
+import Contact from '../components/Contact.astro';
+import Try from '../components/Try.astro';
+import { projects, smaller } from '../data/projects';
 
 const schema = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Fardan Ahmed Khan',
-  jobTitle: 'Full-Stack Software Engineer',
-  alumniOf: {
-    '@type': 'CollegeOrUniversity',
-    name: 'University of the People',
+  '@type': 'ProfilePage',
+  mainEntity: {
+    '@type': 'Person',
+    name: 'Fardan Ahmed Khan',
+    jobTitle: 'Full-Stack Software Engineer',
+    url: new URL(Astro.url.pathname, Astro.site).href,
+    sameAs: ['https://github.com/fardanahmed', 'https://linkedin.com/in/fardan-ahmed'],
+    address: { '@type': 'PostalAddress', addressLocality: 'Lahore', addressCountry: 'PK' },
+    alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of the People' },
+    knowsAbout: ['TypeScript', 'React', 'Next.js', 'Node.js', 'NestJS', 'PostgreSQL', 'Playwright'],
   },
 };
 ---
 
 <Base
   title="Fardan Ahmed Khan, full-stack software engineer"
-  description="Full-stack software engineer in TypeScript, Node.js, React and Next.js. I build complete web products and test what I build."
+  description="Full-stack software engineer in Lahore working in TypeScript, React, Next.js and Node.js. Try to break my form, then see how I built the real thing."
   schema={schema}
 >
-  <div class="rise">
-    <h1 class="max-w-[16ch] text-headline">
-      Full-stack software engineer. I build complete web products and test what I build.
-    </h1>
-    <p class="mt-6 max-w-[62ch]">
-      I started in browser automation in 2019, then studied computer science part-time while working.
-    </p>
+  <div class="wrap hero">
+    <div>
+      <h1>I build web software, then I try to break it.</h1>
+      <p class="lede">I'm Fardan, a full-stack software engineer in Lahore. I work in TypeScript, React and Node.js, and I'm open to remote roles and relocation.</p>
+    </div>
+
+    <div class="paper" id="paper"><canvas class="flat" aria-hidden="true"></canvas></div>
+
+    <form class="ask" id="ask" autocomplete="off">
+      <p>Your turn. This leave form follows the rules of a service I wrote. You start with 10 days. Ask for more, or switch the HR system off.</p>
+      <div class="row">
+        <label>Your name<input class="in" name="who" maxlength="22" placeholder="Stays on this page" /></label>
+        <label>Days off<input class="in" name="days" type="number" min="1" max="30" value="3" inputmode="numeric" required /></label>
+      </div>
+      <label class="switch"><input type="checkbox" role="switch" name="online" checked />HR system is on</label>
+      <div class="send">
+        <button class="btn" type="submit">Send the request</button>
+        <button class="btn line" type="button" id="again" hidden>Start again</button>
+      </div>
+      <output></output>
+    </form>
   </div>
 
-  <section class="mt-14" aria-labelledby="proof">
-    <h2 id="proof" class="mb-4 text-section">Proof</h2>
+  <div class="wrap sheets">
+    {projects.map((p) => (
+      <section class:list={['sheet', p.sheet]} aria-labelledby={p.slug}>
+        <div class="cols">
+          <div class="text">
+            <h2 id={p.slug}>{p.name}</h2>
+            <p class="line">{p.line}</p>
+            <p>{p.state}</p>
+            <p class="more"><a href={`${import.meta.env.BASE_URL}projects/${p.slug}/`}>How I built the {p.name === 'NexusHQ' ? 'NexusHQ site' : p.name.toLowerCase()}</a></p>
+          </div>
+          <Try slug={p.slug} home />
+        </div>
+      </section>
+    ))}
+  </div>
 
-    <Row label="Clinical-lab portal">
-      <p>Turns handwritten doctors' order forms into checked patient records for a diagnostics lab.</p>
-      <p>Built so staff can check every record against the scan before it is saved. 26 automated tests.</p>
-    </Row>
-
-    <Row label="Client reporting">
-      <p>One monthly report per client from hotel revenue data and six marketing sources.</p>
-      <p>Every missing figure says why it is missing. 41 tests check the numbers.</p>
-    </Row>
-
-    <Row label="NexusHQ">
-      <p>Home page load cut from 3.6 s to 1.65 s on a slow connection.</p>
-      <p>Every problem an accessibility scan found on six pages is fixed. 13 end-to-end tests run on every change.</p>
-    </Row>
-
-    <Row label="Time-Off service">
-      <p>Leave requests stay correct while the HR system behind them is down. 23 tests.</p>
-    </Row>
+  <section class="wrap also" aria-labelledby="also">
+    <h2 id="also">Smaller work</h2>
+    <ul>
+      {smaller.map((s) => (
+        <li>
+          <h3>{s.href ? <a href={s.href}>{s.name}</a> : s.name}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ul>
   </section>
 
-  <section class="mt-14 border-t border-rule pt-8" aria-labelledby="cta">
-    <h2 id="cta" class="sr-only">Contact</h2>
-    <p class="max-w-[62ch]">Hiring for a software role? Email me or message me on LinkedIn.</p>
-    <div class="mt-5 flex flex-wrap items-center gap-3">
-      <a
-        href="mailto:fardanijaz@gmail.com"
-        class="inline-flex items-center gap-2 rounded-[4px] border border-rule px-3 py-1.5 text-label text-ink-2"
-      >
-        fardanijaz@gmail.com
-      </a>
-      <a
-        href="https://linkedin.com/in/fardan-ahmed"
-        class="inline-flex items-center gap-2 rounded-[4px] border border-rule px-3 py-1.5 text-label text-ink-2"
-      >
-        Message me on LinkedIn
-      </a>
-    </div>
-  </section>
+  <Contact />
 </Base>
+
+<script>
+  import '../scripts/hero';
+  import '../scripts/try';
+</script>

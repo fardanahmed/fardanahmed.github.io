@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import Contact from '../../components/Contact.astro';
+import Try from '../../components/Try.astro';
+import { projects, type Project } from '../../data/projects';
+
+export const getStaticPaths = () => projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+const { project: p } = Astro.props as { project: Project };
+---
+
+<Base title={`${p.name}: how I built it | Fardan Ahmed Khan`} description={p.description}>
+  <div class="wrap page">
+    <h1>{p.name}</h1>
+    <p class="lede">{p.line}</p>
+    <article class:list={['sheet', p.sheet]}>
+      <div class="cols">
+        <div class="text">
+          <h2>The problem</h2>
+          {p.problem.map((t) => <p>{t}</p>)}
+          <h2>What I built</h2>
+          <ul>{p.built.map((t) => <li>{t}</li>)}</ul>
+          <h2>How it is checked</h2>
+          <ul>{p.checked.map((t) => <li>{t}</li>)}</ul>
+          <h2>Where it stands</h2>
+          <p>{p.state}</p>
+          <h2>Built with</h2>
+          <p>{p.stack}.</p>
+          {p.links.map((l) => <p><a href={l.href}>{l.label}</a></p>)}
+        </div>
+        <Try slug={p.slug} />
+      </div>
+    </article>
+  </div>
+  <Contact />
+</Base>
+
+<script>
+  import '../../scripts/try';
+</script>
