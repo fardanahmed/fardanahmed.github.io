@@ -2,7 +2,7 @@
   "name": "fardanahmed.github.io",
   "version": "0.1.0",
   "private": true,
-  "description": "Personal portfolio site: three static pages built with Astro and Tailwind.",
+  "description": "Personal portfolio site: static pages built with Astro, with a three.js form you can try to break.",
   "license": "MIT",
   "type": "module",
   "scripts": {

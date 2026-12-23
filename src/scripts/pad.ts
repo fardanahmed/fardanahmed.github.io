@@ -144,7 +144,7 @@ export function createPad(host: HTMLElement, start: Request, still: boolean) {
     const { clientWidth: w, clientHeight: h } = host;
     if (!w || !h) return;
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-    renderer.setSize(w, h);
+    renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.position.z = Math.max(6.4, 5.5 / camera.aspect);
     camera.updateProjectionMatrix();

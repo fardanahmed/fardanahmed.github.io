@@ -12,4 +12,5 @@ export default defineConfig({
   base: pathname,
   trailingSlash: 'always',
   integrations: [sitemap()],
+  build: { inlineStylesheets: 'always' },
 });
