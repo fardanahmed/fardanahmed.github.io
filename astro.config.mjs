@@ -1,0 +1,15 @@
+import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
+
+// The one place the public address lives. Canonical links, Open Graph tags, the sitemap and
+// robots.txt all derive from it. Give the full address, with the path for a GitHub project page
+// (https://<user>.github.io/<repo>/) or without one for a custom domain. SITE_URL overrides it in CI.
+const SITE_URL = process.env.SITE_URL || 'https://fardanahmed.github.io/';
+const { origin, pathname } = new URL(SITE_URL);
+
+export default defineConfig({
+  site: origin,
+  base: pathname,
+  trailingSlash: 'always',
+  integrations: [sitemap()],
+});

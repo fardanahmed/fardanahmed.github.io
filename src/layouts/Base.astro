@@ -1,0 +1,75 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  schema?: Record<string, unknown>;
+  // Drafts: kept out of search results and the sitemap until they are approved.
+  noindex?: boolean;
+}
+const { title, description, schema, noindex } = Astro.props;
+const path = Astro.url.pathname;
+// Prefixes the base path, so links keep working when the site is served from /<repo>/ on GitHub Pages.
+const to = (href: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + href;
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/projects/', label: 'Projects' },
+  { href: '/about/', label: 'About' },
+];
+const isActive = (href: string) => (href === '/' ? path === to('/') : path.startsWith(to(href)));
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" type="image/svg+xml" href={to("/favicon.svg")} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={new URL(to('/og.png'), Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <Fragment set:html={`<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />`} />
+    {schema && <script type="application/ld+json" is:inline set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />}
+  </head>
+  <body class="min-h-screen">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:bg-paper focus:px-3 focus:py-2">Skip to content</a>
+    <div class="mx-auto w-full max-w-[768px] px-6">
+      <header class="flex items-baseline justify-between gap-6 border-b border-rule py-5">
+        <a href={to("/")} class="font-semibold text-ink no-underline">Fardan Ahmed Khan</a>
+        <nav aria-label="Main">
+          <ul class="flex gap-5 text-label">
+            {links.map((l) => (
+              <li>
+                <a
+                  href={to(l.href)}
+                  aria-current={isActive(l.href) ? 'page' : undefined}
+                  class={isActive(l.href) ? 'text-ink' : 'text-ink-2 no-underline hover:underline'}
+                >
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </header>
+
+      <main id="main" class="py-12 md:py-16">
+        <slot />
+      </main>
+
+      <footer class="flex flex-col gap-2 border-t border-rule py-6 text-label text-ink-2 sm:flex-row sm:items-baseline sm:justify-between">
+        <p>Fardan Ahmed Khan, full-stack software engineer.</p>
+        <p>© {new Date().getFullYear()}</p>
+      </footer>
+    </div>
+  </body>
+</html>
