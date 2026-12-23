@@ -64,3 +64,10 @@ test('the scan and the report respond', async ({ page }) => {
   await page.getByLabel('Ad clicks').uncheck();
   await expect(page.locator('[data-feed]')).toContainText('Missing: Google Ads');
 });
+
+test('six bookings for one time leave one booked', async ({ page }) => {
+  await page.goto('/projects/nexushq/');
+  await page.getByRole('button', { name: 'Book all six' }).click();
+  await expect(page.getByText('Booked', { exact: true })).toHaveCount(1);
+  await expect(page.getByText('That time has just been taken')).toHaveCount(5);
+});

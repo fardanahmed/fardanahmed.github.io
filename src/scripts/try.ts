@@ -25,11 +25,10 @@ for (const box of document.querySelectorAll<HTMLElement>('[data-feed]')) {
   });
 }
 
-for (const box of document.querySelectorAll<HTMLElement>('[data-race]')) {
-  const lanes = box.querySelector('.race')!;
+for (const box of document.querySelectorAll<HTMLElement>('[data-book]')) {
+  const people = [...box.querySelectorAll('li b')];
   box.querySelector('button')!.addEventListener('click', () => {
-    lanes.classList.remove('run');
-    void (lanes as HTMLElement).offsetWidth;
-    lanes.classList.add('run');
+    const first = Math.floor(Math.random() * people.length);
+    people.forEach((p, i) => (p.textContent = i === first ? 'Booked' : 'That time has just been taken'));
   });
 }

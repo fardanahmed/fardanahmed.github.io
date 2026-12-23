@@ -53,12 +53,12 @@ const { slug, home } = Astro.props;
 )}
 
 {slug === 'nexushq' && (
-  <div class="try" data-race>
-    <p>Watch both home pages load, in real time.</p>
-    <div class="race run">
-      <div>Before, 3.6 seconds<div class="lane" style="--t:3.6s"><i></i></div></div>
-      <div>After, 1.65 seconds<div class="lane" style="--t:1.65s"><i></i></div></div>
-    </div>
-    <button class="btn dark" type="button">Load them again</button>
+  <div class="try" data-book>
+    <p>Six people want Monday at 5 pm. Let them all book at the same moment.</p>
+    <ul class="log" aria-live="polite">
+      {['Ayesha', 'Bilal', 'Hina', 'Omar', 'Sana', 'Zain'].map((n) => <li><span>{n}</span><b>Waiting</b></li>)}
+    </ul>
+    <p style="margin-top:1.25rem"><button class="btn dark" type="button">Book all six</button></p>
+    <p class="say">This is a demo in your browser. The people are made up.</p>
   </div>
 )}
