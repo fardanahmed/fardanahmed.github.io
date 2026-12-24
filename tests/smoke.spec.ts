@@ -109,3 +109,11 @@ test('the old project address still works', async ({ page }) => {
   await page.goto('/projects/time-off-service/');
   await expect(page).toHaveURL(/\/projects\/spent-once\/$/);
 });
+
+test('the resume and the live projects open from the home page', async ({ page, request }) => {
+  await page.goto('/');
+  const resume = await request.get((await page.getByRole('link', { name: /resume \(PDF\)/ }).getAttribute('href'))!);
+  expect(resume.headers()['content-type']).toContain('application/pdf');
+  await expect(page.getByRole('link', { name: 'Open NexusHQ' })).toHaveAttribute('href', 'https://www.nexushq.tech/');
+  await expect(page.getByRole('link', { name: 'Open One Column' })).toHaveAttribute('href', 'https://fardanahmed.github.io/one-column/');
+});

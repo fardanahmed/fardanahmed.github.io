@@ -16,6 +16,7 @@ import { projects, smaller } from '../../data/projects';
           <div>
             <dt><a href={`${import.meta.env.BASE_URL}projects/${p.slug}/`}>{p.name}</a></dt>
             <dd>{p.line}</dd>
+            <dd class="open">{p.links.length ? p.links.map((l) => <a href={l.href}>{l.label}</a>) : 'Private work'}</dd>
           </div>
         ))}
         {smaller.map((s) => (
