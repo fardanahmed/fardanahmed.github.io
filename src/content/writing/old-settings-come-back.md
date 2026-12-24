@@ -2,14 +2,14 @@
 title: The page that brought back old bank details
 description: A settings form that kept a copy of everything overwrote newer data from another device. Why that happens in React, the fix, and what it does not cover.
 date: 2026-12-24
-project: nexushq
+project: till-paid
 ---
 
 A tutor has the settings page of my booking app open on a phone. On a computer they change their payment details to a new bank account. Back on the phone they correct one word in "What you teach" and press save.
 
 The word was saved. The new bank account was gone, and the old one was back.
 
-[NexusHQ](https://www.nexushq.tech/) shows those payment details to students, and students send money there. So this fault could have cost somebody a month's fee. It came up in a test account, when I had Claude Code try to break a new release. No tutor had used the app yet.
+[Till Paid](https://till-paid.vercel.app/) (called NexusHQ in its first days) shows those payment details to students, and students send money there. So this fault could have cost somebody a month's fee. It came up in a test account, when I had Claude Code try to break a new release. No tutor had used the app yet.
 
 ## A copy of everything
 
@@ -20,7 +20,7 @@ const [p, setP] = useState(profile);
 const set = (part: Partial<Profile>) => setP({ ...p, ...part });
 ```
 
-[src/components/Settings.tsx before the fix](https://github.com/fardanahmed/nexushq/blob/ea469cafd0608f04e2665af19a600f317801dc8c/src/components/Settings.tsx#L18-L22)
+[src/components/Settings.tsx before the fix](https://github.com/fardanahmed/till-paid/blob/ea469cafd0608f04e2665af19a600f317801dc8c/src/components/Settings.tsx#L18-L22)
 
 `useState(profile)` reads the profile once, when the form opens. From then on the form has its own copy of every setting: name, prices, hours, payment details. Saving sent the whole copy.
 
@@ -38,7 +38,7 @@ const [edits, setEdits] = useState<Partial<Profile>>({});
 const p = { ...profile, ...edits };
 ```
 
-[src/components/Settings.tsx, lines 18 to 20](https://github.com/fardanahmed/nexushq/blob/d0df43712f32ce5f74cf577fa599637e3ae734aa/src/components/Settings.tsx#L18-L20)
+[src/components/Settings.tsx, lines 18 to 20](https://github.com/fardanahmed/till-paid/blob/d0df43712f32ce5f74cf577fa599637e3ae734aa/src/components/Settings.tsx#L18-L20)
 
 `p` is worked out again on every render. A field nobody touched shows the newest value from the server, and a field someone typed in shows what they typed. The rest of the form did not change, because it still reads from `p`.
 
@@ -49,7 +49,7 @@ const now = await api<Profile>('/coach/profile', { signedIn: true });
 const body = { ...now, ...edits };
 ```
 
-[src/components/Settings.tsx, lines 33 and 34](https://github.com/fardanahmed/nexushq/blob/d0df43712f32ce5f74cf577fa599637e3ae734aa/src/components/Settings.tsx#L33-L34)
+[src/components/Settings.tsx, lines 33 and 34](https://github.com/fardanahmed/till-paid/blob/d0df43712f32ce5f74cf577fa599637e3ae734aa/src/components/Settings.tsx#L33-L34)
 
 ## The same fault in one second
 
@@ -61,7 +61,7 @@ React has an answer for that. A setter can take a function and gets the current 
 const set = (part: Partial<Profile>) => setEdits((e) => ({ ...e, ...part }));
 ```
 
-[src/components/Settings.tsx, line 24](https://github.com/fardanahmed/nexushq/blob/d0df43712f32ce5f74cf577fa599637e3ae734aa/src/components/Settings.tsx#L24)
+[src/components/Settings.tsx, line 24](https://github.com/fardanahmed/till-paid/blob/d0df43712f32ce5f74cf577fa599637e3ae734aa/src/components/Settings.tsx#L24)
 
 It is the same mistake at two speeds. Both times an old value was written back because nobody asked whether it was still true.
 
@@ -74,7 +74,7 @@ I did not build that here, and there are two gaps:
 - Between reading the newest version and saving there is a moment where another device could save. It is the time of one request.
 - The list of lessons counts as one field. Two devices that both edit the lessons at the same time still overwrite each other.
 
-An account on NexusHQ belongs to one person. For both gaps that person would have to save on two devices within the same moment. A refused save would then ask them to settle a conflict with themselves. With several people in one account I would add the version number.
+An account on Till Paid belongs to one person. For both gaps that person would have to save on two devices within the same moment. A refused save would then ask them to settle a conflict with themselves. With several people in one account I would add the version number.
 
 ## The test
 
@@ -87,6 +87,6 @@ expect(await profile()).toMatchObject({
 });
 ```
 
-[tests/e2e/booking.spec.ts, lines 749 to 752](https://github.com/fardanahmed/nexushq/blob/d0df43712f32ce5f74cf577fa599637e3ae734aa/tests/e2e/booking.spec.ts#L749-L752)
+[tests/e2e/booking.spec.ts, lines 749 to 752](https://github.com/fardanahmed/till-paid/blob/d0df43712f32ce5f74cf577fa599637e3ae734aa/tests/e2e/booking.spec.ts#L749-L752)
 
 I had 44 browser tests before this one. None of them left a form open while the data changed somewhere else. That is now a question I ask about every form: what happens if it was opened yesterday?

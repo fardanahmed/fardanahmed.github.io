@@ -14,6 +14,7 @@ const pages: { path: string; h1: string }[] = [
   { path: '/projects/spent-once/', h1: 'Spent Once' },
   { path: '/projects/four-eyes/', h1: 'Four Eyes' },
   { path: '/projects/nexushq/', h1: 'NexusHQ' },
+  { path: '/projects/till-paid/', h1: 'Till Paid' },
   { path: '/projects/one-column/', h1: 'One Column' },
   { path: '/about/', h1: 'About me' },
   { path: '/writing/', h1: 'Writing' },
@@ -61,8 +62,17 @@ test('the leave form follows the rules of the real service', () => {
   expect(decide({ ...ask, online: false })).toMatchObject({ status: 'unclear', balance: 10 });
 });
 
-test('six bookings for one time leave one booked', async ({ page }) => {
+test('a date with two readings is kept as the person says', async ({ page }) => {
   await page.goto('/projects/nexushq/');
+  const say = page.locator('[data-date] .say');
+  await page.getByRole('button', { name: '3 April 2026' }).click();
+  await expect(say).toContainText('Kept as 3 April 2026');
+  await page.getByRole('button', { name: "Can't read it" }).click();
+  await expect(say).toContainText('Nobody has to guess');
+});
+
+test('six bookings for one time leave one booked', async ({ page }) => {
+  await page.goto('/projects/till-paid/');
   await page.getByRole('button', { name: 'Book all six' }).click();
   await expect(page.getByText('Booked', { exact: true })).toHaveCount(1);
   await expect(page.getByText('That time has just been taken')).toHaveCount(5);
@@ -103,7 +113,7 @@ test('the resume and the live projects open from the home page', async ({ page, 
   await page.goto('/');
   const resume = await request.get((await page.getByRole('link', { name: /resume \(PDF\)/ }).getAttribute('href'))!);
   expect(resume.headers()['content-type']).toContain('application/pdf');
-  await expect(page.getByRole('link', { name: 'Try it, no sign-up' })).toHaveAttribute('href', 'https://www.nexushq.tech/try/');
+  await expect(page.getByRole('link', { name: 'Try it, no sign-up' })).toHaveAttribute('href', 'https://till-paid.vercel.app/try/');
   await expect(page.getByRole('link', { name: 'Open One Column' })).toHaveAttribute('href', 'https://fardanahmed.github.io/one-column/');
   // A project row on the home page has one link, to its own page. The live address is on the list of projects.
   for (const row of await page.locator('.proof').all()) await expect(row.locator('.more a')).toHaveCount(1);
@@ -149,7 +159,7 @@ test('a project page links to its article', async ({ page }) => {
 
 test('a project page shows its links first and uses the full width', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/projects/nexushq/');
+  await page.goto('/projects/till-paid/');
   await expect(page.getByRole('link', { name: 'Try it, no sign-up' })).toBeInViewport({ ratio: 1 });
   const [sheet, head] = await Promise.all(['.cols', '.top'].map((s) => page.locator(s).evaluate((e) => e.getBoundingClientRect().width)));
   expect(sheet).toBeGreaterThan(head * 0.8);
@@ -177,9 +187,9 @@ test('a project page shows three facts under its title, and the home page names 
   for (const p of projects.filter((p) => p.picture)) await expect(page.locator('.proof', { has: page.getByRole('heading', { name: p.name }) })).toContainText(p.stack);
 });
 
-test('the NexusHQ page gives a phone its own picture, and a picture opens', async ({ page, request }) => {
+test('the Till Paid page gives a phone its own picture, and a picture opens', async ({ page, request }) => {
   await page.setViewportSize({ width: 390, height: 780 });
-  await page.goto('/projects/nexushq/');
+  await page.goto('/projects/till-paid/');
   const shown = page.locator('.shots .shot:visible');
   await expect(shown).toHaveCount(1);
   await expect(shown.locator('img')).toHaveAttribute('alt', /on a phone/);
@@ -278,7 +288,7 @@ test('the first screen says who I am, shows the ways on and has one filled butto
   await expect(plain.locator('.where a')).toHaveAttribute('href', '/paper-forms-to-data/');
   await expect(plain.locator('.record dd').last()).toBeVisible();
   await expect(plain.locator('#contact')).toHaveCount(1);
-  await expect(plain.locator('.proof')).toHaveCount(4);
+  await expect(plain.locator('.proof')).toHaveCount(5);
   await context.close();
 });
 
@@ -314,11 +324,11 @@ test('the two marks describe a product, never the builder', async ({ page }) => 
   await expect(page.getByRole('heading', { name: 'My work' })).toBeVisible();
 });
 
-test('each of the four projects on the home page has a picture with a drop of glass on one field', async ({ page, browser }) => {
+test('each of the five projects on the home page has a picture with a drop of glass on one field', async ({ page, browser }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   const rows = page.locator('.proof');
-  await expect(rows).toHaveCount(4);
+  await expect(rows).toHaveCount(5);
   for (const row of await rows.all()) {
     const img = row.locator('img');
     await expect(img).toHaveAttribute('loading', 'lazy');
@@ -378,7 +388,7 @@ test('a picture on the home page leads to the demo it shows, and one "back" retu
   for (const size of [{ width: 1440, height: 900 }, { width: 390, height: 780 }]) {
     await page.setViewportSize(size);
     await page.goto('/');
-    const picture = page.locator('.proof .shot').nth(1);
+    const picture = page.locator('.proof .shot').nth(2);
     await picture.scrollIntoViewIfNeeded();
     const before = await page.evaluate(() => scrollY);
     await picture.click();
@@ -396,12 +406,12 @@ test('a picture on the home page leads to the demo it shows, and one "back" retu
   }
 });
 
-test('the lists read well: first lines level, the four projects first, and a phone gets the demo before the long text', async ({ page }) => {
+test('the lists read well: first lines level, the five projects first, and a phone gets the demo before the long text', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/projects/');
-  expect((await page.locator('.list h2').allTextContents()).slice(0, 4)).toEqual(['Clinical-lab portal', 'Four Eyes', 'Spent Once', 'Client-reporting engine']);
+  expect((await page.locator('.list h2').allTextContents()).slice(0, 5)).toEqual(['Clinical-lab portal', 'NexusHQ', 'Four Eyes', 'Spent Once', 'Client-reporting engine']);
   await page.goto('/');
-  expect(await page.locator('.proof h3').allTextContents()).toEqual(['Clinical-lab portal', 'Four Eyes', 'Spent Once', 'Client-reporting engine']);
+  expect(await page.locator('.proof h3').allTextContents()).toEqual(['Clinical-lab portal', 'NexusHQ', 'Four Eyes', 'Spent Once', 'Client-reporting engine']);
   // A title of two lines: the text beside it starts at the title's first line, not at its last.
   await page.goto('/writing/');
   for (const row of await page.locator('.list.big > div').all()) {
@@ -409,7 +419,7 @@ test('the lists read well: first lines level, the four projects first, and a pho
     expect(Math.abs(title - text)).toBeLessThan(24);
   }
   await page.setViewportSize({ width: 390, height: 780 });
-  await page.goto('/projects/nexushq/');
+  await page.goto('/projects/till-paid/');
   const y = async (s: string) => (await page.locator(s).first().boundingBox())!.y;
   expect(await y('#try')).toBeGreaterThan(await y('.glance'));
   expect(await y('#try')).toBeLessThan(await y('.cols .text'));

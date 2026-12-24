@@ -19,45 +19,44 @@ export interface Project {
   shotPhone?: string;
 }
 
-// The NexusHQ test count stands here once. The proof line and the list of checks both read it.
-const nexusTests = 'More than 180 automated tests';
+// Each test count stands here once. The proof line and the list of checks both read it.
+const bookingTests = 'More than 180 automated tests';
+const deskTests = 'More than 80 automated tests';
 
 export const projects: Project[] = [
   {
     slug: 'nexushq',
     name: 'NexusHQ',
-    line: 'My own product. Booking pages for tutors who are paid by bank transfer.',
+    line: 'My own product. Software reads the document, and a person checks only what it wasn\'t sure about.',
+    picture: { alt: 'A question from the first screen: Not sure, 03/04/2026. Which date is it? Under the handwritten date are three buttons: 3 April 2026, 4 March 2026, and Can\'t read it.', field: [7.1, 78.4, 27.5, 11.4] },
     description:
-      'How I built NexusHQ, booking pages for tutors who are paid by bank transfer, and how the database stops two people booking the same time.',
-    problem: ['Many tutors in Pakistan are paid by bank transfer, JazzCash or Easypaisa. Booking tools that expect a card payment don\'t fit that.'],
+      'How I built NexusHQ, a review desk for documents that Textract, Azure, Google or Tesseract has read. A person checks only the unsure fields.',
+    problem: [
+      'Software that reads forms gets some fields wrong. It says how sure it is about each one, and somebody still needs a screen to check the doubtful ones. Amazon had such a screen and has closed it to new customers.',
+    ],
     built: [
-      'A student picks a time and pays the tutor directly. The time is held while they pay.',
-      'The student sends the transaction ID. The tutor checks their own account and confirms. NexusHQ never touches the money.',
-      'The database refuses a second booking that overlaps a live one, so two people can\'t get the same time.',
-      'Tutors can add weekly lessons, move a lesson, take days off and see how many people open their page.',
-      'The tutor gets a notification when a student books, pays or cancels. A private link shows the lessons in the tutor\'s own calendar.',
-      'Many tutors here charge by the month, so the app also shows who has not paid, writes the WhatsApp reminder and makes the receipt when the fee is in.',
-      'For a student abroad, a weekly lesson can follow the clock in London or New York, and the monthly fee can be in pounds or dollars.',
-      'You can look around in a test account with made-up students. It is deleted after a day.',
+      'It opens what Amazon Textract, Azure Document Intelligence, Google Document AI or Tesseract has read, beside the page it came from.',
+      'A person is asked about the fields the software was unsure of, the ones it left empty, and dates with two readings like 03/04/2026.',
+      'A few of the sure fields are picked at random and checked too, because software can be sure and wrong. On the demo form it read 24 parcels as 29 and was 89 % sure.',
+      'For a field that matters, two different people have to give the same answer.',
+      'Every answer is kept with what was read, who checked it and when. The result comes out as JSON or CSV.',
+      'It all runs in the browser. Nothing is uploaded and there is no account.',
     ],
     checked: [
-      'One test sends six bookings for the same time at once. One gets it and five are refused.',
-      'Before inviting anyone, I had Claude Code attack the API on purpose: bookings racing each other, wrong input, a dead database and a tutor with 13,000 bookings. Every fault it found was reproduced and fixed, and 17 tests that failed on the old code pass now.',
-      `${nexusTests} cover the API and the site. They run on every change.`,
-      'An accessibility scan runs with them.',
-      'Once a day a check on the live site opens a test account, books a lesson and confirms a made-up payment.',
+      `${deskTests} run on every change. More than half of them use the pages in a real browser.`,
+      'The mistakes on the demo forms are real ones: Tesseract read six made-up forms and got 28 of 58 fields exactly right.',
+      'The tests also read sample files published by Amazon, Azure and Google. No company\'s own documents were used.',
     ],
-    proof: `${nexusTests}. One of them sends six bookings for the same time at once.`,
-    state: 'Online since December 2026. No tutor uses it yet.',
-    stack: 'Astro, React, Tailwind, TypeScript, Express, MongoDB, Playwright',
+    proof: `${deskTests}. The mistakes on its demo forms were really made by a text reader.`,
+    state: 'Online since December 2026. Nobody uses it at work yet.',
+    stack: 'Astro, React, TypeScript, PDF.js, Tesseract, Playwright',
     links: [
-      { label: 'Try it, no sign-up', href: 'https://www.nexushq.tech/try/' },
       { label: 'Open NexusHQ', href: 'https://www.nexushq.tech/' },
-      { label: 'Site code on GitHub', href: 'https://github.com/fardanahmed/nexushq' },
-      { label: 'API code on GitHub', href: 'https://github.com/fardanahmed/nexushq-backend' },
+      { label: 'Check your own file', href: 'https://www.nexushq.tech/viewer/' },
+      { label: 'Code on GitHub', href: 'https://github.com/fardanahmed/nexushq-review' },
     ],
-    shot: 'The tutor\'s first screen in NexusHQ. One payment to check with its transaction ID, two monthly fees to collect, and what was paid this month.',
-    shotPhone: 'NexusHQ on a phone, right after the tutor pressed Payment received. A green bar says PKR 2,500 received, with a button to send a receipt and a link to undo. Above it are two monthly fees to collect.',
+    shot: 'The open desk. On the left a delivery note with three marked fields, on the right the question for the receiver, which the software was 64 % sure about, and the fields that went through without a person.',
+    shotPhone: 'NexusHQ on a phone. The handwritten date 03/04/2026 with the question which date it is, and three answers to press.',
   },
   {
     slug: 'client-reporting-engine',
@@ -142,9 +141,9 @@ export const projects: Project[] = [
     ],
     checked: [
       'One test writes a resume, saves the PDF, reads it back and expects the same words in the same order.',
-      '15 tests cover the rules and 9 run in a real browser, on every change.',
+      '25 tests cover the rules and 15 run in a real browser, on every change.',
     ],
-    proof: '15 tests cover the rules and 9 run in a real browser.',
+    proof: '25 tests cover the rules and 15 run in a real browser.',
     state: 'Online since December 2026. I made it after checking my own resume this way.',
     stack: 'JavaScript, HTML, CSS, PDF.js, Playwright',
     links: [
@@ -172,10 +171,46 @@ export const projects: Project[] = [
     stack: 'Python, Django, SQLite',
     links: [{ label: 'Open Four Eyes', href: 'https://fardanahmed.github.io/four-eyes/' }, { label: 'Code on GitHub', href: 'https://github.com/fardanahmed/four-eyes' }],
   },
+  {
+    slug: 'till-paid',
+    name: 'Till Paid',
+    line: 'Booking pages for tutors who are paid by bank transfer.',
+    description:
+      'How I built Till Paid, booking pages for tutors who are paid by bank transfer, and how the database stops two people booking the same time.',
+    problem: ['Many tutors in Pakistan are paid by bank transfer, JazzCash or Easypaisa. Booking tools that expect a card payment don\'t fit that.'],
+    built: [
+      'A student picks a time and pays the tutor directly. The time is held while they pay.',
+      'The student sends the transaction ID. The tutor checks their own account and confirms. Till Paid never touches the money.',
+      'The database refuses a second booking that overlaps a live one, so two people can\'t get the same time.',
+      'Tutors can add weekly lessons, move a lesson, take days off and see how many people open their page.',
+      'The tutor gets a notification when a student books, pays or cancels. A private link shows the lessons in the tutor\'s own calendar.',
+      'Many tutors here charge by the month, so the app also shows who has not paid, writes the WhatsApp reminder and makes the receipt when the fee is in.',
+      'For a student abroad, a weekly lesson can follow the clock in London or New York, and the monthly fee can be in pounds or dollars.',
+      'You can look around in a test account with made-up students. It is deleted after a day.',
+    ],
+    checked: [
+      'One test sends six bookings for the same time at once. One gets it and five are refused.',
+      'Before inviting anyone, I had Claude Code attack the API on purpose: bookings racing each other, wrong input, a dead database and a tutor with 13,000 bookings. Every fault it found was reproduced and fixed, and 17 tests that failed on the old code pass now.',
+      `${bookingTests} cover the API and the site. They run on every change.`,
+      'An accessibility scan runs with them.',
+      'Once a day a check on the live site opens a test account, books a lesson and confirms a made-up payment.',
+    ],
+    proof: `${bookingTests}. One of them sends six bookings for the same time at once.`,
+    state: 'Online since December 2026, in its first days under the name NexusHQ. No tutor uses it yet.',
+    stack: 'Astro, React, Tailwind, TypeScript, Express, MongoDB, Playwright',
+    links: [
+      { label: 'Try it, no sign-up', href: 'https://till-paid.vercel.app/try/' },
+      { label: 'Open Till Paid', href: 'https://till-paid.vercel.app/' },
+      { label: 'Site code on GitHub', href: 'https://github.com/fardanahmed/till-paid' },
+      { label: 'API code on GitHub', href: 'https://github.com/fardanahmed/till-paid-api' },
+    ],
+    shot: 'The tutor\'s first screen in Till Paid. One payment to check with its transaction ID, two monthly fees to collect, and what was paid this month.',
+    shotPhone: 'Till Paid on a phone, right after the tutor pressed Payment received. A green bar says PKR 2,500 received, with a button to send a receipt and a link to undo. Above it are two monthly fees to collect.',
+  },
 ];
 
-// The order on the home page and in the list of projects: first the four that turn a paper process into an app.
-const first = ['clinical-lab-portal', 'four-eyes', 'spent-once', 'client-reporting-engine'];
+// The order on the home page and in the list of projects: first the five that turn a paper process into an app.
+const first = ['clinical-lab-portal', 'nexushq', 'four-eyes', 'spent-once', 'client-reporting-engine'];
 projects.sort((a, b) => (first.indexOf(a.slug) + 1 || 9) - (first.indexOf(b.slug) + 1 || 9));
 
 export const smaller = [

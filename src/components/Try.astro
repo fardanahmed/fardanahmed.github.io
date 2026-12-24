@@ -68,6 +68,15 @@ const { slug } = Astro.props;
 )}
 
 {slug === 'nexushq' && (
+  <div class="try" data-date>
+    <p>Software read this date on a delivery note. It can mean two days, so it asks you.</p>
+    <p class="written">03/04/2026</p>
+    <p class="acts"><button class="btn" type="button" value="3 April 2026">3 April 2026</button> <button class="btn" type="button" value="4 March 2026">4 March 2026</button> <button class="btn" type="button" value="">Can't read it</button></p>
+    <p class="say" role="status">The delivery note is made up.</p>
+  </div>
+)}
+
+{slug === 'till-paid' && (
   <div class="try" data-book>
     <p>Six people want Monday at 5 pm. Let them all book at the same moment.</p>
     <ul class="log" aria-live="polite">

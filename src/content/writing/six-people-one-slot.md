@@ -2,12 +2,12 @@
 title: Six people, one slot
 description: How one unique index on quarter hours stops double booking in MongoDB when sessions have different lengths, and the test that sends six bookings at once.
 date: 2026-12-24
-project: nexushq
+project: till-paid
 ---
 
 A tutor has one free hour on Monday at five. Six students open the booking page and press the button at the same moment. One of them should get the hour, and the other five should be told it has gone.
 
-This article shows how I made the database decide that in [NexusHQ](https://www.nexushq.tech/), my booking app for tutors who are paid by bank transfer. It runs on MongoDB, and the sessions have different lengths, which is the part most answers to this question leave out.
+This article shows how I made the database decide that in [Till Paid](https://till-paid.vercel.app/) (called NexusHQ in its first days), my booking app for tutors who are paid by bank transfer. It runs on MongoDB, and the sessions have different lengths, which is the part most answers to this question leave out.
 
 ## The same fault, first in the sign-up
 
@@ -17,7 +17,7 @@ Before the bookings, the same kind of fault was in my sign-up code. Every tutor 
 const slug = base.length < 3 || await User.exists({ slug: base }) ? `${base}-${randomBytes(3).toString('hex')}` : base;
 ```
 
-[The fix on GitHub](https://github.com/fardanahmed/nexushq-backend/commit/fa17f1ddf36c513a08b9142c26438a0e50bbfd51)
+[The fix on GitHub](https://github.com/fardanahmed/till-paid-api/commit/fa17f1ddf36c513a08b9142c26438a0e50bbfd51)
 
 Two people with the same name who signed up at the same moment both passed the check, because neither account existed yet. Then both tried to take the same address. The database refused the second one, and my code told that person their email was already registered, which was not true.
 
@@ -29,7 +29,7 @@ Bookings have the same gap, and it costs more there. Two students who both paid 
 
 The usual advice is a unique index on tutor and start time. The database then refuses the second booking for Monday at five.
 
-That works while every session has the same length and they all start on the same grid, for example every full hour. In NexusHQ a tutor can offer a one-hour lesson and a 30-minute first call. A lesson from 5:00 to 6:00 and a call from 5:30 to 6:00 start at different times, so that index lets both in.
+That works while every session has the same length and they all start on the same grid, for example every full hour. In Till Paid a tutor can offer a one-hour lesson and a 30-minute first call. A lesson from 5:00 to 6:00 and a call from 5:30 to 6:00 start at different times, so that index lets both in.
 
 PostgreSQL has a tool for this, the exclusion constraint, which can refuse two rows whose time ranges overlap. MongoDB has nothing like it.
 
@@ -43,7 +43,7 @@ export const ticks = (start: number, minutes: number): number[] =>
   Array.from({ length: minutes / STEP_MIN }, (_, i) => start / (STEP_MIN * MIN) + i);
 ```
 
-[src/lib/slots.ts, lines 32 to 34](https://github.com/fardanahmed/nexushq-backend/blob/b0f687c378c04bc10e7006e1ea60ab353c486aa4/src/lib/slots.ts#L32-L34)
+[src/lib/slots.ts, lines 32 to 34](https://github.com/fardanahmed/till-paid-api/blob/b0f687c378c04bc10e7006e1ea60ab353c486aa4/src/lib/slots.ts#L32-L34)
 
 `STEP_MIN` is 15. A tick is the number of quarter hours since 1970, so a one-hour lesson is four numbers in a row and a 30-minute call is two. The lesson at 5:00 and the call at 5:30 share two of those numbers.
 
@@ -54,7 +54,7 @@ Then one index does the work:
 bookingSchema.index({ coach: 1, ticks: 1 }, { unique: true, partialFilterExpression: { active: true } });
 ```
 
-[src/models/Booking.ts, lines 24 and 25](https://github.com/fardanahmed/nexushq-backend/blob/b0f687c378c04bc10e7006e1ea60ab353c486aa4/src/models/Booking.ts#L24-L25)
+[src/models/Booking.ts, lines 24 and 25](https://github.com/fardanahmed/till-paid-api/blob/b0f687c378c04bc10e7006e1ea60ab353c486aa4/src/models/Booking.ts#L24-L25)
 
 An index on an array field gets one entry per value. With `unique: true`, no two bookings of the same tutor can hold the same quarter hour. It does not matter how long each one is or where it starts.
 
@@ -78,7 +78,7 @@ try {
 }
 ```
 
-[src/routes/booking.ts, lines 86 to 96](https://github.com/fardanahmed/nexushq-backend/blob/b0f687c378c04bc10e7006e1ea60ab353c486aa4/src/routes/booking.ts#L86-L96)
+[src/routes/booking.ts, lines 86 to 96](https://github.com/fardanahmed/till-paid-api/blob/b0f687c378c04bc10e7006e1ea60ab353c486aa4/src/routes/booking.ts#L86-L96)
 
 `isDuplicate` checks for MongoDB's error code 11000, the one a unique index gives. The route needs no lock and no transaction, and no second request can slip in between two steps, because the insert is one step.
 
@@ -96,7 +96,7 @@ it('never sells the same time twice, even to two people at the same moment', asy
 });
 ```
 
-[tests/booking.test.ts, lines 53 to 61](https://github.com/fardanahmed/nexushq-backend/blob/b0f687c378c04bc10e7006e1ea60ab353c486aa4/tests/booking.test.ts#L53-L61)
+[tests/booking.test.ts, lines 53 to 61](https://github.com/fardanahmed/till-paid-api/blob/b0f687c378c04bc10e7006e1ea60ab353c486aa4/tests/booking.test.ts#L53-L61)
 
 Six requests for one hour go out together. One comes back with 201 and five with 409. Then a 30-minute call is tried inside the booked hour, and it is refused as well. The test runs against a real MongoDB in memory, so the index it checks is the one from the model file.
 
@@ -107,4 +107,4 @@ Six requests for one hour go out together. One comes back with 201 and five with
 - A unique index on an array compares documents with each other. It does not stop one document from holding the same number twice. That can't happen here, because `ticks` builds a run of different numbers.
 - The index must exist before the first booking. If it is missing, nothing fails, and nothing is protected either. The test above is what tells me it is there.
 
-NexusHQ has been online since December 2026 and no tutor uses it yet, so this has been proven by tests and not by a busy Monday. The [API code](https://github.com/fardanahmed/nexushq-backend) is on GitHub, and [the NexusHQ page on this site](https://fardanahmed.github.io/projects/nexushq/) has a button that books all six.
+Till Paid has been online since December 2026 and no tutor uses it yet, so this has been proven by tests and not by a busy Monday. The [API code](https://github.com/fardanahmed/till-paid-api) is on GitHub, and [the Till Paid page on this site](https://fardanahmed.github.io/projects/till-paid/) has a button that books all six.

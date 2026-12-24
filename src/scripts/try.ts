@@ -26,6 +26,17 @@ for (const box of document.querySelectorAll<HTMLElement>('[data-feed]')) {
   });
 }
 
+for (const box of document.querySelectorAll<HTMLElement>('[data-date]')) {
+  const say = box.querySelector<HTMLElement>('.say')!;
+  box.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest<HTMLButtonElement>('button');
+    if (!b) return;
+    say.textContent = b.value
+      ? `Kept as ${b.value}. The record also says what was read, who answered and when.`
+      : 'Kept as "can\'t be read". Nobody has to guess, and the record says who looked.';
+  });
+}
+
 for (const box of document.querySelectorAll<HTMLElement>('[data-book]')) {
   const people = [...box.querySelectorAll('li b')];
   box.querySelector('button')!.addEventListener('click', () => {
