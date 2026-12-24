@@ -89,7 +89,7 @@ const parts = [
       <aside class="card" aria-label="On this page">
         <p><b>Fardan Ahmed Khan</b></p>
         <p>Full-stack software engineer in Lahore, Pakistan.</p>
-        <p class="acts"><a class="btn" href={write.href}>{write.label}</a></p>
+        <p class="acts"><a class="btn line" href={write.href}>{write.label}</a></p>
         <nav aria-labelledby="inside">
           <h2 id="inside">On this page</h2>
           <ul>{parts.map(([id, text]) => <li><a href={`#${id}`}>{text}</a></li>)}</ul>

@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import archivo from '@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2?url';
+import hand from '@fontsource/reenie-beanie/files/reenie-beanie-latin-400-normal.woff2?url';
 
 interface Props {
   title: string;
@@ -11,8 +12,10 @@ interface Props {
   // The picture a shared link shows. Each project and article has its own in public/og/.
   image?: string;
   article?: boolean;
+  // The home page: its first screen has a coloured ground and the handwriting of the paper form.
+  ground?: boolean;
 }
-const { title, description, schema, noindex, image = '/og.png', article } = Astro.props;
+const { title, description, schema, noindex, image = '/og.png', article, ground } = Astro.props;
 const path = Astro.url.pathname;
 // Prefixes the base path, so links keep working when the site is served from /<repo>/ on GitHub Pages.
 const to = (href: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + href;
@@ -42,12 +45,14 @@ const isActive = (href: string) => path.startsWith(to(href));
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <link rel="alternate" type="application/rss+xml" title="Writing by Fardan Ahmed Khan" href={to('/rss.xml')} />
     <link rel="preload" href={archivo} as="font" type="font/woff2" crossorigin />
+    {ground && <link rel="preload" href={hand} as="font" type="font/woff2" crossorigin />}
     <meta name="theme-color" content="#ffffff" />
     {schema && <script type="application/ld+json" is:inline set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />}
   </head>
   <body>
     <a href="#main" class="btn sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-10">Skip to content</a>
-    <header class="wrap top">
+    <header class:list={['head', { ground }]}>
+    <div class="wrap top">
       <a href={to('/')} class="name">Fardan Ahmed Khan</a>
       <nav aria-label="Main">
         <ul>
@@ -57,6 +62,7 @@ const isActive = (href: string) => path.startsWith(to(href));
           <li><a href="#contact">Write to me</a></li>
         </ul>
       </nav>
+    </div>
     </header>
     <main id="main"><slot /></main>
     <footer class="wrap foot">
