@@ -10,6 +10,8 @@ export interface Project {
   state: string;
   stack: string;
   links: { label: string; href: string }[];
+  // Describes the picture in src/assets/shots, for people who can't see it.
+  shot?: string;
 }
 
 export const projects: Project[] = [
@@ -106,6 +108,7 @@ export const projects: Project[] = [
       { label: 'Site code on GitHub', href: 'https://github.com/fardanahmed/nexushq' },
       { label: 'API code on GitHub', href: 'https://github.com/fardanahmed/nexushq-backend' },
     ],
+    shot: 'The tutor\'s first screen in NexusHQ. One payment to check with its transaction ID, two monthly fees to collect, and what was paid this month.',
   },
   {
     slug: 'one-column',
@@ -133,6 +136,7 @@ export const projects: Project[] = [
       { label: 'Open One Column', href: 'https://fardanahmed.github.io/one-column/' },
       { label: 'Code on GitHub', href: 'https://github.com/fardanahmed/one-column' },
     ],
+    shot: 'One Column with a two-column resume. An orange line jumps between the columns, and a list above it names five things to look at.',
   },
   {
     slug: 'four-eyes',

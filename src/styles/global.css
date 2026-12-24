@@ -168,7 +168,7 @@
 @media (min-width: 60rem) { .also ul { grid-template-columns: repeat(2, 1fr); } }
 .contact { padding-block: 1rem 5rem; }
 .contact p { margin-top: 1rem; max-width: 36rem; }
-.contact .acts { display: flex; flex-wrap: wrap; gap: 0.875rem; margin-top: 1.75rem; }
+.acts { display: flex; flex-wrap: wrap; gap: 0.875rem; margin-top: 1.75rem; }
 
 /* Inner pages */
 .page { padding-block: clamp(1.5rem, round(4vw, 1px), 3.5rem) 4rem; }
@@ -178,6 +178,9 @@
 .page .sheet .text h2 { font-size: 1.75rem; }
 .page .sheet .text > p, .page .sheet .text > ul { margin-top: 0.75rem; max-width: 38rem; }
 .page .sheet .text li + li { margin-top: 0.625rem; }
+/* The part you can try stays in view beside the longer text. */
+@media (min-width: 60rem) and (min-height: 48rem) { .page .side:not(:has(img)) { position: sticky; top: 1.5rem; } }
+.side img { display: block; width: 100%; height: auto; margin-top: 2rem; border: 2px solid var(--ink); }
 .facts { display: grid; gap: 0; }
 .facts > div { display: grid; gap: 0.125rem 1.5rem; padding-block: 0.875rem; border-top: 2px solid var(--ink); }
 .facts dt { font-weight: 700; }
@@ -194,7 +197,7 @@
 .page > .quiet { margin-top: 1rem; }
 .page > .back { margin-top: 2rem; font-weight: 700; }
 /* The sheet is as wide as the text, so half of it does not stay empty on a wide screen. */
-.page > article.sheet { max-width: calc(46rem + 2 * var(--gap)); }
+.page > .sheet:has(> .prose) { max-width: calc(46rem + 2 * var(--gap)); }
 .prose > ul { padding-left: 1.25rem; list-style: disc; }
 .prose pre, .prose code { font-family: ui-monospace, 'Cascadia Mono', Consolas, 'Liberation Mono', monospace; }
 .prose pre { margin-top: 1rem; padding: 1rem; background: #f1f3ff; border: 2px solid var(--ink); font-size: 0.875rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; }
