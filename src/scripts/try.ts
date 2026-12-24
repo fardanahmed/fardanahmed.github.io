@@ -32,3 +32,27 @@ for (const box of document.querySelectorAll<HTMLElement>('[data-book]')) {
     people.forEach((p, i) => (p.textContent = i === first ? 'Booked' : 'That time has just been taken'));
   });
 }
+
+for (const box of document.querySelectorAll<HTMLElement>('[data-claim]')) {
+  const say = box.querySelector<HTMLElement>('.say')!;
+  let approvedBy = '';
+  let paid = false;
+  const act = (who: string, action: string) => {
+    if (paid) return 'This one is finished. A decision cannot be changed.';
+    if (who === 'Amir') return 'Refused. This is your own expense, so someone else has to do it.';
+    if (action === 'approve') {
+      if (approvedBy) return `Already approved by ${approvedBy}. A decision cannot be changed.`;
+      if (who !== 'Bilal') return 'Refused. Noor may pay, but not approve.';
+      approvedBy = who;
+      return 'Approved by Bilal. Now someone else has to pay it.';
+    }
+    if (!approvedBy) return 'Refused. Nobody has approved it yet.';
+    if (who === approvedBy) return 'Refused. You approved it, so you cannot pay it as well.';
+    paid = true;
+    return 'Paid back by Noor. Three people saw it, and all three are on record.';
+  };
+  box.addEventListener('click', (e) => {
+    const button = (e.target as Element).closest<HTMLButtonElement>('button');
+    if (button) say.textContent = act(box.querySelector<HTMLInputElement>('input:checked')!.value, button.value);
+  });
+}

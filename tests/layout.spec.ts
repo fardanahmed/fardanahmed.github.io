@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 // Nothing may scroll sideways, on any screen, with normal or doubled text.
-const pages = ['/', '/projects/', '/projects/clinical-lab-portal/', '/about/'];
+const pages = ['/', '/projects/', '/projects/clinical-lab-portal/', '/projects/four-eyes/', '/projects/spent-once/', '/about/'];
 
 for (const path of pages) {
   test(`${path} fits every width`, async ({ page }) => {

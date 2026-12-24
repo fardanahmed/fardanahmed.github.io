@@ -56,24 +56,25 @@ export const projects: Project[] = [
     links: [],
   },
   {
-    slug: 'time-off-service',
-    name: 'Time-off service',
-    line: 'Leave requests that stay correct when the HR system behind them is down.',
+    slug: 'spent-once',
+    name: 'Spent Once',
+    line: 'Leave days that are never booked twice, even when the HR system hangs up halfway.',
     description:
-      'A NestJS leave-request service that checks every request with the HR system and approves nothing when that system is down. 23 tests.',
+      'A NestJS leave-request service that never books a day twice, even when the HR system books it and hangs up before it answers. 36 tests.',
     sheet: 'pink',
     problem: [
-      'The service takes leave requests, but another system owns the real balance. That system can be slow, wrong or down.',
+      'Another system owns the leave balance. Sometimes it books the days and the line drops before the answer arrives. Call that an error, and the person sends it again and loses the days twice.',
     ],
     built: [
-      'Each request is saved as pending first, then checked with the HR system. It ends as approved, rejected with the reason, or system error.',
-      'When the HR system is down, nothing is approved and no days are taken. The person can send the request again.',
-      'A nightly job copies the real balances back, so the two systems agree again.',
+      'A lost answer is "not clear yet". The days are held, and the HR system is asked again with the same reference until it says yes or no.',
+      'The sender picks the request id, so pressing send ten times is still one booking.',
+      'The days left are worked out from the requests, not stored a second time, so the two can\'t drift apart.',
+      'It comes with a page where you can cut the line to a pretend HR system and watch both books.',
     ],
-    checked: ['23 tests against a mock HR system that can be told to fail: 16 end to end and 7 unit tests.'],
-    state: 'A take-home assignment from 2026. I wrote the design document before the code.',
-    stack: 'NestJS, TypeORM, SQLite, Jest, Supertest',
-    links: [{ label: 'Code on GitHub', href: 'https://github.com/fardanahmed/time-off-service' }],
+    checked: ['36 tests over real HTTP, with connections that really drop. One sends ten copies of a request at the same moment and finds one booking.'],
+    state: 'It began as a take-home assignment in May 2026. I rewrote it in December, because the first version got the lost answer wrong.',
+    stack: 'NestJS, TypeScript, TypeORM, SQLite, Jest',
+    links: [{ label: 'Code on GitHub', href: 'https://github.com/fardanahmed/spent-once' }],
   },
   {
     slug: 'nexushq',
@@ -102,17 +103,30 @@ export const projects: Project[] = [
       { label: 'API code on GitHub', href: 'https://github.com/fardanahmed/nexushq-backend' },
     ],
   },
+  {
+    slug: 'four-eyes',
+    name: 'Four Eyes',
+    line: 'Expense approvals where nobody can approve their own claim, the boss included.',
+    description:
+      'A Django app for expense claims: one person sends it in, a second approves it and a third pays it. Every step is on record. 24 tests.',
+    sheet: 'canary',
+    problem: ['Many approval tools check one thing: may this person approve? Then the person who may approve sends in a claim, and approves it.'],
+    built: [
+      'Three steps, three people. You can\'t decide on your own claim, and whoever approved it can\'t pay it. An administrator follows the same rules.',
+      'Every step is saved with who did it, when, and a note. A rejection needs a reason.',
+      'When two people press a button at the same moment, one decision counts and the other person is told.',
+    ],
+    checked: ['24 tests: the rules, two people deciding at once, who can see what, and the admin pages.', 'They run on every change.'],
+    state: 'It began in 2025 as a small exercise in permissions, called PBAC. I rebuilt it in December 2026. Nobody uses it at work yet.',
+    stack: 'Python, Django, SQLite',
+    links: [{ label: 'Code on GitHub', href: 'https://github.com/fardanahmed/four-eyes' }],
+  },
 ];
 
 export const smaller = [
   {
     name: 'Cloud and code audit, ReliablyME',
     text: 'Audited the Azure account and 56 repositories, then planned the move of 8+ servers. The findings stay with the company.',
-  },
-  {
-    name: 'PBAC',
-    text: 'An expense-approval app in Django where only people with the approver permission can approve or reject.',
-    href: 'https://github.com/fardanahmed/pbac',
   },
   {
     name: 'Recite Right',

@@ -1,20 +1,20 @@
-// The leave form: the same rules as time-off-service (src/time-off-request/time-off-request.service.ts).
-export type Status = 'approved' | 'rejected' | 'error';
+// The leave form: the same rules as Spent Once (src/requests/requests.service.ts in that repository).
+export type Status = 'approved' | 'rejected' | 'unclear';
 export interface Request { name: string; days: number; online: boolean; balance: number }
 export interface Result { status: Status; text: string; balance: number }
 
 export function decide(r: Request): Result {
   const days = (n: number) => `${n} ${n === 1 ? 'day' : 'days'}`;
   if (!r.online)
-    return { status: 'error', balance: r.balance, text: 'System error. The HR system did not answer, so nothing was approved and no days were taken.' };
+    return { status: 'unclear', balance: r.balance, text: `Not clear yet. The HR system did not answer, so nobody knows if it took your ${days(r.days)}. Switch it on and it gets asked again.` };
   if (r.balance < r.days)
     return { status: 'rejected', balance: r.balance, text: `Rejected. You asked for ${days(r.days)} and the HR system says you have ${r.balance}.` };
   const balance = r.balance - r.days;
   return { status: 'approved', balance, text: `Approved. The HR system took ${days(r.days)} and you have ${balance} left.` };
 }
 
-export const stampText: Record<Status, string> = { approved: 'APPROVED', rejected: 'REJECTED', error: 'SYSTEM ERROR' };
-export const stampColor: Record<Status, string> = { approved: '#0a6b43', rejected: '#b5122b', error: '#b5122b' };
+export const stampText: Record<Status, string> = { approved: 'APPROVED', rejected: 'REJECTED', unclear: 'NOT CLEAR YET' };
+export const stampColor: Record<Status, string> = { approved: '#0a6b43', rejected: '#b5122b', unclear: '#8a5200' };
 export const W = 1000;
 export const H = 1300;
 const INK = '#232d86';
