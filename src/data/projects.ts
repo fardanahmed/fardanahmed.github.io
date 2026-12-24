@@ -68,7 +68,7 @@ export const projects: Project[] = [
     line: 'One monthly report per hotel. When a number is missing, the report says why.',
     machine: 'Joins hotel revenue with six marketing sources.',
     person: 'Reads why a figure is missing. It is never printed as zero.',
-    picture: { alt: 'A sample monthly report with made-up numbers. The source for ad clicks is unticked, and its line says: Missing, Google Ads sent no data for this month.', field: [50, 31.2, 46.4, 24.1] },
+    picture: { alt: 'A sample monthly report with made-up numbers. The source for ad clicks is unticked, and its line says: Missing, Google Ads sent no data for this month.', field: [50, 32.9, 46.9, 19.5] },
     description:
       'A TypeScript reporting engine that joins hotel revenue with six marketing sources and labels every missing figure with its reason.',
     problem: [
@@ -90,7 +90,7 @@ export const projects: Project[] = [
     line: 'Leave days that are never booked twice, even when the HR system hangs up halfway.',
     machine: 'Holds the days and asks the HR system again with the same reference.',
     person: 'Can press send ten times. It is still one booking.',
-    picture: { alt: 'The leave form of Spent Once with the HR system switched off. A request for 3 days was sent, and its line in the list says: Not clear yet.', field: [3.6, 86.2, 92.9, 10] },
+    picture: { alt: 'The leave form of Spent Once with the HR system switched off. A request for 3 days was sent, and its line in the list says: Not clear yet.', field: [3.1, 86.7, 93.8, 9.9] },
     description:
       'A NestJS leave-request service that never books a day twice, even when the HR system books it and hangs up before it answers. 41 tests.',
     problem: [
@@ -114,7 +114,7 @@ export const projects: Project[] = [
     line: 'Paper order forms become patient records, and a person checks every field first.',
     machine: 'Azure Document Intelligence reads the handwritten form.',
     person: 'Staff check each field beside the scan before the record is saved.',
-    picture: { alt: 'The demo of the lab portal. A handwritten form says 14 March. Beside it are the three fields the reader found: patient, sample, and a date read as 19 March.', field: [51.9, 61.2, 44.5, 16.2] },
+    picture: { alt: 'The demo of the lab portal. A handwritten form says 14 March. Beside it are the three fields the reader found: patient, sample, and a date read as 19 March.', field: [51.9, 61.2, 45, 16.1] },
     description:
       'How I built an OCR portal for a clinical lab: Azure reads the paper order form, staff check each field beside the scan, then it is saved.',
     problem: [
@@ -168,7 +168,7 @@ export const projects: Project[] = [
     line: 'Expense approvals where nobody can approve their own claim, the boss included.',
     machine: 'Refuses a decision on your own claim, and a payment by whoever approved it.',
     person: 'One sends it in, a second approves, a third pays. Every step is on record.',
-    picture: { alt: 'The demo of Four Eyes. Amir, who sent the expense in, pressed Approve. The answer says: Refused. This is your own expense, so someone else has to do it.', field: [3.6, 81, 92.9, 14.2] },
+    picture: { alt: 'The demo of Four Eyes. Amir, who sent the expense in, pressed Approve. The answer says: Refused. This is your own expense, so someone else has to do it.', field: [3.1, 81.4, 93.8, 14.4] },
     description:
       'A Django app for expense claims: one person sends it in, a second approves it and a third pays it. Every step is on record. 30 tests.',
     problem: ['Many approval tools check one thing: may this person approve? Then the person who may approve sends in a claim, and approves it.'],

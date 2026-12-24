@@ -37,23 +37,38 @@ const schema = {
   title="Fardan Ahmed Khan, full-stack software engineer"
   description="Full-stack software engineer in Lahore. I build the step where a person checks the machine: forms read by software, approvals, reports. Open to remote roles."
   schema={schema}
+  ground
 >
-  <div class="wrap hero">
-    <p class="who-i-am">Full-stack software engineer in Lahore. Open to remote roles and relocation.</p>
-    {/* The text of the heading is the right sentence. The two misread letters are drawn by the stylesheet over the letter m. */}
-    <h1 aria-label="I build the step where a person checks the machine.">I build the step where a person checks the <span class="word"><button class="mis" type="button" aria-pressed="false" aria-label="The machine read two letters wrong here: r n. Press to correct them to m."><span>m</span></button>achine.</span></h1>
-    <p class="note" role="status"><span class="ask">The machine read "rnachine". It was not sure about two letters. Press them.</span><span class="done" hidden><b>Checked by a person: you.</b> That step is what I build.</span></p>
-    <div class="doors">
-      <a class="door" href={to('/paper-forms-to-data/')}><b>I have a process with paper or AI in it</b><small>How a first small job with me would go</small><i aria-hidden="true">→</i></a>
-      <a class="door" href="#contact"><b>I'm hiring</b><small>Resume, four projects with their tests, how to reach me</small><i aria-hidden="true">→</i></a>
+  <section class="hero">
+    <div class="wrap">
+      <div class="words">
+        <p class="who-i-am">Full-stack software engineer in Lahore. Open to remote roles and relocation.</p>
+        <h1>I build the step where a person checks the machine.</h1>
+        <p class="doors">
+          <a class="btn" href="#contact">I'm hiring</a>
+          <a class="way" href={to('/paper-forms-to-data/')}>I have a process with paper or AI in it</a>
+        </p>
+        <p class="reach"><a href={to('/Fardan-Ahmed-Khan-resume.pdf')}>Resume (PDF)</a></p>
+      </div>
+      {/* The form of the lab portal's demo. The date is written as 14 March, the machine read 19 March. A press is the person's check. */}
+      <figure class="form" aria-label="A paper order form, and what software read on it">
+        <div class="sheet">
+          <p class="ftitle">Order form. The patient is made up.</p>
+          <dl>
+            <div><dt>Patient</dt><dd>Sara Malik</dd></div>
+            <div><dt>Sample</dt><dd>Blood sample</dd></div>
+            <div class="doubt">
+              <dt>Date</dt>
+              <dd>
+                <button class="lens" type="button" aria-pressed="false" aria-label="Date, as written: 14 March. The machine read 19 March and was not sure. Press to check it."><span class="glass">14 March</span><svg class="tick" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 27c5 4 9 9 12 15C24 24 33 12 44 4" /></svg></button>
+              </dd>
+            </div>
+          </dl>
+          <p class="note" role="status"><span class="ask">The machine read "19 March". It was not sure. Press the date.</span><span class="done" hidden><b>Checked by a person: you.</b> That step is what I build.</span></p>
+        </div>
+      </figure>
     </div>
-    <p class="reach">
-      <a href={to('/Fardan-Ahmed-Khan-resume.pdf')}>Resume (PDF)</a>
-      <a href="mailto:fardanijaz@gmail.com">Email me</a>
-      <a href="https://linkedin.com/in/fardan-ahmed">LinkedIn</a>
-      <a href="https://github.com/fardanahmed">GitHub</a>
-    </p>
-  </div>
+  </section>
 
   <section class="wrap proofs" aria-labelledby="built">
     <h2 id="built">What I built</h2>
@@ -64,36 +79,24 @@ const schema = {
         const place = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`;
         return (
           <li class="proof">
-            <div>
-              <h3><a href={to(`/projects/${p.slug}/`)}>{p.name}</a></h3>
-              <p class="line">{p.line}</p>
-              <p class="does"><span class="m"><b>Machine</b> {p.machine}</span><span class="p"><b>Person</b> {p.person}</span></p>
-              <p class="checked"><b>Checked:</b> {p.proof}</p>
-              <p class="more">
-                <a href={to(`/projects/${p.slug}/`)}>How I built {p.links.length ? p.name : `the ${p.name.toLowerCase()}`}</a>
-                {live(p.links[0]?.href) && <a href={p.links[0].href}>{p.links[0].label}</a>}
-              </p>
-            </div>
             {/* The picture shows the demo, so it leads to the demo itself. */}
             <a class="shot" href={to(`/projects/${p.slug}/#try`)}>
               <Image src={shots[`../assets/shots/${p.slug}-proof.png`].default} alt={p.picture!.alt} widths={widths} sizes={sizes} loading="lazy" />
               <span class="box" style={place}></span>
               <span class="pen" style={place}></span>
             </a>
+            <div>
+              <h3><a href={to(`/projects/${p.slug}/`)}>{p.name}</a></h3>
+              <p class="line">{p.line}</p>
+              <p class="does"><span class="m"><b>Machine</b> {p.machine}</span><span class="p"><b>Person</b> {p.person}</span></p>
+              <p class="checked"><b>Checked:</b> {p.proof}</p>
+              <p class="more"><a href={to(`/projects/${p.slug}/`)}>How I built {p.links.length ? p.name : `the ${p.name.toLowerCase()}`}</a></p>
+            </div>
           </li>
         );
       })}
     </ul>
   </section>
-
-  <Contact title="The person is me.">
-    <p class="lede">I'm Fardan, a full-stack software engineer in Lahore. I work in TypeScript, React and Node.js, and I'm open to remote roles and relocation.</p>
-    <dl class="now">
-      <div><dt>Now</dt><dd>Contract Web Developer for a hospitality marketing agency in the USA</dd></div>
-      <div><dt>Also</dt><dd>Software Engineer at Averywell, <span class="whitespace-nowrap">part-time</span></dd></div>
-      <div><dt>Degree</dt><dd>BSc Computer Science, University of the People, 2026</dd></div>
-    </dl>
-  </Contact>
 
   <section class="wrap rows dated" aria-labelledby="writing">
     <h2 id="writing">Writing</h2>
@@ -128,15 +131,24 @@ const schema = {
       ))}
     </ul>
   </section>
+
+  <Contact title="The person is me.">
+    <p class="lede">I'm Fardan, a full-stack software engineer in Lahore. I work in TypeScript, React and Node.js, and I'm open to remote roles and relocation.</p>
+    <dl class="now">
+      <div><dt>Now</dt><dd>Contract Web Developer for a hospitality marketing agency in the USA</dd></div>
+      <div><dt>Also</dt><dd>Software Engineer at Averywell, <span class="whitespace-nowrap">part-time</span></dd></div>
+      <div><dt>Degree</dt><dd>BSc Computer Science, University of the People, 2026</dd></div>
+    </dl>
+  </Contact>
 </Base>
 
 <script>
   // The whole behaviour of the first screen. It changes no address, so one press of "back" leaves the page.
-  const mis = document.querySelector<HTMLButtonElement>('.mis')!;
+  const lens = document.querySelector<HTMLButtonElement>('.lens')!;
   const hero = document.querySelector<HTMLElement>('.hero')!;
-  mis.addEventListener('click', () => {
-    const ok = mis.getAttribute('aria-pressed') !== 'true';
-    mis.setAttribute('aria-pressed', String(ok));
+  lens.addEventListener('click', () => {
+    const ok = lens.getAttribute('aria-pressed') !== 'true';
+    lens.setAttribute('aria-pressed', String(ok));
     hero.toggleAttribute('data-ok', ok);
     hero.querySelector<HTMLElement>('.ask')!.hidden = ok;
     hero.querySelector<HTMLElement>('.done')!.hidden = !ok;

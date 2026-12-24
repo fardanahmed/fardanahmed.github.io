@@ -2,17 +2,19 @@
 @import '@fontsource-variable/archivo/standard.css';
 @import '@fontsource/reenie-beanie/latin-400.css';
 
-/* Light on every screen, also when the computer is set to dark. Two colours, each with one meaning: teal is what the machine did, red is what a person did.
-   The machine's mark is a box and its words are in the typewriter face. A person's mark is a ring and their words are in the hand face.
-   Nothing else is coloured, and nothing but the machine speaks in the typewriter face (code is code). */
+/* Light on every screen, also when the computer is set to dark. One place to look on each screen, so almost nothing is bold and nothing is black.
+   The ink is plum. Peach is the ground of the first screen and of the last block, everything between them is white.
+   Two colours have a meaning: teal is what the machine did, raspberry is what a person did, and the one filled button on a screen is raspberry too.
+   The machine's mark is a box and its words are in the typewriter face. A person's mark is a ring and their words are in the hand face. */
 :root {
-  --paper: #fff; --ink: #0d0f12; --quiet: #4a505b; --unsure: #767c86; --soft: #f3f4f2; --hair: #c9ccd1;
+  --paper: #fff; --ground: #fbe3da; --ink: #5a2152; --quiet: #75526d; --unsure: #8a6a82; --soft: #fbf3ef; --hair: #e6d3cf; --edge: #9a7f92;
   --machine: #0a736e; --machine-soft: #e3f4f1;
-  --person: #c8102e; --person-soft: #fde7e9; --person-block: #c8102e;
+  --person: #b3134f; --person-soft: #fde9ef; --go: #b3134f;
   --mono: ui-monospace, 'Cascadia Mono', Consolas, 'Liberation Mono', monospace;
   --hand: 'Reenie Beanie', 'Segoe Print', cursive;
   /* The vw caps here and on the headings do nothing at normal letter sizes. They hold when the browser's own letter size is doubled on a phone. */
   --gap: clamp(min(1.25rem, 6.25vw), round(4vw, 2px), 3rem);
+  --room: clamp(4rem, 9vw, 7rem);
   color-scheme: light;
 }
 /* On a wide screen every letter is at least 18 px and the page uses more of the width. */
@@ -29,12 +31,13 @@
     overflow-wrap: break-word;
     -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3 { font-weight: 900; line-height: 1; letter-spacing: -0.03em; text-wrap: balance; }
-  h2 { font-size: min(clamp(2rem, 1.4rem + 2.6vw, 3.5rem), 10.5vw); }
-  h3 { font-size: min(1.5rem, 7.5vw); letter-spacing: -0.015em; line-height: 1.1; }
+  h1, h2, h3 { font-weight: 560; line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
+  h2 { font-size: min(clamp(1.625rem, 1.3rem + 1.4vw, 2.375rem), 9vw); }
+  h3 { font-size: min(1.375rem, 7.5vw); font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; }
+  b, strong { font-weight: 600; }
   p, li { text-wrap: pretty; }
-  a { color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
-  a:hover { text-decoration-thickness: 4px; }
+  a { color: inherit; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: text-decoration-color 0.15s; }
+  a:hover { text-decoration-color: var(--go); }
   button, input { font: inherit; color: inherit; }
   button { cursor: pointer; }
   :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
@@ -47,116 +50,146 @@
 .m, .p { display: block; position: relative; padding-left: 1.5rem; }
 .m::before, .p::before { content: ''; position: absolute; left: 0; box-sizing: border-box; }
 .m::before { top: 0.45em; width: 0.7rem; height: 0.7rem; background: var(--machine); }
-.p::before { top: 0.38em; width: 0.85rem; height: 0.85rem; border: 0.19rem solid var(--person); border-radius: 50%; }
+.p::before { top: 0.38em; width: 0.85rem; height: 0.85rem; border: 0.17rem solid var(--person); border-radius: 50%; }
 .m b { color: var(--machine); }
 .p b { color: var(--person); }
 
-/* Header, footer */
-.top { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; padding-block: 0.75rem; }
+/* Header, footer. On the home page the header stands on the ground of the first screen. */
+.head.ground { background: var(--ground); }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; padding-block: 0.75rem; font-size: 1rem; }
 .top a { display: inline-block; padding-block: 0.625rem; text-decoration: none; }
-.top a:hover, .top a[aria-current] { text-decoration: underline; }
-.top .name { margin-right: auto; font-weight: 800; }
+.top nav a { color: var(--quiet); transition: color 0.15s; }
+.top nav a:hover, .top a[aria-current] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--go); }
+.top .name { margin-right: auto; font-weight: 600; }
 .top ul, .foot ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 /* On a phone the name has a row and the menu has the next. */
 @media (max-width: 44.99rem) {
   .top { padding-block: 0.25rem; }
-  .top nav { flex-basis: 100%; font-size: 1rem; }
-  .top ul { gap: 0 1.125rem; }
+  .top nav { flex-basis: 100%; }
+  .top ul { gap: 0 min(1.125rem, 3.6vw); }
 }
-.foot { margin-top: 4rem; padding-block: 1.5rem 3rem; border-top: 3px solid var(--ink); font-size: 1rem; }
+.foot { padding-block: 1.5rem 3rem; font-size: 1rem; color: var(--quiet); }
 /* Links that stand alone get a touch area of 44 px. Links inside a sentence stay as they are. */
-.foot a, .reach a, .more a:not(.btn), .list .open a, .back a, .card li a, .prose tbody th a { display: inline-block; padding-block: 0.625rem; }
+.foot a, .reach a, .way, .acts a:not(.btn), .more a, .list .open a, .back a, .card li a, .prose tbody th a { display: inline-block; padding-block: 0.625rem; }
 
-/* Buttons. Hover lifts them off the page, a press puts them back. */
+/* Buttons. One filled button on a screen. Hover lifts it a little, a press puts it back. */
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0.5rem min(1.25rem, 6vw); max-width: 100%;
-  background: var(--ink); color: var(--paper); border: 3px solid var(--ink); border-radius: 0; font-weight: 800; text-align: center; text-decoration: none; overflow-wrap: anywhere;
+  display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0.5rem min(1.5rem, 6vw); max-width: 100%;
+  background: var(--go); color: #fff; border: 1.5px solid var(--go); border-radius: 1.75rem; font-weight: 600; text-align: center; text-decoration: none; overflow-wrap: anywhere;
   transition: translate 0.12s, box-shadow 0.12s;
 }
-.btn.line { background: transparent; color: var(--ink); }
-.btn:hover { translate: -3px -3px; box-shadow: 3px 3px 0 var(--ink); }
+.btn.line { background: transparent; color: var(--ink); border-color: var(--edge); }
+.btn:hover { translate: 0 -2px; box-shadow: 0 0.6rem 1rem -0.6rem color-mix(in srgb, var(--go) 70%, transparent); }
+.btn.line:hover { border-color: var(--ink); box-shadow: 0 0.6rem 1rem -0.7rem color-mix(in srgb, var(--ink) 50%, transparent); }
 .btn:active { translate: 0 0; box-shadow: none; }
-.acts { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; margin-top: 1.5rem; }
 
-/* First screen */
-.hero { border-top: 3px solid var(--ink); padding-block: 1rem clamp(2.5rem, 6vw, 4.5rem); }
-/* Role, city and what I'm open to: the first thing an employer reads. */
-.who-i-am { max-width: 60rem; font-size: clamp(1.125rem, 0.95rem + 0.8vw, 1.5rem); font-weight: 700; line-height: 1.3; }
-.hero h1 { margin-top: clamp(1.125rem, 5vw, 4rem); font-size: min(clamp(2.75rem, 1rem + 7vw, 6.75rem), 13.2vw); line-height: 0.98; letter-spacing: -0.04em; }
-.word { position: relative; white-space: nowrap; }
-.hero:not([data-ok]) .word { color: var(--unsure); }
-/* A person's pencil beside the print: only drawn, never in the text. */
-.hero:not([data-ok]) .word::before { content: 'm?'; content: 'm?' / ''; position: absolute; left: 2.45em; top: -0.1em; font: 400 0.5em/1 var(--hand); letter-spacing: 0; color: var(--person); rotate: -8deg; }
+/* First screen. One thing leads: a paper form with the lens over the value the machine was not sure of. Then the sentence, then one button. */
+.hero { background: var(--ground); overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr); }
+.who-i-am { max-width: 27rem; color: var(--quiet); font-size: 1.0625rem; line-height: 1.4; }
+.hero h1 { margin-top: 0.875rem; font-size: min(clamp(2.25rem, 1.05rem + 3.1vw, 3.75rem), 9.2vw); line-height: 1.06; letter-spacing: -0.025em; }
+/* The two ways in: the filled button, and beside it a plain link. */
+.doors { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.5rem; margin-top: 1.5rem; }
+.reach { font-size: 1rem; color: var(--quiet); }
 
-/* The two misread letters. In the page's text this is the letter m, so the heading reads "machine" to a screen reader and to a search engine. What is drawn is "rn", which looks the same and means the same word. */
-.mis { all: unset; position: relative; display: inline-block; cursor: pointer; margin-inline: 0.05em 0.07em; border-radius: 0.2em; }
-.mis > span { position: absolute; opacity: 0; }
-.mis::before { content: 'rn'; content: 'rn' / ''; color: var(--ink); }
-/* The machine's box, and the one piece of glass on the site. The plain parts come first: they cost a cheap phone nothing. */
-.mis::after {
-  content: ''; position: absolute; inset: 0.1em -0.07em -0.03em; border: 0.03em solid var(--machine); border-radius: 0.14em;
-  background: linear-gradient(140deg, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0) 42%), color-mix(in srgb, var(--machine) 16%, transparent);
-  box-shadow: inset 0 0.025em 0 rgb(255 255 255 / 0.85), inset 0 -0.04em 0.07em color-mix(in srgb, var(--machine) 40%, transparent), 0 0.05em 0.16em rgb(0 0 0 / 0.25);
+/* The paper form. Its measures are in em: one em is a 47th of the sheet, so the whole sheet follows the window. */
+.form { font-size: 1rem; }
+.sheet { box-sizing: border-box; position: relative; background: #fff; border-radius: 0.3em; box-shadow: 0 0 0 1px rgb(120 50 40 / 0.06), 0 2.2em 4.4em -2.1em rgb(120 50 40 / 0.6); }
+.sheet .ftitle, .sheet dt { color: var(--quiet); }
+.sheet dd { font-family: var(--hand); line-height: 0.95; white-space: nowrap; }
+.sheet dl > div { border-bottom: 0.1em solid var(--hair); }
+/* The lens: the one piece of glass on the site. Under it the handwriting is larger. It takes no room, so nothing moves when it lifts off. */
+.lens { all: unset; position: relative; display: inline-block; cursor: pointer; }
+.lens .glass { position: relative; z-index: 1; display: inline-block; transform-origin: 0 0; scale: var(--big); transition: scale 0.3s cubic-bezier(0.3, 0.7, 0.3, 1); }
+.lens .glass::before, .lens .glass::after { content: ''; position: absolute; z-index: -1; border-radius: 9em; transition: opacity 0.25s, translate 0.3s, scale 0.3s; }
+.lens .glass::before {
+  inset: -0.12em -0.44em -0.15em -0.36em; border: 0.02em solid #fff;
+  background: linear-gradient(135deg, #fff 0, #fff 22%, #ffb9a8 100%);
+  box-shadow: inset 0 0.02em 0 #fff, inset 0 -0.12em 0.18em -0.08em rgb(200 60 60 / 0.2), 0 0 0 0.015em rgb(200 70 70 / 0.5), 0 0.17em 0.3em -0.12em rgb(110 40 40 / 0.5);
 }
-.mis:focus-visible { outline: 0.035em solid var(--ink); outline-offset: 0.12em; }
-/* The glass: only where a pointer can hover and nobody asked for less. */
+/* The light on the glass. */
+.lens .glass::after { left: 6%; right: 44%; top: -0.07em; height: 0.09em; background: linear-gradient(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0)); }
+.lens:focus-visible { outline: 0; }
+.lens:focus-visible .glass { outline: 0.045em solid var(--ink); outline-offset: 0.2em; border-radius: 9em; }
+/* A person's tick, in a person's colour. It is drawn once, after the glass has gone. */
+.tick { display: inline-block; width: 0.62em; height: 0.62em; margin-left: 0.22em; overflow: visible; opacity: 0; }
+.tick path { fill: none; stroke: var(--person); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 76; stroke-dashoffset: 76; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .mis::before { display: inline-block; transition: scale 0.18s; transform-origin: 50% 85%; }
-  .mis::after { backdrop-filter: blur(0.6px) saturate(1.7) brightness(1.05); transition: translate 0.18s, scale 0.18s, box-shadow 0.18s; }
-  .mis:hover::before, .mis:focus-visible::before { scale: 1.07; }
-  .mis:hover::after, .mis:focus-visible::after { translate: -0.012em -0.03em; scale: 1.08; box-shadow: inset 0 0.025em 0 rgb(255 255 255 / 0.9), inset 0 -0.04em 0.07em color-mix(in srgb, var(--machine) 40%, transparent), 0 0.12em 0.3em rgb(0 0 0 / 0.3); }
-  .mis:active::after { translate: 0 0; scale: 0.97; }
+  .lens:hover .glass::before { translate: 0 -0.03em; box-shadow: inset 0 0.02em 0 #fff, inset 0 -0.12em 0.18em -0.08em rgb(200 60 60 / 0.2), 0 0 0 0.015em rgb(200 70 70 / 0.6), 0 0.26em 0.4em -0.14em rgb(110 40 40 / 0.5); }
+  .lens:active .glass::before { translate: 0 0; scale: 0.985; }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  .mis::after { background: none; box-shadow: none; border-width: 0.045em; backdrop-filter: none; }
+  .lens .glass::before { background: #fff; box-shadow: 0 0 0 0.03em var(--machine); }
+  .lens .glass::after { content: none; }
 }
-/* Corrected: the real letter, and a person's ring where the machine's box was. */
-.mis[aria-pressed='true'] > span { position: static; opacity: 1; }
-.mis[aria-pressed='true']::before { content: none; }
-.mis[aria-pressed='true']::after { inset: 0.12em -0.09em -0.02em; border: 0.035em solid var(--person); border-radius: 50% 46% 52% 44%; rotate: -4deg; background: none; box-shadow: none; backdrop-filter: none; scale: 1; translate: 0 0; }
-
-.note { margin-top: 1rem; min-height: 3.2em; max-width: 44rem; line-height: 1.4; }
-/* The machine speaks in the typewriter face. */
-.note .ask { font: 1rem/1.5 var(--mono); color: var(--machine); }
+/* Checked: the glass lifts off, the date stands on the paper as it was written, and it has a tick. */
+.hero[data-ok] .lens .glass { scale: 1; }
+.hero[data-ok] .lens .glass::before, .hero[data-ok] .lens .glass::after { opacity: 0; translate: 0 -0.45em; scale: 1.1; }
+.hero[data-ok] .tick { opacity: 1; }
+.hero[data-ok] .tick path { stroke-dashoffset: 0; transition: stroke-dashoffset 0.28s 0.14s ease-out; }
+/* The line under the date. The machine speaks in the typewriter face, a person in the hand face. Its letters follow the reader's letter size, not the sheet. */
+.note { line-height: 1.4; font-size: 1rem; }
+.note .ask { font: 1rem/1.45 var(--mono); color: var(--machine); }
 .note .ask::before { content: ''; display: inline-block; width: 0.7rem; height: 0.7rem; margin-right: 0.6rem; background: var(--machine); }
 .note .done b { font: 400 min(2rem, 9vw)/1 var(--hand); color: var(--person); margin-right: 0.5rem; }
-/* The two ways in. They are complete buttons from the start and step forward once the word is checked. */
-.doors { display: grid; gap: 0.875rem; margin-top: 1rem; }
-.door { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.125rem min(1rem, 3vw); padding: 0.9rem min(1.125rem, 4.5vw); border: 3px solid var(--ink); text-decoration: none; transition: translate 0.12s, box-shadow 0.12s, background 0.2s, color 0.2s; }
-.door b { font-size: 1.375rem; font-weight: 800; line-height: 1.2; }
-.door small { grid-column: 1; font-size: 1rem; line-height: 1.35; color: var(--quiet); }
-.door i { grid-row: 1 / 3; grid-column: 2; font-style: normal; font-size: min(1.75rem, 7vw); font-weight: 800; transition: translate 0.12s; }
-.door:hover { translate: -3px -3px; box-shadow: 3px 3px 0 var(--ink); }
-.door:hover i { translate: 4px 0; }
-.door:active { translate: 0 0; box-shadow: none; }
-.hero[data-ok] .door { background: var(--ink); color: var(--paper); }
-.hero[data-ok] .door small { color: inherit; }
-.hero[data-ok] .door:hover { box-shadow: 3px 3px 0 var(--person); }
-.reach { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 0.75rem; font-weight: 700; }
-@media (min-width: 45rem) { .doors { grid-template-columns: 1fr 1fr; } }
-/* On a phone both ways in must stand on the first screen, so each is one line of words. */
-@media (max-width: 44.99rem) { .doors { gap: 0.625rem; } .door { padding-block: 0.7rem; } .door small { display: none; } .door i { grid-row: 1; } }
 
-/* What I built: one row per project, the words on one side and a real picture on the other. */
-.proofs { padding-block: 1rem 4rem; }
-.proofs > p { margin-top: 0.75rem; max-width: 40rem; font-size: 1.25rem; }
-.proofs > ul { margin-top: 2rem; border-bottom: 3px solid var(--ink); }
-.proof { display: grid; gap: 1.5rem var(--gap); padding-block: 2rem; border-top: 3px solid var(--ink); }
+/* A wide screen: the words on the left, the sheet on the right and larger than its half, so it leaves the screen. Lens, sentence and button lie on one path. */
+@media (min-width: 60rem) {
+  .hero .wrap { grid-template-columns: minmax(0, 11fr) minmax(0, 12fr); gap: var(--gap); height: clamp(31rem, 100svh - 13.5rem, 44rem); }
+  .words { align-self: center; padding-bottom: 1.5rem; }
+  .form { --big: 1.68; align-self: start; margin-top: 1.25em; font-size: clamp(0.72rem, min(1.111vw, 1.85svh), 1.0625rem); }
+  .sheet { width: 47.5em; padding: 2.8em 4em 2em; rotate: 5deg; transform-origin: 0 0; }
+  .sheet .ftitle { font-size: 1.0625em; margin-bottom: 1.4em; }
+  .sheet dt { font-size: 1.0625em; }
+  .sheet dd { font-size: 3.875em; }
+  .sheet dl > div { padding: 0.3em 0 0.45em; margin-bottom: 1.1em; }
+  .sheet .doubt dd { padding-top: 0.22em; }
+  .note { margin-top: 4.4em; min-height: 3.2rem; max-width: min(100%, 50vw - var(--gap) - 3em); }
+}
+/* A phone: the sheet first and whole, then the words. It leaves the screen on the right only. */
+@media (max-width: 59.99rem) {
+  .hero .wrap { padding-bottom: 1.75rem; }
+  .form { --big: 1.6; order: -1; margin: 0.25rem 0 1.1rem; }
+  .who-i-am { font-size: 1rem; }
+  .hero h1 { margin-top: 0.625rem; }
+  .doors { margin-top: 1rem; }
+  .sheet { width: calc(100% + var(--gap) + 2.5rem); padding: 1rem 1.5rem 0.75rem 1.75rem; rotate: 2deg; transform-origin: 0 0; }
+  .sheet .ftitle, .sheet dt { font-size: 0.875rem; line-height: 1.25; }
+  .sheet .ftitle { margin-bottom: 0.4rem; }
+  .sheet dd { font-size: min(2.125rem, 9vw); }
+  .sheet dl > div { padding: 0.15rem 0 0.3rem; margin-bottom: 0.35rem; }
+  .sheet .doubt dd { padding-top: 0.45rem; }
+  .note { margin-top: min(2.4rem, 10vw); min-height: 2.75rem; max-width: calc(100vw - 2 * var(--gap) - 2rem); }
+  .note .ask { font-size: min(0.9375rem, 4.4vw); }
+}
+
+/* What I built: one row per project. The picture leads, the name and one line follow, the rest is small and quiet. Space parts the rows. */
+.proofs { padding-block: var(--room) 0; }
+.proofs > p { margin-top: 0.75rem; max-width: 40rem; color: var(--quiet); }
+.proofs > ul { display: grid; gap: var(--room); margin-top: clamp(2.5rem, 5vw, 4rem); }
+.proof { display: grid; gap: 1.5rem var(--gap); }
 .proof > * { min-width: 0; }
-.proof h3 { font-size: min(clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem), 9vw); }
+.proof h3 { font-size: min(clamp(1.5rem, 1.25rem + 0.9vw, 2rem), 8vw); }
 .proof h3 a { text-decoration: none; }
-.proof h3 a:hover { text-decoration: underline; }
-.proof .line { margin-top: 0.5rem; max-width: 34rem; font-size: 1.25rem; line-height: 1.35; }
-.proof .does { display: grid; gap: 0.5rem; margin-top: 1.25rem; max-width: 34rem; }
-.proof .checked { margin-top: 1.25rem; max-width: 34rem; }
-.more { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; margin-top: 0.5rem; font-weight: 700; }
-@media (min-width: 60rem) { .proof { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; } }
+.proof h3 a:hover { text-decoration: underline; text-decoration-color: var(--go); }
+.proof .line { margin-top: 0.5rem; max-width: 34rem; line-height: 1.4; }
+.proof .does { display: grid; gap: 0.375rem; margin-top: 1.25rem; max-width: 34rem; }
+.proof .does, .proof .checked { font-size: 1rem; color: var(--quiet); }
+.proof .checked { margin-top: 0.75rem; max-width: 34rem; }
+.proof .checked b { font-weight: 500; color: var(--ink); }
+.more { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; margin-top: 0.5rem; font-weight: 500; }
+@media (min-width: 60rem) { .proof { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; } }
 /* The picture, with the machine's box and a person's ring on the one field that matters. */
 .shot { position: relative; display: block; }
-.shot img { display: block; width: 100%; height: auto; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 1rem; }
+.proof .shot { transition: translate 0.15s; }
+.proof .shot img { transition: box-shadow 0.15s; }
+.proof .shot:hover { translate: 0 -3px; }
+.proof .shot:hover img { box-shadow: 0 1.5rem 2rem -1.5rem color-mix(in srgb, var(--ink) 45%, transparent); }
 /* Both marks stand a little outside the field, so they never cover its letters. Their room is in percent of the picture: it stays small when the letters of the browser are large. */
 .shot .box, .shot .pen { position: absolute; box-sizing: content-box; pointer-events: none; }
-.shot .box { --w: clamp(2px, 0.22vw, 3px); padding: 1.2%; margin: calc(-1.2% - var(--w)); border: var(--w) solid var(--machine); background: color-mix(in srgb, var(--machine) 10%, transparent); }
+.shot .box { --w: clamp(1.5px, 0.16vw, 2px); padding: 1.2%; margin: calc(-1.2% - var(--w)); border: var(--w) solid var(--machine); background: color-mix(in srgb, var(--machine) 8%, transparent); }
 .shot .pen { --w: clamp(2.5px, 0.3vw, 4px); padding: 3.5% 4%; margin: calc(-3.5% - var(--w)) calc(-4% - var(--w)); border: var(--w) solid var(--person); border-radius: 50% 46% 52% 44%; rotate: -1.5deg; }
 /* With a pointer the ring draws itself when the row is under it or has the keyboard. On a phone it is simply there. Nothing moves on scroll. */
 @property --drawn { syntax: '<angle>'; inherits: false; initial-value: 360deg; }
@@ -165,54 +198,48 @@
   .proof:hover .pen, .proof:focus-within .pen { --drawn: 360deg; }
 }
 
-/* The person. The second colour block of the page: red is what a person did. */
-.person { background: var(--person-block); color: #fff; padding-block: clamp(2.5rem, 6vw, 4.5rem); }
-.person :focus-visible { outline-color: #fff; }
+/* The person: the last block of every page, on the ground of the first screen. */
+.person { margin-top: var(--room); background: var(--ground); padding-block: clamp(3.5rem, 8vw, 6rem); }
 .person p { margin-top: 1rem; max-width: 38rem; }
-.person .lede { font-size: 1.25rem; }
-.now { display: grid; gap: 0.25rem; margin-top: 1.25rem; font-size: 1rem; }
+.person .lede { font-size: 1.25rem; line-height: 1.4; }
+.now { display: grid; gap: 0.25rem; margin-top: 1.25rem; font-size: 1rem; color: var(--quiet); }
 .now div { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); }
-.now dt { font-weight: 800; }
+.now dt { font-weight: 500; color: var(--ink); }
 /* Very large letters on a phone: the label goes above its line. */
 @media (max-width: 19.99rem) { .now div { grid-template-columns: minmax(0, 1fr); } }
-.person .btn { background: #fff; color: #0d0f12; border-color: #fff; }
-.person .btn.line { background: transparent; color: #fff; }
-.person .btn:hover { box-shadow: 3px 3px 0 #0d0f12; }
 
-/* Writing and smaller work: plain rows */
-.rows { padding-block: 4rem 0; }
-.rows ul { margin-top: 1.5rem; border-bottom: 1px solid var(--ink); }
-.rows li { display: grid; gap: 0.25rem var(--gap); padding-block: 1.125rem; border-top: 1px solid var(--ink); }
+/* Writing and smaller work: plain rows, parted by space */
+.rows { padding-block: var(--room) 0; }
+.rows ul { display: grid; gap: 2rem; margin-top: 2rem; }
+.rows li { display: grid; gap: 0.25rem var(--gap); }
 .rows time { color: var(--quiet); font-size: 1rem; }
 .rows h3 a { text-decoration: none; }
-.rows h3 a:hover { text-decoration: underline; }
+.rows h3 a:hover { text-decoration: underline; text-decoration-color: var(--go); }
 .rows li p { color: var(--quiet); }
 @media (min-width: 60rem) {
   .rows li { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: baseline; }
   .rows.dated li { grid-template-columns: 11rem minmax(0, 5fr) minmax(0, 6fr); }
 }
 
-/* Inner pages */
-.page { border-top: 3px solid var(--ink); padding-block: 1rem 2rem; }
-.page h1 { margin-top: clamp(1rem, 3vw, 2.5rem); font-size: min(clamp(2.5rem, 1.2rem + 5vw, 5.5rem), 13vw); letter-spacing: -0.04em; }
-.page > .lede { margin-top: 1.25rem; max-width: 42rem; font-size: min(1.375rem, 6.5vw); line-height: 1.35; }
+/* Inner pages. The title leads, the line under it is quiet. */
+.page { padding-block: clamp(1.5rem, 4vw, 3.5rem) 0; }
+.page h1 { font-size: min(clamp(2.25rem, 1.3rem + 3.2vw, 3.5rem), 11vw); letter-spacing: -0.025em; }
+.page > .lede { margin-top: 1.25rem; max-width: 42rem; font-size: min(1.25rem, 6.5vw); line-height: 1.4; color: var(--quiet); }
 .page > .quiet { margin-top: 1rem; }
-.page > .back { margin-top: 2rem; font-weight: 700; }
+.page > .back { margin-top: 2rem; font-weight: 500; }
 /* Three facts under a project's title, before the long text. */
-.glance { display: grid; margin-top: 2rem; border-bottom: 3px solid var(--ink); }
-.glance div { padding-block: 0.875rem; border-top: 3px solid var(--ink); }
-.glance dt { font-weight: 800; }
-.glance dd { color: var(--quiet); }
-@media (min-width: 60rem) { .glance { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--gap); } }
+.glance { display: grid; gap: 1rem var(--gap); margin-top: 2.5rem; padding-block: 1.25rem; border-block: 1px solid var(--hair); }
+.glance dt { font-size: 1rem; color: var(--quiet); }
+@media (min-width: 60rem) { .glance { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem var(--gap); margin-top: 2.5rem; }
 .cols > * { min-width: 0; }
-.text h2 { font-size: min(1.75rem, 8.75vw); letter-spacing: -0.02em; }
-.text > h2:not(:first-child) { margin-top: 2.25rem; }
+.text h2 { font-size: min(1.5rem, 8.75vw); letter-spacing: -0.015em; }
+.text > h2:not(:first-child) { margin-top: 2.5rem; }
 .text > p, .text > ul, .text > .does { margin-top: 0.75rem; max-width: 38rem; }
 .text > .does { display: grid; gap: 0.5rem; }
 .text li + li { margin-top: 0.625rem; }
 .text > ul > li, .prose > ul > li { position: relative; padding-left: 1.5rem; }
-.text > ul > li::before, .prose > ul > li::before { content: ''; position: absolute; left: 0; top: 0.72em; width: 0.7rem; height: 2px; background: var(--ink); }
+.text > ul > li::before, .prose > ul > li::before { content: ''; position: absolute; left: 0; top: 0.72em; width: 0.7rem; height: 1.5px; background: var(--unsure); }
 /* On a phone the demo comes right after the three facts, then the text, then the pictures. On a wide screen the text has the left half. */
 .demo { scroll-margin-top: 1rem; }
 @media (min-width: 60rem) {
@@ -222,47 +249,52 @@
 }
 /* The part you can try stays in view beside the longer text. */
 @media (min-width: 60rem) and (min-height: 48rem) { .cols:not(:has(.shots)) .demo { grid-row: 1 / span 2; position: sticky; top: 1.5rem; } }
-.shots .shot { border: 3px solid var(--ink); cursor: zoom-in; }
+.shots .shot { border: 1px solid var(--hair); border-radius: 1rem; overflow: hidden; cursor: zoom-in; }
+.shots .shot img { border-radius: 0; }
 .shots .shot + .shot { margin-top: 2rem; }
 /* A phone gets the phone picture, in which the words can be read. */
 .shots .shot.phone { max-width: 20rem; margin-top: 0; }
 @media (min-width: 40rem) { .shots .shot.phone { display: none; } }
 @media (max-width: 39.99rem) { .shots .shot.wide { display: none; } }
 
-/* Lists of facts: the projects, the articles, the About page */
-.list { margin-top: 2.5rem; border-bottom: 3px solid var(--ink); }
-.list > div { display: grid; gap: 0.125rem 1.5rem; padding-block: 1rem; border-top: 1px solid var(--ink); }
-.list > div:first-child { border-top-width: 3px; }
-.list dt { font-weight: 800; }
+/* Lists of facts: the About page. Thin lines, because these are tables. */
+.list { margin-top: 2.5rem; border-bottom: 1px solid var(--hair); }
+.list > div { display: grid; gap: 0.125rem 1.5rem; padding-block: 1rem; border-top: 1px solid var(--hair); }
+.list dt { font-weight: 500; }
 .list .open { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
 @media (min-width: 45rem) {
   .list > div { grid-template-columns: 14rem minmax(0, 44rem); }
   .list dt { grid-row: span 2; }
   .list dd { grid-column: 2; }
 }
-.page h2.part { margin-top: 3rem; font-size: min(1.75rem, 8.75vw); letter-spacing: -0.02em; }
+.page h2.part { margin-top: 3.5rem; font-size: min(1.5rem, 8.75vw); letter-spacing: -0.015em; }
 .page h2.part + .list { margin-top: 1rem; }
-/* The lists of projects and articles: a heading, a line, and where it leads. */
-.list.big > div { grid-template-columns: minmax(0, 1fr); padding-block: 1.25rem; }
-.list.big h2 { font-size: min(clamp(1.5rem, 1.2rem + 1vw, 2.125rem), 8vw); }
+/* The lists of projects and articles: a title, a line, and where it leads. No lines here, space parts them. */
+.list.big { display: grid; gap: 2.5rem; margin-top: 3rem; border: 0; }
+.list.big > div { grid-template-columns: minmax(0, 1fr); padding: 0; border: 0; }
+.list.big h2 { font-size: min(clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem), 8vw); font-weight: 500; }
 /* The link stays inline: an inline block would put the row's baseline on the last line of a long title, and the text beside it would hang low. */
 .list.big h2 a { padding-block: 0.625rem; text-decoration: none; }
-.list.big h2 a:hover { text-decoration: underline; }
+.list.big h2 a:hover { text-decoration: underline; text-decoration-color: var(--go); }
 .list.big p { max-width: 44rem; }
 .list.big .quiet { font-size: 1rem; }
 @media (min-width: 60rem) { .list.big > div { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: baseline; } .list.big h2 { grid-row: span 2; } }
 
 /* Things to try. The handwriting is the page, the boxes are what the machine read, the ring is what a person corrected. */
-.try { border: 3px solid var(--ink); padding: clamp(min(1rem, 5vw), round(2.5vw, 1px), 1.75rem); }
+.try { background: var(--soft); border-radius: 1.25rem; padding: clamp(min(1rem, 5vw), round(2.5vw, 1px), 1.75rem); }
+/* Inside a demo the buttons are quiet, so the page keeps its one filled button. */
+.try .btn { background: #fff; color: var(--ink); border-color: var(--ink); }
+.try .btn.line { background: transparent; border-color: var(--edge); }
+.try .btn:hover { box-shadow: 0 0.6rem 1rem -0.7rem color-mix(in srgb, var(--ink) 50%, transparent); }
 .try .say { margin-top: 1rem; }
 [data-scan] .say, [data-claim] .say, [data-read] .say { min-height: 3em; }
 .scan { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-top: 1.25rem; }
-.scan .hand { padding: 0.5rem 1.25rem 1.25rem; background: var(--soft); rotate: -1.2deg; }
+.scan .hand { padding: 0.5rem 1.25rem 1.25rem; background: #fff; border-radius: 0.25rem; box-shadow: 0 1.25rem 2rem -1.5rem rgb(120 50 40 / 0.6); rotate: -1.2deg; }
 .scan .hand p { border-bottom: 1px solid var(--hair); font: min(2.1rem, 10.5vw) / 1.35 var(--hand); }
 .scan ul { display: grid; gap: 0.625rem; align-content: start; }
-.scan button { display: block; width: 100%; min-height: 3.25rem; padding: 0.375rem 0.875rem; text-align: left; border: 2px solid var(--machine); background: var(--machine-soft); transition: translate 0.12s, box-shadow 0.12s; }
-.scan button:hover { translate: -3px -3px; box-shadow: 3px 3px 0 var(--machine); }
-.scan button b { display: block; font-size: 1rem; font-weight: 700; line-height: 1.3; color: var(--machine); }
+.scan button { display: block; width: 100%; min-height: 3.25rem; padding: 0.375rem 0.875rem; text-align: left; border: 1.5px solid var(--machine); border-radius: 0.25rem; background: var(--machine-soft); transition: translate 0.12s, box-shadow 0.12s; }
+.scan button:hover { translate: 0 -2px; box-shadow: 0 0.6rem 1rem -0.7rem var(--machine); }
+.scan button b { display: block; font-size: 1rem; font-weight: 500; line-height: 1.3; color: var(--machine); }
 /* What the machine read is in its own face. */
 .scan button span { font-family: var(--mono); }
 .scan button[data-ok] { border-color: var(--person); background: var(--person-soft); border-radius: 1.6rem 1.4rem 1.7rem 1.3rem; }
@@ -270,8 +302,8 @@
 .scan button[data-ok] span { font-family: inherit; }
 @media (min-width: 40rem) { .scan { grid-template-columns: 1fr 1fr; } }
 .feed { width: 100%; table-layout: fixed; margin-top: 1rem; border-collapse: collapse; }
-.feed th, .feed td { padding: 0.625rem 0; border-top: 2px solid var(--ink); text-align: left; vertical-align: top; font-weight: 500; overflow-wrap: anywhere; }
-.feed td { padding-left: 1rem; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.feed th, .feed td { padding: 0.625rem 0; border-top: 1px solid var(--hair); text-align: left; vertical-align: top; font-weight: 400; overflow-wrap: anywhere; }
+.feed td { padding-left: 1rem; text-align: right; font-weight: 500; font-variant-numeric: tabular-nums; }
 /* The report says why a figure is missing: the machine's words. */
 .feed td.gone { font: 1rem/1.35 var(--mono); color: var(--machine); }
 /* Very large letters on a phone: the number goes under its label, so the label keeps the full width. */
@@ -282,10 +314,10 @@
 .feed label { display: flex; align-items: center; gap: 0.6875rem; min-height: 1.75rem; cursor: pointer; }
 .feed input { width: 1.35rem; height: 1.35rem; flex: none; accent-color: var(--ink); }
 .who { margin: 1rem 0 0; padding: 0; border: 0; }
-.who label { display: flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; border-top: 2px solid var(--ink); cursor: pointer; }
+.who label { display: flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; border-top: 1px solid var(--hair); cursor: pointer; }
 .who input { flex: none; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--ink); }
 .try .acts { margin-top: 1.25rem; }
-.cv { font-size: min(1em, 4.6vw); position: relative; display: grid; grid-auto-rows: 1fr; align-items: center; margin-top: 1rem; padding: 0; background: var(--soft); }
+.cv { font-size: min(1em, 4.6vw); position: relative; display: grid; grid-auto-rows: 1fr; align-items: center; margin-top: 1rem; padding: 0; background: #fff; border-radius: 0.25rem; }
 .cv.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .cv p { margin: 0; overflow-wrap: anywhere; padding: 0.3rem 0.5rem 0.3rem max(9%, min(1.5rem, 7.5vw)); }
 .cv:not(.two) p { order: 0 !important; padding-left: max(6%, min(1.5rem, 7.5vw)); }
@@ -293,18 +325,18 @@
 /* The order in which software reads the page. */
 .cv path { fill: none; stroke: var(--machine); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .log { margin-top: 1rem; }
-.log li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-block: 0.625rem; border-top: 2px solid var(--ink); }
-.log b { flex: 1; min-width: min-content; text-align: right; }
+.log li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-block: 0.625rem; border-top: 1px solid var(--hair); }
+.log b { font-weight: 500; flex: 1; min-width: min-content; text-align: right; }
 /* The leave form of Spent Once */
 .ask .row { display: grid; grid-template-columns: minmax(0, 1fr) min(7.5rem, 35%); gap: 1rem; margin-top: 1.25rem; }
 .ask .row > :not(label:has(.in)) { grid-column: 1 / -1; }
-.ask label { display: block; font-weight: 700; font-size: 1rem; }
-.ask .in { width: 100%; height: 3.25rem; margin-top: 0.375rem; padding-inline: 0.875rem; background: var(--paper); border: 2px solid var(--ink); border-radius: 0; }
+.ask label { display: block; font-weight: 500; font-size: 1rem; }
+.ask .in { width: 100%; height: 3.25rem; margin-top: 0.375rem; padding-inline: 0.875rem; background: var(--paper); border: 1.5px solid var(--edge); border-radius: 0.5rem; }
 .ask .in::placeholder { color: var(--unsure); }
 .switch { display: flex !important; align-items: center; gap: 0.8125rem; min-height: 3rem; cursor: pointer; }
-.switch input { appearance: none; flex: none; width: 3.5rem; height: 2rem; border: 2px solid var(--ink); border-radius: 2rem; background: var(--paper); position: relative; cursor: pointer; transition: background 0.15s; }
-.switch input::after { content: ''; position: absolute; top: 0.19rem; left: 0.19rem; width: 1.375rem; height: 1.375rem; border-radius: 50%; background: var(--ink); transition: translate 0.15s, background 0.15s; }
-.switch input:checked { background: var(--ink); }
+.switch input { appearance: none; flex: none; width: 3.5rem; height: 2rem; border: 1.5px solid var(--edge); border-radius: 2rem; background: var(--paper); position: relative; cursor: pointer; transition: background 0.15s; }
+.switch input::after { content: ''; position: absolute; top: 0.22rem; left: 0.22rem; width: 1.375rem; height: 1.375rem; border-radius: 50%; background: var(--ink); transition: translate 0.15s, background 0.15s; }
+.switch input:checked { background: var(--ink); border-color: var(--ink); }
 .switch input:checked::after { translate: 1.5rem 0; background: var(--paper); }
 .ask .send { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .ask output { display: block; min-height: 3.2em; }
@@ -313,44 +345,44 @@
 .read { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); margin-top: 2.5rem; }
 .prose { max-width: min(44rem, 100%); }
 .prose > * + * { margin-top: 1rem; }
-.prose > h2 { margin-top: 2.5rem; font-size: min(1.75rem, 8.75vw); letter-spacing: -0.02em; }
+.prose > h2 { margin-top: 2.75rem; font-size: min(1.5rem, 8.75vw); letter-spacing: -0.015em; }
 .prose > ol { padding-left: 1.5rem; list-style: decimal; }
 .prose li + li { margin-top: 0.625rem; }
 .prose pre, .prose code { font-family: var(--mono); }
-.prose pre { padding: 1rem; background: var(--soft); border-left: 3px solid var(--ink); font-size: 1rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; }
-.prose :not(pre) > code { padding: 0.05em 0.3em; background: var(--soft); font-size: 0.95em; }
+.prose pre { padding: 1rem; background: var(--soft); border-radius: 0.75rem; font-size: 1rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; }
+.prose :not(pre) > code { padding: 0.05em 0.3em; background: var(--soft); border-radius: 0.25em; font-size: 0.95em; }
 .prose pre + p { font-size: 1rem; }
-.prose table { width: 100%; border-collapse: collapse; border-bottom: 3px solid var(--ink); font-variant-numeric: tabular-nums; }
-.prose :is(th, td) { padding: 0.6rem 1rem 0.6rem 0; border-top: 1px solid var(--ink); text-align: left; vertical-align: top; font-weight: 400; }
-.prose thead th { border-top-width: 3px; font-weight: 800; }
+.prose table { width: 100%; border-collapse: collapse; border-bottom: 1px solid var(--hair); font-variant-numeric: tabular-nums; }
+.prose :is(th, td) { padding: 0.6rem 1rem 0.6rem 0; border-top: 1px solid var(--hair); text-align: left; vertical-align: top; font-weight: 400; }
+.prose thead th { border-top: 0; font-weight: 500; color: var(--quiet); }
 /* On a phone each row of a table becomes a small block. */
 @media (max-width: 480px) {
   .prose :is(table, thead, tbody, tr, th, td) { display: block; }
   .prose thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .prose tr { padding: 0.6rem 0; border-top: 1px solid var(--ink); }
+  .prose tr { padding: 0.6rem 0; border-top: 1px solid var(--hair); }
   .prose :is(th, td) { padding: 0; border: 0; }
-  .prose td:first-child { font-weight: 800; }
+  .prose td:first-child { font-weight: 500; }
   .prose td[data-label]::before { content: attr(data-label) ': '; color: var(--quiet); }
 }
 /* One quiet line under an article: how it was made. */
-.made { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--ink); max-width: 44rem; color: var(--quiet); font-size: 1rem; }
+.made { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--hair); max-width: 44rem; color: var(--quiet); font-size: 1rem; }
 /* From 1440 px the empty half holds a card: who wrote this, how to reach him, and the headings. It has its own column, so it never covers the text. */
 .card { display: none; }
 @media (min-width: 90rem) {
   .read { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
-  .card { display: block; position: sticky; top: 1.5rem; max-height: calc(100vh - 3rem); overflow-y: auto; padding-top: 1rem; border-top: 3px solid var(--ink); }
+  .card { display: block; position: sticky; top: 1.5rem; max-height: calc(100vh - 3rem); overflow-y: auto; padding: 1.5rem; background: var(--soft); border-radius: 1.25rem; }
   .card > p + p:not(.acts) { margin-top: 0.5rem; color: var(--quiet); }
-  .card h2 { margin-top: 2rem; font-size: 1.5rem; }
+  .card h2 { margin-top: 2rem; font-size: 1.125rem; font-weight: 500; letter-spacing: 0; }
   .card ul { margin-top: 0.5rem; }
 }
 /* The steps of the client page: the reader's step carries the machine's mark, the checking step a person's. */
-.prose > ol.how { padding: 0; list-style: none; counter-reset: s; border-bottom: 1px solid var(--ink); }
-.how li { counter-increment: s; position: relative; margin: 0; padding: 0.75rem 0 0.75rem 3.25rem; border-top: 1px solid var(--ink); }
-.how li::after { content: counter(s) '.'; position: absolute; left: 0; top: 0.75rem; font-weight: 800; }
+.prose > ol.how { padding: 0; list-style: none; counter-reset: s; border-bottom: 1px solid var(--hair); }
+.how li { counter-increment: s; position: relative; margin: 0; padding: 0.75rem 0 0.75rem 3.25rem; border-top: 1px solid var(--hair); }
+.how li::after { content: counter(s) '.'; position: absolute; left: 0; top: 0.75rem; font-weight: 500; color: var(--quiet); }
 .how li.m::before { left: 1.6rem; top: calc(0.75rem + 0.45em); }
 .how li.p::before { left: 1.5rem; top: calc(0.75rem + 0.38em); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
 }

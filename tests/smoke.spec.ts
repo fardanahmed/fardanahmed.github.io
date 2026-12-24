@@ -3,7 +3,7 @@ import { articles, published } from './articles';
 import { decide } from '../src/scripts/form';
 import { projects } from '../src/data/projects';
 
-// The first heading of the home page. Its text is this sentence, whatever is drawn over it.
+// The first heading of the home page.
 const SENTENCE = 'I build the step where a person checks the machine.';
 
 const pages: { path: string; h1: string }[] = [
@@ -104,9 +104,12 @@ test('the resume and the live projects open from the home page', async ({ page, 
   const resume = await request.get((await page.getByRole('link', { name: /resume \(PDF\)/ }).getAttribute('href'))!);
   expect(resume.headers()['content-type']).toContain('application/pdf');
   await expect(page.getByRole('link', { name: 'Try it, no sign-up' })).toHaveAttribute('href', 'https://www.nexushq.tech/try/');
+  await expect(page.getByRole('link', { name: 'Open One Column' })).toHaveAttribute('href', 'https://fardanahmed.github.io/one-column/');
+  // A project row on the home page has one link, to its own page. The live address is on the list of projects.
+  for (const row of await page.locator('.proof').all()) await expect(row.locator('.more a')).toHaveCount(1);
+  await page.goto('/projects/');
   await expect(page.getByRole('link', { name: 'Open Spent Once' })).toHaveAttribute('href', 'https://fardanahmed.github.io/spent-once/');
   await expect(page.getByRole('link', { name: 'Open Four Eyes' })).toHaveAttribute('href', 'https://fardanahmed.github.io/four-eyes/');
-  await expect(page.getByRole('link', { name: 'Open One Column' })).toHaveAttribute('href', 'https://fardanahmed.github.io/one-column/');
 });
 
 test('an article appears on its date and not before', async ({ request }) => {
@@ -203,7 +206,7 @@ test('links that stand alone are tall enough to tap, and the footer has the menu
   await page.setViewportSize({ width: 390, height: 780 });
   for (const path of ['/', '/projects/', '/writing/', '/writing/six-people-one-slot/']) {
     await page.goto(path);
-    const low = await page.locator('.more a, .list h2 a, .list .open a, .back a, .foot a, .top a, .reach a').evaluateAll((all) =>
+    const low = await page.locator('.more a, .list h2 a, .list .open a, .back a, .foot a, .top a, .reach a, .doors a, .acts a').evaluateAll((all) =>
       all.filter((a) => a.getBoundingClientRect().height > 0 && a.getBoundingClientRect().height < 44).map((a) => `${a.textContent} ${a.getBoundingClientRect().height}`),
     );
     expect(low, path).toEqual([]);
@@ -216,40 +219,56 @@ test('links that stand alone are tall enough to tap, and the footer has the menu
   await expect(page.locator('.rows.dated time')).toHaveCount(3);
 });
 
-test('the heading says the right sentence before and after the press, and the press works by keyboard', async ({ page }) => {
+test('the heading is the plain sentence, and the date on the form is checked with one press, by keyboard too', async ({ page }) => {
   await page.goto('/');
   const h1 = page.locator('main h1');
-  const press = h1.getByRole('button');
-  // What is drawn is "rn". What the page says, to a search engine and to a screen reader, is the letter m.
   await expect(h1).toHaveText(SENTENCE);
   await expect(page.getByRole('heading', { level: 1, name: SENTENCE, exact: true })).toHaveCount(1);
-  expect(await press.evaluate((b) => getComputedStyle(b, '::before').content)).toContain('rn');
-  await expect(page.getByRole('status').locator(':visible')).toHaveText('The machine read "rnachine". It was not sure about two letters. Press them.');
-  await page.keyboard.press('Tab');
-  await page.keyboard.press('Tab');
-  // The first stop is "Skip to content", then the header, so walk to it.
-  for (let i = 0; i < 8 && !(await press.evaluate((b) => b === document.activeElement)); i++) await page.keyboard.press('Tab');
+  // The form shows what was written. What the machine read is in the line under it.
+  const press = page.locator('.hero').getByRole('button', { name: /14 March.*19 March/ });
+  await expect(press).toHaveText('14 March');
+  const glass = () => press.locator('.glass').evaluate((e) => [getComputedStyle(e).scale, getComputedStyle(e, '::before').opacity]);
+  const tick = () => press.locator('.tick').evaluate((e) => [getComputedStyle(e).opacity, getComputedStyle(e.querySelector('path')!).strokeDashoffset]);
+  expect((await glass())[1]).toBe('1');
+  expect(parseFloat((await glass())[0])).toBeGreaterThan(1.5);
+  expect((await tick())[0]).toBe('0');
+  await expect(page.getByRole('status').locator(':visible')).toHaveText('The machine read "19 March". It was not sure. Press the date.');
+  // The first stop is "Skip to content", then the header and the ways in, so walk to it.
+  for (let i = 0; i < 12 && !(await press.evaluate((b) => b === document.activeElement)); i++) await page.keyboard.press('Tab');
   await expect(press).toBeFocused();
+  const before = await page.locator('.hero').evaluate((e) => e.getBoundingClientRect().height);
   await page.keyboard.press('Enter');
   await expect(press).toHaveAttribute('aria-pressed', 'true');
-  await expect(h1).toHaveText(SENTENCE);
   await expect(page.locator('.note > :visible')).toHaveText('Checked by a person: you. That step is what I build.');
-  expect(await press.evaluate((b) => getComputedStyle(b, '::before').content)).toBe('none');
+  // The glass is gone, the date has a person's tick, and nothing on the screen has moved.
+  await expect.poll(glass).toEqual(['1', '0']);
+  await expect.poll(tick).toEqual(['1', '0px']);
+  expect(await page.locator('.hero').evaluate((e) => e.getBoundingClientRect().height)).toBe(before);
   await page.keyboard.press('Space');
   await expect(press).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('with reduced motion the checked state is there at once', async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await page.goto('/');
+  await page.locator('.lens').click();
+  expect(await page.locator('.lens .glass').evaluate((e) => [getComputedStyle(e).scale, getComputedStyle(e, '::before').opacity])).toEqual(['1', '0']);
+  expect(await page.locator('.tick path').evaluate((e) => getComputedStyle(e).strokeDashoffset)).toBe('0px');
+  await context.close();
 });
 
 test('after the press one "back" leaves the page', async ({ page }) => {
   await page.goto('/about/');
   await page.goto('/');
-  await page.locator('.mis').click();
+  await page.locator('.lens').click();
   await expect(page.locator('.hero')).toHaveAttribute('data-ok', '');
   await expect(page).toHaveURL(/\/$/);
   await page.goBack();
   await expect(page).toHaveURL(/\/about\/$/);
 });
 
-test('the first screen says who I am and shows both ways in, with or without JavaScript', async ({ page, browser }) => {
+test('the first screen says who I am, shows both ways in and has one filled button, with or without JavaScript', async ({ page, browser }) => {
   for (const size of [{ width: 1440, height: 900 }, { width: 390, height: 780 }, { width: 360, height: 740 }]) {
     await page.setViewportSize(size);
     await page.goto('/');
@@ -258,7 +277,11 @@ test('the first screen says who I am and shows both ways in, with or without Jav
     expect(await page.getByText('part-time', { exact: true }).evaluate((e) => e.getClientRects().length)).toBe(1);
   }
   await page.setViewportSize({ width: 1440, height: 900 });
-  for (const name of ['Resume (PDF)', 'Email me', 'LinkedIn', 'GitHub']) await expect(page.locator('.reach').getByRole('link', { name, exact: true })).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('.reach').getByRole('link', { name: 'Resume (PDF)', exact: true })).toBeInViewport({ ratio: 1 });
+  // One filled button on the first screen. Email, LinkedIn and GitHub are in the last block.
+  await expect(page.locator('.hero .btn')).toHaveText(["I'm hiring"]);
+  await expect(page.locator('.hero a')).toHaveCount(3);
+  for (const name of ['Message me on LinkedIn', 'See my code on GitHub']) await expect(page.locator('.person .acts').getByRole('link', { name })).toHaveCount(1);
   // The next part begins on the first screen, so it is plain that the page goes on.
   await expect(page.getByRole('heading', { name: 'What I built' })).toBeInViewport();
   const missing = await page.goto('/no-such-page/');
@@ -270,8 +293,8 @@ test('the first screen says who I am and shows both ways in, with or without Jav
   const plain = await context.newPage();
   await plain.goto('/');
   await expect(plain.locator('main h1')).toHaveText(SENTENCE);
-  await expect(plain.locator('.doors a').first()).toHaveAttribute('href', '/paper-forms-to-data/');
-  await expect(plain.locator('.doors a').last()).toHaveAttribute('href', '#contact');
+  await expect(plain.locator('.doors a').first()).toHaveAttribute('href', '#contact');
+  await expect(plain.locator('.doors a').last()).toHaveAttribute('href', '/paper-forms-to-data/');
   await expect(plain.locator('#contact')).toHaveCount(1);
   await expect(plain.locator('.proof')).toHaveCount(4);
   await context.close();
