@@ -227,21 +227,21 @@ test('the heading is the plain sentence, and the date on the form is checked wit
   // The form shows what was written. What the machine read is in the line under it.
   const press = page.locator('.hero').getByRole('button', { name: /14 March.*19 March/ });
   await expect(press).toHaveText('14 March');
-  const glass = () => press.locator('.glass').evaluate((e) => [getComputedStyle(e).scale, getComputedStyle(e, '::before').opacity]);
+  const glass = () => page.locator('.mag, .mag-rim').evaluateAll((all) => all.map((e) => getComputedStyle(e).opacity));
   const tick = () => press.locator('.tick').evaluate((e) => [getComputedStyle(e).opacity, getComputedStyle(e.querySelector('path')!).strokeDashoffset]);
-  expect((await glass())[1]).toBe('1');
-  expect(parseFloat((await glass())[0])).toBeGreaterThan(1.5);
+  await expect.poll(glass).toEqual(['1', '1']);
   expect((await tick())[0]).toBe('0');
   await expect(page.getByRole('status').locator(':visible')).toHaveText('The machine read "19 March". It was not sure. Press the date.');
   // The first stop is "Skip to content", then the header and the ways in, so walk to it.
   for (let i = 0; i < 12 && !(await press.evaluate((b) => b === document.activeElement)); i++) await page.keyboard.press('Tab');
   await expect(press).toBeFocused();
+  await expect(page.locator('.mag-rim')).toHaveCSS('outline-style', 'solid');
   const before = await page.locator('.hero').evaluate((e) => e.getBoundingClientRect().height);
   await page.keyboard.press('Enter');
   await expect(press).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('.note > :visible')).toHaveText('Checked by a person: you. That step is what I build.');
+  await expect(page.locator('.note[role=status] > :visible')).toHaveText('Checked by a person: you. That step is what I build.');
   // The glass is gone, the date has a person's tick, and nothing on the screen has moved.
-  await expect.poll(glass).toEqual(['1', '0']);
+  await expect.poll(glass).toEqual(['0', '0']);
   await expect.poll(tick).toEqual(['1', '0px']);
   expect(await page.locator('.hero').evaluate((e) => e.getBoundingClientRect().height)).toBe(before);
   await page.keyboard.press('Space');
@@ -252,31 +252,53 @@ test('the heading is the plain sentence, and the date on the form is checked wit
     const top = () => page.locator('.hero h1').evaluate((e) => e.getBoundingClientRect().top);
     const rest = await top();
     await press.click();
-    await expect(page.locator('.note > :visible')).toHaveText('Checked by a person: you. That step is what I build.');
+    await expect(page.locator('.note[role=status] > :visible')).toHaveText('Checked by a person: you. That step is what I build.');
     expect(await top(), `${width} px`).toBe(rest);
     await press.click();
   }
+});
+
+test('the lens shows the form larger, follows the pointer and goes back to the date', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const lens = page.locator('.mag-rim');
+  const middle = (e: Element) => { const b = e.getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]; };
+  const away = async (to: [number, number]) => { const at = await lens.evaluate(middle); return Math.hypot(at[0] - to[0], at[1] - to[1]); };
+  const date = (await page.locator('button.lens .glass').evaluate(middle)) as [number, number];
+  // It reads down the form once and stops at the date.
+  await expect.poll(() => away(date)).toBeLessThan(60);
+  const name = (await page.locator('.sheet > dl dd').first().evaluate(middle)) as [number, number];
+  await page.mouse.move(...name);
+  await expect.poll(() => away(name)).toBeLessThan(3);
+  await page.mouse.move(100, 600);
+  await expect.poll(() => away(date)).toBeLessThan(60);
+  // What is under the lens is a copy for the eye: larger, out of reach and unknown to a screen reader.
+  const copy = page.locator('.mag-copy');
+  expect(await copy.evaluate((e) => new DOMMatrix(getComputedStyle(e).transform).a)).toBeGreaterThan(1.5);
+  expect(await copy.evaluate((e: HTMLElement) => e.inert && !!e.closest('[aria-hidden="true"]'))).toBe(true);
+  await expect(page.getByText('Order form. The patient is made up.').locator('visible=true')).toHaveCount(2);
+  await expect(page.getByRole('status')).toHaveCount(1);
 });
 
 test('with reduced motion the checked state is there at once', async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: 'reduce' });
   const page = await context.newPage();
   await page.goto('/');
-  await page.locator('.lens').click();
+  await page.locator('button.lens').click();
   // Nothing waits and nothing takes time: the glass and the tick have no delay and no duration worth the name.
-  for (const [part, pseudo] of [['.lens .glass', ''], ['.lens .glass', '::before'], ['.tick path', '']]) {
+  for (const [part, pseudo] of [['.mag', ''], ['.mag-rim', ''], ['button.lens .tick path', '']]) {
     const [delay, duration] = await page.locator(part).evaluate((e, pseudo) => [getComputedStyle(e, pseudo || null).transitionDelay, getComputedStyle(e, pseudo || null).transitionDuration], pseudo);
     for (const value of [...delay.split(', '), ...duration.split(', ')]) expect(parseFloat(value), `${part}${pseudo}`).toBeLessThan(0.001);
   }
-  await expect.poll(() => page.locator('.lens .glass').evaluate((e) => [getComputedStyle(e).scale, getComputedStyle(e, '::before').opacity])).toEqual(['1', '0']);
-  await expect.poll(() => page.locator('.tick path').evaluate((e) => getComputedStyle(e).strokeDashoffset)).toBe('0px');
+  await expect.poll(() => page.locator('.mag-rim').evaluate((e) => getComputedStyle(e).opacity)).toBe('0');
+  await expect.poll(() => page.locator('button.lens .tick path').evaluate((e) => getComputedStyle(e).strokeDashoffset)).toBe('0px');
   await context.close();
 });
 
 test('after the press one "back" leaves the page', async ({ page }) => {
   await page.goto('/about/');
   await page.goto('/');
-  await page.locator('.lens').click();
+  await page.locator('button.lens').click();
   await expect(page.locator('.hero')).toHaveAttribute('data-ok', '');
   await expect(page).toHaveURL(/\/$/);
   await page.goBack();
@@ -347,7 +369,7 @@ test('the two marks describe a product, never the builder', async ({ page }) => 
   await expect(page.getByRole('heading', { name: 'What I built' })).toBeVisible();
 });
 
-test('each of the four projects on the home page has a picture with the two marks on one field', async ({ page, browser }) => {
+test('each of the four projects on the home page has a picture with a drop of glass on one field', async ({ page, browser }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   const rows = page.locator('.proof');
@@ -356,20 +378,13 @@ test('each of the four projects on the home page has a picture with the two mark
     const img = row.locator('img');
     await expect(img).toHaveAttribute('loading', 'lazy');
     for (const attr of ['width', 'height', 'sizes', 'alt']) expect(await img.getAttribute(attr), attr).toBeTruthy();
-    await expect(row.locator('.shot .box')).toHaveCount(1);
-    // With a pointer the ring is drawn when the row is under it.
-    const ring = row.locator('.shot .pen');
-    const drawn = () => ring.evaluate((e) => getComputedStyle(e).getPropertyValue('--drawn'));
-    expect(await drawn()).toBe('0deg');
-    await row.locator('h3').hover();
-    await expect.poll(drawn).toBe('360deg');
+    await expect(row.locator('.shot .pen')).toHaveCount(1);
   }
-  // On a phone nothing can hover, so the ring is simply there. The page stays light when the phone is set to dark.
+  // The page stays light when the phone is set to dark.
   const context = await browser.newContext({ colorScheme: 'dark', isMobile: true, hasTouch: true, viewport: { width: 390, height: 780 } });
   const phone = await context.newPage();
   await phone.goto('/');
-  expect(await phone.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(255, 255, 255)');
-  expect(await phone.locator('.shot .pen').evaluateAll((all) => all.map((e) => getComputedStyle(e).getPropertyValue('--drawn')))).toEqual(['360deg', '360deg', '360deg', '360deg']);
+  expect(await phone.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(253, 236, 229)');
   await context.close();
 });
 
