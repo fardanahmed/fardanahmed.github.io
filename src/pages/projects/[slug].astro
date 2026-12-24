@@ -33,7 +33,6 @@ const full = async (src: ImageMetadata) => (await getImage({ src })).src;
         <h2>The problem</h2>
         {p.problem.map((t) => <p>{t}</p>)}
         <h2>What I built</h2>
-        {p.machine && <p class="does"><span class="m"><b>Machine</b> {p.machine}</span><span class="p"><b>Person</b> {p.person}</span></p>}
         <ul>{p.built.map((t) => <li>{t}</li>)}</ul>
         <h2>How it is checked</h2>
         <ul>{p.checked.map((t) => <li>{t}</li>)}</ul>

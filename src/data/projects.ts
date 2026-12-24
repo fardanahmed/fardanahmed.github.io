@@ -11,9 +11,6 @@ export interface Project {
   state: string;
   stack: string;
   links: { label: string; href: string }[];
-  // What the product does by itself, and what a person does in it. Said about the product only, never about how it was built.
-  machine?: string;
-  person?: string;
   // The home page's picture (src/assets/shots/<slug>-proof.png): what it shows, and where the one field that matters stands, in percent of the picture (left, top, width, height).
   picture?: { alt: string; field: [number, number, number, number] };
   // Describes the picture in src/assets/shots, for people who can't see it.
@@ -65,10 +62,8 @@ export const projects: Project[] = [
   {
     slug: 'client-reporting-engine',
     name: 'Client-reporting engine',
-    line: 'One monthly report per hotel. When a number is missing, the report says why.',
-    machine: 'Joins hotel revenue with six marketing sources.',
-    person: 'Reads why a figure is missing. It is never printed as zero.',
-    picture: { alt: 'A sample monthly report with made-up numbers. The source for ad clicks is unticked, and its line says: Missing, Google Ads sent no data for this month.', field: [50, 32.9, 46.9, 19.5] },
+    line: 'One monthly report per hotel, put together from its revenue and six marketing sources. If a number is missing, the report says why.',
+    picture: { alt: 'A sample monthly report with made-up numbers. The source for ad clicks is unticked, and its line says: Missing, Google Ads sent no data for this month.', field: [50, 31, 46.7, 24.3] },
     description:
       'A TypeScript reporting engine that joins hotel revenue with six marketing sources and labels every missing figure with its reason.',
     problem: [
@@ -87,10 +82,8 @@ export const projects: Project[] = [
   {
     slug: 'spent-once',
     name: 'Spent Once',
-    line: 'Leave days that are never booked twice, even when the HR system hangs up halfway.',
-    machine: 'Holds the days and asks the HR system again with the same reference.',
-    person: 'Can press send ten times. It is still one booking.',
-    picture: { alt: 'The leave form of Spent Once with the HR system switched off. A request for 3 days was sent, and its line in the list says: Not clear yet.', field: [3.1, 86.7, 93.8, 9.9] },
+    line: 'Leave requests for staff. The days are never booked twice, even when the HR system hangs up halfway.',
+    picture: { alt: 'The leave form of Spent Once with the HR system switched off. A request for 3 days was sent, and its line in the list says: Not clear yet.', field: [3.3, 86.6, 93.5, 9.9] },
     description:
       'A NestJS leave-request service that never books a day twice, even when the HR system books it and hangs up before it answers. 41 tests.',
     problem: [
@@ -111,10 +104,8 @@ export const projects: Project[] = [
   {
     slug: 'clinical-lab-portal',
     name: 'Clinical-lab portal',
-    line: 'Paper order forms become patient records, and a person checks every field first.',
-    machine: 'Azure Document Intelligence reads the handwritten form.',
-    person: 'Staff check each field beside the scan before the record is saved.',
-    picture: { alt: 'The demo of the lab portal. A handwritten form says 14 March. Beside it are the three fields the reader found: patient, sample, and a date read as 19 March.', field: [51.9, 61.2, 45, 16.1] },
+    line: 'Handwritten order forms become patient records. Software reads the form, and staff check every field beside the scan before it is saved.',
+    picture: { alt: 'The demo of the lab portal. A handwritten order form, and beside it the fields the app filled in: patient, sample and date. The date is the one to correct.', field: [51.9, 61.2, 44.8, 16.1] },
     description:
       'How I built an OCR portal for a clinical lab: Azure reads the paper order form, staff check each field beside the scan, then it is saved.',
     problem: [
@@ -165,10 +156,8 @@ export const projects: Project[] = [
   {
     slug: 'four-eyes',
     name: 'Four Eyes',
-    line: 'Expense approvals where nobody can approve their own claim, the boss included.',
-    machine: 'Refuses a decision on your own claim, and a payment by whoever approved it.',
-    person: 'One sends it in, a second approves, a third pays. Every step is on record.',
-    picture: { alt: 'The demo of Four Eyes. Amir, who sent the expense in, pressed Approve. The answer says: Refused. This is your own expense, so someone else has to do it.', field: [3.1, 81.4, 93.8, 14.4] },
+    line: 'Expense claims with approval. Nobody can approve their own claim, the boss included.',
+    picture: { alt: 'The demo of Four Eyes. Amir, who sent the expense in, pressed Approve. The answer says: Refused. This is your own expense, so someone else has to do it.', field: [3.3, 81.3, 93.5, 14.3] },
     description:
       'A Django app for expense claims: one person sends it in, a second approves it and a third pays it. Every step is on record. 30 tests.',
     problem: ['Many approval tools check one thing: may this person approve? Then the person who may approve sends in a claim, and approves it.'],
@@ -185,7 +174,7 @@ export const projects: Project[] = [
   },
 ];
 
-// The order on the home page and in the list of projects: first the four that show a person checking a machine.
+// The order on the home page and in the list of projects: first the four that turn a paper process into an app.
 const first = ['clinical-lab-portal', 'four-eyes', 'spent-once', 'client-reporting-engine'];
 projects.sort((a, b) => (first.indexOf(a.slug) + 1 || 9) - (first.indexOf(b.slug) + 1 || 9));
 

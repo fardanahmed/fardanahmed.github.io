@@ -18,7 +18,7 @@ for (const [slug, { act, field }] of Object.entries(shots)) {
   // Larger letters, so the words can still be read when a phone shows the picture at half its size.
   await page.addStyleTag({ content: 'html { font-size: 125% }' });
   // No ground and no corners of its own: the picture lies on whatever the page puts under it.
-  await page.addStyleTag({ content: 'html, body, .try { background: transparent !important } .try { border-radius: 0 !important; box-shadow: none !important; backdrop-filter: none !important }' });
+  await page.addStyleTag({ content: 'html, body, .try { background: transparent !important } .try { border-color: transparent !important; border-radius: 0 !important; box-shadow: none !important; backdrop-filter: none !important }' });
   await act?.(page);
   await page.mouse.move(0, 0);
   await page.evaluate(() => document.fonts.ready);

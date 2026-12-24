@@ -9,11 +9,12 @@ import { articles, day } from '../data/writing';
 const written = await articles();
 const to = (href: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + href;
 const live = (href?: string) => href && !href.startsWith('https://github.com/');
-// The step where a person checks the machine, built four times: the projects that have a picture of it.
 const built = projects.filter((p) => p.picture);
 const other = projects.filter((p) => !p.picture);
 // Each of the four has a picture of its own demo, made by tools/proof-shots.mjs.
 const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/shots/*-proof*.png', { eager: true });
+// What the first screen shows: the name of the field, how it was written, and how the record has it when that differs.
+const form = [['Patient', 'Sara Malik'], ['Sample', 'Blood'], ['Date', '14 March', '14 March 2026']];
 const widths = [480, 800, 1200];
 const sizes = '(min-width: 60rem) 45vw, 92vw';
 
@@ -35,44 +36,44 @@ const schema = {
 
 <Base
   title="Fardan Ahmed Khan, full-stack software engineer"
-  description="Full-stack software engineer in Lahore. I build the step where a person checks the machine: forms read by software, approvals, reports. Open to remote roles."
+  description="Full-stack software engineer in Lahore. I turn paperwork into web apps: order forms, expense claims, leave requests, monthly reports. Open to remote work."
   schema={schema}
   ground
 >
   <section class="hero">
     <div class="wrap">
       <div class="words">
-        <p class="who-i-am">Full-stack software engineer in Lahore. Open to remote roles and relocation.</p>
-        <h1>I build the step where a person checks the machine.</h1>
+        <h1>I turn paperwork into web apps.</h1>
+        <p class="lede">Full-stack software engineer. Order forms, expense claims, leave requests, monthly reports: I build the app behind them, from the database to the page, with React, Next.js and Node.js.</p>
         <p class="doors">
-          <a class="btn" href="#contact">I'm hiring</a>
-          <a class="way" href={to('/paper-forms-to-data/')}>I have a process with paper or AI in it</a>
+          <a class="btn" href="#work">See my work</a>
+          <a class="way" href={to('/Fardan-Ahmed-Khan-resume.pdf')}>Resume (PDF)</a>
         </p>
-        <p class="reach"><a href={to('/Fardan-Ahmed-Khan-resume.pdf')}>Resume (PDF)</a></p>
+        <p class="where">In Lahore. Open to remote jobs, relocation and <a href={to('/paper-forms-to-data/')}>freelance projects</a>.</p>
       </div>
-      {/* The form of the lab portal's demo. The date is written as 14 March, the machine read 19 March. A press is the person's check. */}
-      <figure class="form" aria-label="A paper order form, and what software read on it">
+      {/* The lab portal in one picture: the form as it comes in, and the record it becomes. */}
+      <figure class="scene" aria-label="A handwritten order form, and the patient record it becomes">
         <div class="sheet">
-          <p class="ftitle">Order form. The patient is made up.</p>
+          <p class="ftitle">Order form</p>
           <dl>
-            <div><dt>Patient</dt><dd>Sara Malik</dd></div>
-            <div><dt>Sample</dt><dd>Blood sample</dd></div>
-            <div class="doubt">
-              <dt>Date</dt>
-              <dd>
-                <button class="lens" type="button" aria-pressed="false" aria-label="Date, as written: 14 March. The machine read 19 March and was not sure. Press to check it."><span class="glass">14 March</span><svg class="tick" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 27c5 4 9 9 12 15C24 24 33 12 44 4" /></svg></button>
-              </dd>
-            </div>
+            {form.map(([name, hand], i) => <div data-r={i + 1}><dt>{name}</dt><dd>{hand}</dd></div>)}
           </dl>
-          <p class="note" role="status"><span class="ask">The machine read "19 March". It was not sure. Press the date.</span><span class="done"><b>Checked by a person: you.</b> That step is what I build.</span></p>
+          <p class="made-up">The patient is made up.</p>
+        </div>
+        <div class="record">
+          <p class="ftitle">Patient record</p>
+          <dl>
+            {form.map(([name, hand, typed = hand], i) => <div data-r={i + 1}><dt>{name}</dt><dd>{typed}</dd></div>)}
+          </dl>
+          <a class="btn line" href={to('/projects/clinical-lab-portal/#try')}>Try the demo</a>
         </div>
       </figure>
     </div>
   </section>
 
-  <section class="wrap proofs" aria-labelledby="built">
-    <h2 id="built">What I built</h2>
-    <p>Each one says what the machine does, what a person does, and how it is checked.</p>
+  <section class="wrap proofs" aria-labelledby="work">
+    <h2 id="work">My work</h2>
+    <p>Each of these has a small demo. Click it and try.</p>
     <ul>
       {built.map((p) => {
         const [x, y, w, h] = p.picture!.field;
@@ -87,9 +88,10 @@ const schema = {
             <div>
               <h3><a href={to(`/projects/${p.slug}/`)}>{p.name}</a></h3>
               <p class="line">{p.line}</p>
-              <p class="does"><span class="m"><b>Machine</b> {p.machine}</span><span class="p"><b>Person</b> {p.person}</span></p>
-              <p class="checked"><b>Checked:</b> {p.proof}</p>
-              <p class="more"><a href={to(`/projects/${p.slug}/`)}>How I built {p.links.length ? p.name : `the ${p.name.toLowerCase()}`}</a></p>
+              <p class="with">{p.stack}</p>
+              <p class="more">
+                <a href={to(`/projects/${p.slug}/`)}>How I built {p.links.length ? p.name : `the ${p.name.toLowerCase()}`}</a>
+              </p>
             </div>
           </li>
         );
@@ -131,8 +133,8 @@ const schema = {
     </ul>
   </section>
 
-  <Contact title="The person is me.">
-    <p class="lede">I'm Fardan, a full-stack software engineer in Lahore. I work in TypeScript, React and Node.js, and I'm open to remote roles and relocation.</p>
+  <Contact title="About me">
+    <p class="lede">I'm Fardan. I started in 2019 with programs that fill in insurance websites. Now I build whole web apps. Hiring, or need one built? Write to me.</p>
     <dl class="now">
       <div><dt>Now</dt><dd>Contract Web Developer for a hospitality marketing agency in the USA</dd></div>
       <div><dt>Also</dt><dd>Software Engineer at Averywell, <span class="whitespace-nowrap">part-time</span></dd></div>
@@ -140,15 +142,3 @@ const schema = {
     </dl>
   </Contact>
 </Base>
-
-<script>
-  // The whole behaviour of the first screen. It changes no address, so one press of "back" leaves the page.
-  const lens = document.querySelector<HTMLButtonElement>('.lens')!;
-  const hero = document.querySelector<HTMLElement>('.hero')!;
-  lens.addEventListener('click', () => {
-    const ok = lens.getAttribute('aria-pressed') !== 'true';
-    lens.setAttribute('aria-pressed', String(ok));
-    // The stylesheet shows the machine's line or the person's, by this mark.
-    hero.toggleAttribute('data-ok', ok);
-  });
-</script>
