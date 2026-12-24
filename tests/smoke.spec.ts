@@ -304,3 +304,24 @@ test('links that stand alone are tall enough to tap, and the footer has the menu
   await page.goto('/');
   await expect(page.locator('.also.three time')).toHaveCount(3);
 });
+
+test('narrower than 360 px the resume has a row of its own and the other two share the next', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto('/');
+  const [resume, email, linkedin] = await page.locator('.reach a').evaluateAll((all) => all.map((a) => a.getBoundingClientRect()));
+  expect(resume.width).toBeGreaterThan(270);
+  expect(email.top).toBeGreaterThan(resume.top);
+  expect(linkedin.top).toBe(email.top);
+  expect(Math.abs(linkedin.right - resume.right)).toBeLessThan(1);
+});
+
+test('the 3D pad starts on the first key and takes the place of the flat drawing', async ({ page }) => {
+  await page.goto('/');
+  // The sheet has its size in the page itself, so it does not jump when the script draws it.
+  await expect(page.locator('#paper .flat')).toHaveAttribute('width', '1000');
+  await expect(page.locator('#paper .flat')).toBeVisible();
+  await page.getByLabel('Your name').fill('Sam');
+  await expect(page.locator('#paper')).toHaveClass(/is-3d/);
+  await expect(page.locator('#paper canvas')).toHaveCount(2);
+  await expect(page.locator('#paper .flat')).toBeHidden();
+});

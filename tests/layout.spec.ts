@@ -19,3 +19,35 @@ for (const path of pages) {
       }
   });
 }
+
+// Zoom, or a font size set on the page, does not show what this shows. The browser's own letter size does: a media query in rem follows it, one in px does not.
+test('with the letters of the browser at 200 % on a phone, nothing sticks out and no word falls into pieces', async ({ playwright }, info) => {
+  test.setTimeout(90_000);
+  const browser = await playwright.chromium.launch({ ...info.project.use.launchOptions, args: ['--blink-settings=defaultFontSize=32'] });
+  for (const width of [390, 320]) {
+    const page = await browser.newPage({ viewport: { width, height: 800 }, baseURL: info.project.use.baseURL });
+    for (const path of ['/', '/projects/', '/projects/one-column/', '/projects/client-reporting-engine/', '/projects/four-eyes/', '/about/', '/writing/old-settings-come-back/']) {
+      await page.goto(path);
+      const found = await page.evaluate(() => {
+        const pieces: string[] = [];
+        const walk = document.createTreeWalker(document.querySelector('main')!, NodeFilter.SHOW_TEXT);
+        for (let n; (n = walk.nextNode()); ) {
+          const el = n.parentElement!;
+          if (el.closest('pre, code, .sr-only') || !el.getClientRects().length) continue;
+          // An address or a file path may break anywhere. An ordinary word on three lines or more is the fault.
+          for (const m of n.textContent!.matchAll(/[^\s@/]+(?=\s|$)/g)) {
+            const range = document.createRange();
+            range.setStart(n, m.index);
+            range.setEnd(n, m.index + m[0].length);
+            const lines = new Set([...range.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top))).size;
+            if (lines > 2 && !/[@/]/.test(n.textContent!.slice(Math.max(0, m.index - 30), m.index))) pieces.push(`${m[0]}: ${lines} lines`);
+          }
+        }
+        return { letters: parseFloat(getComputedStyle(document.documentElement).fontSize), wide: document.documentElement.scrollWidth - innerWidth, pieces };
+      });
+      expect(found, `${path} at ${width} px`).toEqual({ letters: 32, wide: 0, pieces: [] });
+    }
+    await page.close();
+  }
+  await browser.close();
+});
