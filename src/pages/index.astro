@@ -82,7 +82,6 @@ const schema = {
             {/* The picture shows the demo, so it leads to the demo itself. */}
             <a class="shot" href={to(`/projects/${p.slug}/#try`)}>
               <Image src={shots[`../assets/shots/${p.slug}-proof.png`].default} alt={p.picture!.alt} widths={widths} sizes={sizes} loading="lazy" />
-              <span class="box" style={place}></span>
               <span class="pen" style={place}></span>
             </a>
             <div>

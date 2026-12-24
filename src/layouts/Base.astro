@@ -12,7 +12,7 @@ interface Props {
   // The picture a shared link shows. Each project and article has its own in public/og/.
   image?: string;
   article?: boolean;
-  // The home page: its first screen has a coloured ground and the handwriting of the paper form.
+  // The home page: its first screen has the handwriting of the paper form.
   ground?: boolean;
 }
 const { title, description, schema, noindex, image = '/og.png', article, ground } = Astro.props;
@@ -46,12 +46,12 @@ const isActive = (href: string) => path.startsWith(to(href));
     <link rel="alternate" type="application/rss+xml" title="Writing by Fardan Ahmed Khan" href={to('/rss.xml')} />
     <link rel="preload" href={archivo} as="font" type="font/woff2" crossorigin />
     {ground && <link rel="preload" href={hand} as="font" type="font/woff2" crossorigin />}
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#fdece5" />
     {schema && <script type="application/ld+json" is:inline set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />}
   </head>
   <body>
-    <a href="#main" class="btn sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-10">Skip to content</a>
-    <header class:list={['head', { ground }]}>
+    <a href="#main" class="btn sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-30">Skip to content</a>
+    <header class="head">
     <div class="wrap top">
       <a href={to('/')} class="name">Fardan Ahmed Khan</a>
       <nav aria-label="Main">
@@ -75,5 +75,8 @@ const isActive = (href: string) => path.startsWith(to(href));
       </nav>
       <p>© {new Date().getFullYear()} Fardan Ahmed Khan</p>
     </footer>
+    <script>
+      import '../scripts/glass';
+    </script>
   </body>
 </html>
