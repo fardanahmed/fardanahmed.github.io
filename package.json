@@ -2,7 +2,7 @@
   "name": "fardanahmed.github.io",
   "version": "0.1.0",
   "private": true,
-  "description": "Personal portfolio site: static pages built with Astro, with a three.js form you can try to break.",
+  "description": "Personal portfolio site: static pages built with Astro, with small demos you can try to break.",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -15,8 +15,7 @@
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",
     "@fontsource/reenie-beanie": "^5.3.1",
-    "astro": "^7.5.3",
-    "three": "^0.188.0"
+    "astro": "^7.5.3"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
@@ -24,7 +23,6 @@
     "@axe-core/playwright": "^4.14.0",
     "@playwright/test": "^1.61.1",
     "@tailwindcss/postcss": "^4.3.5",
-    "@types/three": "^0.188.0",
     "tailwindcss": "^4.3.1",
     "typescript": "^5.9.3"
   },

@@ -1,10 +1,18 @@
-<section class="wrap contact" aria-labelledby="contact">
-  <h2 id="contact">Hiring? Write to me.</h2>
-  <p>I'm looking for a full-stack or backend role, remote or with relocation. I'm in Lahore, Pakistan.</p>
-  <div class="acts">
-    <a class="btn" href="mailto:fardanijaz@gmail.com">fardanijaz@gmail.com</a>
-    <a class="btn line" href={`${import.meta.env.BASE_URL}Fardan-Ahmed-Khan-resume.pdf`}>Read my resume (PDF)</a>
-    <a class="btn line" href="https://linkedin.com/in/fardan-ahmed">Message me on LinkedIn</a>
-    <a class="btn line" href="https://github.com/fardanahmed">See my code on GitHub</a>
+---
+// The person: the one block of colour on every page. Red is what a person did.
+interface Props { title?: string; write?: { label: string; href: string } }
+const { title = 'Hiring? Write to me.', write } = Astro.props;
+---
+
+<section class="person" aria-labelledby="contact">
+  <div class="wrap">
+    <h2 id="contact">{title}</h2>
+    <slot><p class="lede">I'm looking for a full-stack or backend role, remote or with relocation. I'm in Lahore, Pakistan.</p></slot>
+    <div class="acts">
+      {write ? <a class="btn" href={write.href}>{write.label}</a> : <a class="btn" href="mailto:fardanijaz@gmail.com">fardanijaz@gmail.com</a>}
+      <a class="btn line" href={`${import.meta.env.BASE_URL}Fardan-Ahmed-Khan-resume.pdf`}>Read my resume (PDF)</a>
+      <a class="btn line" href="https://linkedin.com/in/fardan-ahmed">Message me on LinkedIn</a>
+      <a class="btn line" href="https://github.com/fardanahmed">See my code on GitHub</a>
+    </div>
   </div>
 </section>

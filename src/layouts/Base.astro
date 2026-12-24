@@ -17,12 +17,11 @@ const path = Astro.url.pathname;
 // Prefixes the base path, so links keep working when the site is served from /<repo>/ on GitHub Pages.
 const to = (href: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + href;
 const links = [
-  { href: '/', label: 'Home' },
   { href: '/projects/', label: 'Projects' },
   { href: '/writing/', label: 'Writing' },
   { href: '/about/', label: 'About' },
 ];
-const isActive = (href: string) => (href === '/' ? path === to('/') : path.startsWith(to(href)));
+const isActive = (href: string) => path.startsWith(to(href));
 ---
 
 <!doctype html>
@@ -43,7 +42,8 @@ const isActive = (href: string) => (href === '/' ? path === to('/') : path.start
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <link rel="alternate" type="application/rss+xml" title="Writing by Fardan Ahmed Khan" href={to('/rss.xml')} />
     <link rel="preload" href={archivo} as="font" type="font/woff2" crossorigin />
-    <meta name="theme-color" content="#232d86" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111315" media="(prefers-color-scheme: dark)" />
     {schema && <script type="application/ld+json" is:inline set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />}
   </head>
   <body>
@@ -55,14 +55,15 @@ const isActive = (href: string) => (href === '/' ? path === to('/') : path.start
           {links.map((l) => (
             <li><a href={to(l.href)} aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a></li>
           ))}
+          <li><a href="#contact">Write to me</a></li>
         </ul>
       </nav>
-      <a href="#contact" class="btn line hire">Hire me</a>
     </header>
     <main id="main"><slot /></main>
     <footer class="wrap foot">
       <nav aria-label="Footer">
         <ul>
+          <li><a href={to('/')}>Home</a></li>
           {links.map((l) => <li><a href={to(l.href)}>{l.label}</a></li>)}
           <li><a href="mailto:fardanijaz@gmail.com">Email me</a></li>
         </ul>

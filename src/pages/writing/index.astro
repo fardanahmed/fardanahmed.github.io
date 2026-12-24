@@ -8,22 +8,20 @@ const list = await articles();
 
 <Base
   title="Writing by Fardan Ahmed Khan, software engineer"
-  description="Articles about faults I hit in my own code. Each one shows what went wrong, the fix, and the test that checks it now."
+  description="Articles about faults I hit in my own code, each with the fix and the test that checks it now. And things I measured, with the numbers."
   image="/og/writing.png"
 >
   <div class="wrap page">
     <h1>Writing</h1>
-    <p class="lede">Each article starts from a fault in my own code, and shows the fix and the test.</p>
-    <div class="sheet white">
-      <dl class="facts">
-        {list.map((a) => (
-          <div>
-            <dt><a href={a.path}>{a.data.title}</a></dt>
-            <dd>{a.data.description}</dd>
-            <dd><time datetime={a.data.date.toISOString().slice(0, 10)}>{day(a.data.date)}</time>, about {a.about.name}</dd>
-          </div>
-        ))}
-      </dl>
+    <p class="lede">Faults in my own code, each with the fix and the test. And things I measured.</p>
+    <div class="list big">
+      {list.map((a) => (
+        <div>
+          <h2><a href={a.path}>{a.data.title}</a></h2>
+          <p>{a.data.description}</p>
+          <p class="quiet"><time datetime={a.data.date.toISOString().slice(0, 10)}>{day(a.data.date)}</time>, about {a.about.name}</p>
+        </div>
+      ))}
     </div>
   </div>
   <Contact />

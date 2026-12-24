@@ -3,7 +3,6 @@ export interface Project {
   name: string;
   line: string;
   description: string;
-  sheet: 'white' | 'canary' | 'pink';
   problem: string[];
   built: string[];
   checked: string[];
@@ -12,6 +11,11 @@ export interface Project {
   state: string;
   stack: string;
   links: { label: string; href: string }[];
+  // What the product does by itself, and what a person does in it. Said about the product only, never about how it was built.
+  machine?: string;
+  person?: string;
+  // The home page's picture (src/assets/shots/<slug>-proof.png): what it shows, and where the one field that matters stands, in percent of the picture (left, top, width, height).
+  picture?: { alt: string; field: [number, number, number, number] };
   // Describes the picture in src/assets/shots, for people who can't see it.
   shot?: string;
   // The same for the phone picture (<slug>-phone.png), which phones get in its place.
@@ -28,7 +32,6 @@ export const projects: Project[] = [
     line: 'My own product. Booking pages for tutors who are paid by bank transfer.',
     description:
       'How I built NexusHQ, booking pages for tutors who are paid by bank transfer, and how the database stops two people booking the same time.',
-    sheet: 'white',
     problem: ['Many tutors in Pakistan are paid by bank transfer, JazzCash or Easypaisa. Booking tools that expect a card payment don\'t fit that.'],
     built: [
       'A student picks a time and pays the tutor directly. The time is held while they pay.',
@@ -63,9 +66,11 @@ export const projects: Project[] = [
     slug: 'client-reporting-engine',
     name: 'Client-reporting engine',
     line: 'One monthly report per hotel. When a number is missing, the report says why.',
+    machine: 'Joins hotel revenue with six marketing sources.',
+    person: 'Reads why a figure is missing. It is never printed as zero.',
+    picture: { alt: 'A sample monthly report with made-up numbers. The source for ad clicks is unticked, and its line says: Missing, Google Ads sent no data for this month.', field: [50, 31.2, 46.4, 24.1] },
     description:
       'A TypeScript reporting engine that joins hotel revenue with six marketing sources and labels every missing figure with its reason.',
-    sheet: 'canary',
     problem: [
       'A hotel marketing agency reports to each client every month. The numbers sit in revenue exports and six marketing sources, and any of them can be missing in a given month.',
     ],
@@ -83,9 +88,11 @@ export const projects: Project[] = [
     slug: 'spent-once',
     name: 'Spent Once',
     line: 'Leave days that are never booked twice, even when the HR system hangs up halfway.',
+    machine: 'Holds the days and asks the HR system again with the same reference.',
+    person: 'Can press send ten times. It is still one booking.',
+    picture: { alt: 'The leave form of Spent Once with the HR system switched off. A request for 3 days was sent, and its line in the list says: Not clear yet.', field: [3.6, 86.2, 92.9, 10] },
     description:
       'A NestJS leave-request service that never books a day twice, even when the HR system books it and hangs up before it answers. 41 tests.',
-    sheet: 'pink',
     problem: [
       'Another system owns the leave balance. Sometimes it books the days and the line drops before the answer arrives. Call that an error, and the person sends it again and loses the days twice.',
     ],
@@ -105,9 +112,11 @@ export const projects: Project[] = [
     slug: 'clinical-lab-portal',
     name: 'Clinical-lab portal',
     line: 'Paper order forms become patient records, and a person checks every field first.',
+    machine: 'Azure Document Intelligence reads the handwritten form.',
+    person: 'Staff check each field beside the scan before the record is saved.',
+    picture: { alt: 'The demo of the lab portal. A handwritten form says 14 March. Beside it are the three fields the reader found: patient, sample, and a date read as 19 March.', field: [51.9, 61.2, 44.5, 16.2] },
     description:
       'How I built an OCR portal for a clinical lab: Azure reads the paper order form, staff check each field beside the scan, then it is saved.',
-    sheet: 'white',
     problem: [
       "Doctors send this lab handwritten order forms. Typing them in is slow, and software that reads handwriting gets some of it wrong.",
     ],
@@ -131,7 +140,6 @@ export const projects: Project[] = [
     line: 'Shows the order in which software reads your resume, and what it gets wrong.',
     description:
       'A free page that draws the order in which software reads your resume, lists what to fix, and helps you write one that reads straight down.',
-    sheet: 'canary',
     problem: [
       'Hiring software takes the text out of a PDF in some order. In two columns that order jumps, and words from both sides end up in one sentence. You can\'t see that when you look at the page.',
     ],
@@ -158,9 +166,11 @@ export const projects: Project[] = [
     slug: 'four-eyes',
     name: 'Four Eyes',
     line: 'Expense approvals where nobody can approve their own claim, the boss included.',
+    machine: 'Refuses a decision on your own claim, and a payment by whoever approved it.',
+    person: 'One sends it in, a second approves, a third pays. Every step is on record.',
+    picture: { alt: 'The demo of Four Eyes. Amir, who sent the expense in, pressed Approve. The answer says: Refused. This is your own expense, so someone else has to do it.', field: [3.6, 81, 92.9, 14.2] },
     description:
       'A Django app for expense claims: one person sends it in, a second approves it and a third pays it. Every step is on record. 30 tests.',
-    sheet: 'pink',
     problem: ['Many approval tools check one thing: may this person approve? Then the person who may approve sends in a claim, and approves it.'],
     built: [
       'Three steps, three people. You can\'t decide on your own claim, and whoever approved it can\'t pay it. An administrator follows the same rules.',
@@ -174,6 +184,10 @@ export const projects: Project[] = [
     links: [{ label: 'Open Four Eyes', href: 'https://fardanahmed.github.io/four-eyes/' }, { label: 'Code on GitHub', href: 'https://github.com/fardanahmed/four-eyes' }],
   },
 ];
+
+// The order on the home page and in the list of projects: first the four that show a person checking a machine.
+const first = ['clinical-lab-portal', 'four-eyes', 'spent-once', 'client-reporting-engine'];
+projects.sort((a, b) => (first.indexOf(a.slug) + 1 || 9) - (first.indexOf(b.slug) + 1 || 9));
 
 export const smaller = [
   {
