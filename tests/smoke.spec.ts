@@ -150,3 +150,11 @@ test('a project page links to its article', async ({ page }) => {
   await page.getByRole('link', { name: 'What to do when the answer never arrives' }).click();
   await expect(page.locator('main h1')).toHaveText('What to do when the answer never arrives');
 });
+
+test('a project page shows its links first and uses the full width', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/projects/nexushq/');
+  await expect(page.getByRole('link', { name: 'Try it, no sign-up' })).toBeInViewport({ ratio: 1 });
+  const [sheet, head] = await Promise.all(['.sheet', '.top'].map((s) => page.locator(s).evaluate((e) => e.getBoundingClientRect().width)));
+  expect(sheet).toBeGreaterThan(head * 0.8);
+});

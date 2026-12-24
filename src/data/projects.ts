@@ -10,6 +10,8 @@ export interface Project {
   state: string;
   stack: string;
   links: { label: string; href: string }[];
+  // Describes the picture in src/assets/shots, for people who can't see it.
+  shot?: string;
 }
 
 export const projects: Project[] = [
@@ -90,19 +92,23 @@ export const projects: Project[] = [
       'The database refuses a second booking that overlaps a live one, so two people can\'t get the same time.',
       'Tutors can add weekly lessons, move a lesson, take days off and see how many people open their page.',
       'Many tutors here charge by the month, so the app also shows who has not paid and writes the WhatsApp reminder.',
+      'You can look around in a test account with made-up students. It is deleted after a day.',
     ],
     checked: [
       'One test sends six bookings for the same time at once. One gets it and five are refused.',
       'More than 60 automated tests cover the API and the site. They run on every change.',
       'An accessibility scan runs with them.',
+      'Once a day a check on the live site opens a test account, books a lesson and confirms a made-up payment.',
     ],
     state: 'Online since December 2026. No tutor uses it yet.',
     stack: 'Astro, React, Tailwind, TypeScript, Express, MongoDB, Playwright',
     links: [
+      { label: 'Try it, no sign-up', href: 'https://www.nexushq.tech/try/' },
       { label: 'Open NexusHQ', href: 'https://www.nexushq.tech/' },
       { label: 'Site code on GitHub', href: 'https://github.com/fardanahmed/nexushq' },
       { label: 'API code on GitHub', href: 'https://github.com/fardanahmed/nexushq-backend' },
     ],
+    shot: 'The tutor\'s first screen in NexusHQ. One payment to check with its transaction ID, two monthly fees to collect, and what was paid this month.',
   },
   {
     slug: 'one-column',
@@ -130,6 +136,7 @@ export const projects: Project[] = [
       { label: 'Open One Column', href: 'https://fardanahmed.github.io/one-column/' },
       { label: 'Code on GitHub', href: 'https://github.com/fardanahmed/one-column' },
     ],
+    shot: 'One Column with a two-column resume. An orange line jumps between the columns, and a list above it names five things to look at.',
   },
   {
     slug: 'four-eyes',
