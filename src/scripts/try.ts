@@ -6,13 +6,13 @@ for (const box of document.querySelectorAll<HTMLElement>('[data-scan]')) {
     const b = (e.target as Element).closest<HTMLButtonElement>('button');
     if (!b) return;
     if (!b.dataset.fix) {
-      say.textContent = b.dataset.ok === undefined ? 'That one matches the scan.' : 'Already corrected.';
+      say.textContent = b.dataset.ok === undefined ? 'That one is right.' : 'Already corrected.';
       return;
     }
     b.querySelector('span')!.textContent = b.dataset.fix;
     delete b.dataset.fix;
     b.dataset.ok = '';
-    say.textContent = 'Found it. In the portal a person makes this check before the record is saved.';
+    say.textContent = 'Corrected. In the portal, staff do this before the record is saved.';
   });
 }
 
