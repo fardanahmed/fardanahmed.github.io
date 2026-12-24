@@ -17,4 +17,6 @@ export default defineConfig({
   build: { inlineStylesheets: 'always' },
   // Astro 7 drops spaces at line ends by default; this keeps the words apart.
   compressHTML: true,
+  // Code in the articles is plain ink, like the rest of the sheet.
+  markdown: { syntaxHighlight: false },
 });

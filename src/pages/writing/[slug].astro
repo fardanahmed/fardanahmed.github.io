@@ -1,0 +1,35 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Contact from '../../components/Contact.astro';
+import { articles, day } from '../../data/writing';
+
+export const getStaticPaths = async () => (await articles()).map((article) => ({ params: { slug: article.id }, props: { article } }));
+const { article: a } = Astro.props as { article: Awaited<ReturnType<typeof articles>>[number] };
+const { Content } = await render(a);
+const iso = a.data.date.toISOString().slice(0, 10);
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: a.data.title,
+  description: a.data.description,
+  datePublished: iso,
+  dateModified: iso,
+  image: new URL(import.meta.env.BASE_URL.replace(/\/$/, '') + a.image, Astro.site).href,
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+  author: { '@type': 'Person', name: 'Fardan Ahmed Khan', url: new URL(import.meta.env.BASE_URL, Astro.site).href },
+};
+---
+
+<Base title={`${a.data.title} | Fardan Ahmed Khan`} description={a.data.description} schema={schema} image={a.image} article>
+  <div class="wrap page">
+    <h1>{a.data.title}</h1>
+    <p class="lede">{a.data.description}</p>
+    <p class="quiet"><time datetime={iso}>{day(a.data.date)}</time>. About <a href={a.about.href}>{a.about.name}</a>.</p>
+    <article class="sheet white">
+      <div class="text prose"><Content /></div>
+    </article>
+    <p class="back"><a href={`${import.meta.env.BASE_URL}writing/`}>All articles</a></p>
+  </div>
+  <Contact />
+</Base>
