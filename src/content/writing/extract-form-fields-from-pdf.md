@@ -31,8 +31,8 @@ Its author says that it is for simple cases. Fields can stand in groups, and the
 | PyMuPDF `widgets()` | 12 of 14 | "1" for "Express", an empty list |
 | pypdf `get_fields` | 13 of 14 | "/1" for "Express" |
 | pdf.js `getFieldObjects` | 13 of 14 | one of two choices |
-| pdf.js `getAnnotations` | 14 of 14 | |
-| pdf-lib `getFields` | 14 of 14 | |
+| pdf.js `getAnnotations` | 14 of 14 | nothing |
+| pdf-lib `getFields` | 14 of 14 | nothing |
 
 I made the form with pdf-lib, so pdf-lib plays at home.
 
