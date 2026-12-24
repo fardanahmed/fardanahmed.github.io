@@ -16,6 +16,7 @@ const pages: { path: string; h1: string }[] = [
   { path: '/writing/when-the-answer-never-arrives/', h1: 'What to do when the answer never arrives' },
   { path: '/writing/six-people-one-slot/', h1: 'Six people, one slot' },
   { path: '/writing/tests-passed-page-empty/', h1: 'All 144 tests passed and the page was empty' },
+  { path: '/writing/old-settings-come-back/', h1: 'The page that brought back old bank details' },
 ];
 
 for (const p of pages) {
@@ -132,10 +133,13 @@ test('the resume and the live projects open from the home page', async ({ page, 
 });
 
 test('the resume and the ways to write are on the first screen, and a wrong address gets a way back', async ({ page }) => {
-  for (const size of [{ width: 1440, height: 900 }, { width: 390, height: 780 }]) {
+  for (const size of [{ width: 1440, height: 900 }, { width: 390, height: 780 }, { width: 360, height: 740 }]) {
     await page.setViewportSize(size);
     await page.goto('/');
     for (const name of ['Resume (PDF)', 'Email me', 'LinkedIn']) await expect(page.getByRole('main').getByRole('link', { name, exact: true })).toBeInViewport({ ratio: 1 });
+    // The three stand in one row, and "part-time" is not cut in two.
+    expect(new Set(await page.locator('.reach a').evaluateAll((all) => all.map((a) => a.getBoundingClientRect().top))).size, `${size.width} px`).toBe(1);
+    expect(await page.getByText('part-time', { exact: true }).evaluate((e) => e.getClientRects().length)).toBe(1);
   }
   const missing = await page.goto('/no-such-page/');
   expect(missing!.status()).toBe(404);
@@ -145,14 +149,15 @@ test('the resume and the ways to write are on the first screen, and a wrong addr
 
 test('the articles are listed, in the feed, and carry their own data and source links', async ({ page, request }) => {
   const feed = await (await request.get('/rss.xml')).text();
-  expect(feed.match(/<item>/g)).toHaveLength(3);
+  expect(feed.match(/<item>/g)).toHaveLength(4);
   await page.goto('/writing/');
   const links = page.locator('main dt a');
-  await expect(links).toHaveCount(3);
+  await expect(links).toHaveCount(4);
   for (const href of await links.evaluateAll((all) => all.map((a) => a.getAttribute('href')!))) {
     await page.goto(href);
     const data = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
-    expect(data).toMatchObject({ '@type': 'Article', headline: await page.locator('main h1').textContent(), datePublished: '2026-12-24' });
+    expect(data).toMatchObject({ '@type': 'Article', headline: await page.locator('main h1').textContent(), datePublished: await page.locator('main time').getAttribute('datetime') });
+    expect(data.datePublished).toMatch(/^\d{4}-\d\d-\d\d$/);
     expect(feed).toContain(`<link>${data.mainEntityOfPage}</link>`);
     // Every code sample is followed by a link to the commit it was copied from.
     const samples = await page.locator('.prose pre').count();

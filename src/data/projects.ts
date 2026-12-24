@@ -35,6 +35,7 @@ export const projects: Project[] = [
       'The student sends the transaction ID. The tutor checks their own account and confirms. NexusHQ never touches the money.',
       'The database refuses a second booking that overlaps a live one, so two people can\'t get the same time.',
       'Tutors can add weekly lessons, move a lesson, take days off and see how many people open their page.',
+      'The tutor gets a notification when a student books, pays or cancels. A private link shows the lessons in the tutor\'s own calendar.',
       'Many tutors here charge by the month, so the app also shows who has not paid, writes the WhatsApp reminder and makes the receipt when the fee is in.',
       'For a student abroad, a weekly lesson can follow the clock in London or New York, and the monthly fee can be in pounds or dollars.',
       'You can look around in a test account with made-up students. It is deleted after a day.',

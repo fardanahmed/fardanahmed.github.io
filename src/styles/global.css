@@ -60,7 +60,8 @@
 .top .hire:hover { text-decoration: none; }
 /* On a phone the button stands in the row of the name and the menu takes the next row. */
 @media (max-width: 44.99rem) {
-  .top { column-gap: 0.75rem; }
+  /* reading-flow: the Tab key follows the drawn order (name, button, menu) where the browser knows it. Elsewhere the menu comes first. */
+  .top { column-gap: 0.75rem; reading-flow: flex-visual; }
   .top nav { order: 1; flex-basis: 100%; }
   .top .hire { padding-inline: 0.625rem; }
 }
@@ -90,7 +91,13 @@
 .now dt { font-weight: 700; }
 /* A recruiter has a minute: the resume and the ways to write are on the first screen, not six screens down. */
 .hero .reach { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
-.paper { position: relative; height: 23rem; }
+/* On a phone the three buttons share one row from 360 px up. */
+@media (max-width: 44.99rem) {
+  .hero { padding-bottom: 3rem; }
+  .hero .reach { gap: 0.5rem; }
+  .hero .reach .btn { flex: 1 1 auto; padding-inline: 0.5rem; font-size: 1rem; }
+}
+.paper { position: relative; height: 19rem; }
 .paper canvas { position: absolute; inset: 0; width: 100%; height: 100%; margin: auto; }
 .paper .flat { height: 100%; width: auto; box-shadow: 0 1.2rem 2.5rem rgb(10 14 52 / 0.45); transform: rotate(3deg); }
 .paper.is-3d .flat { display: none; }
