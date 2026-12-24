@@ -8,12 +8,12 @@ const list = await articles();
 
 <Base
   title="Writing by Fardan Ahmed Khan, software engineer"
-  description="Articles about faults I hit in my own code. Each one shows what went wrong, the fix, and the test that checks it now."
+  description="Articles about faults I hit in my own code, each with the fix and the test that checks it now. And things I measured, with the numbers."
   image="/og/writing.png"
 >
   <div class="wrap page">
     <h1>Writing</h1>
-    <p class="lede">Each article starts from a fault in my own code, and shows the fix and the test.</p>
+    <p class="lede">Faults in my own code, each with the fix and the test. And things I measured.</p>
     <div class="list big">
       {list.map((a) => (
         <div>

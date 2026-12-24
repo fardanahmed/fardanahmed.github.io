@@ -72,7 +72,7 @@
 }
 .foot { margin-top: 4rem; padding-block: 1.5rem 3rem; border-top: 3px solid var(--ink); font-size: 1rem; }
 /* Links that stand alone get a touch area of 44 px. Links inside a sentence stay as they are. */
-.foot a, .reach a, .more a:not(.btn), .list .open a, .list h2 a, .back a, .card li a, .prose tbody th a { display: inline-block; padding-block: 0.625rem; }
+.foot a, .reach a, .more a:not(.btn), .list .open a, .back a, .card li a, .prose tbody th a { display: inline-block; padding-block: 0.625rem; }
 
 /* Buttons. Hover lifts them off the page, a press puts them back. */
 .btn {
@@ -220,14 +220,21 @@
 .text li + li { margin-top: 0.625rem; }
 .text > ul > li, .prose > ul > li { position: relative; padding-left: 1.5rem; }
 .text > ul > li::before, .prose > ul > li::before { content: ''; position: absolute; left: 0; top: 0.72em; width: 0.7rem; height: 2px; background: var(--ink); }
-@media (min-width: 60rem) { .cols { grid-template-columns: 5fr 6fr; align-items: start; } }
+/* On a phone the demo comes right after the three facts, then the text, then the pictures. On a wide screen the text has the left half. */
+.demo { scroll-margin-top: 1rem; }
+@media (min-width: 60rem) {
+  .cols { grid-template-columns: 5fr 6fr; grid-template-rows: auto 1fr; align-items: start; }
+  .cols .text { grid-column: 1; grid-row: 1 / span 2; }
+  .cols .demo, .cols .shots { grid-column: 2; }
+}
 /* The part you can try stays in view beside the longer text. */
-@media (min-width: 60rem) and (min-height: 48rem) { .page .side:not(:has(img)) { position: sticky; top: 1.5rem; } }
-.side .shot { margin-top: 2rem; border: 3px solid var(--ink); cursor: zoom-in; }
+@media (min-width: 60rem) and (min-height: 48rem) { .cols:not(:has(.shots)) .demo { grid-row: 1 / span 2; position: sticky; top: 1.5rem; } }
+.shots .shot { border: 3px solid var(--ink); cursor: zoom-in; }
+.shots .shot + .shot { margin-top: 2rem; }
 /* A phone gets the phone picture, in which the words can be read. */
-.side .shot.phone { max-width: 20rem; }
-@media (min-width: 40rem) { .side .shot.phone { display: none; } }
-@media (max-width: 39.99rem) { .side .shot.wide { display: none; } }
+.shots .shot.phone { max-width: 20rem; margin-top: 0; }
+@media (min-width: 40rem) { .shots .shot.phone { display: none; } }
+@media (max-width: 39.99rem) { .shots .shot.wide { display: none; } }
 
 /* Lists of facts: the projects, the articles, the About page */
 .list { margin-top: 2.5rem; border-bottom: 3px solid var(--ink); }
@@ -245,7 +252,8 @@
 /* The lists of projects and articles: a heading, a line, and where it leads. */
 .list.big > div { grid-template-columns: minmax(0, 1fr); padding-block: 1.25rem; }
 .list.big h2 { font-size: min(clamp(1.5rem, 1.2rem + 1vw, 2.125rem), 8vw); }
-.list.big h2 a { text-decoration: none; }
+/* The link stays inline: an inline block would put the row's baseline on the last line of a long title, and the text beside it would hang low. */
+.list.big h2 a { padding-block: 0.625rem; text-decoration: none; }
 .list.big h2 a:hover { text-decoration: underline; }
 .list.big p { max-width: 44rem; }
 .list.big .quiet { font-size: 1rem; }

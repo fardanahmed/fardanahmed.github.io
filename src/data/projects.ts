@@ -185,6 +185,10 @@ export const projects: Project[] = [
   },
 ];
 
+// The order on the home page and in the list of projects: first the four that show a person checking a machine.
+const first = ['clinical-lab-portal', 'four-eyes', 'spent-once', 'client-reporting-engine'];
+projects.sort((a, b) => (first.indexOf(a.slug) + 1 || 9) - (first.indexOf(b.slug) + 1 || 9));
+
 export const smaller = [
   {
     name: 'Cloud and code audit, ReliablyME',

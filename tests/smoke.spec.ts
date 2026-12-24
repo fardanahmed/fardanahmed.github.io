@@ -175,12 +175,12 @@ test('a project page shows three facts under its title, and its proof line is th
 test('the NexusHQ page gives a phone its own picture, and a picture opens', async ({ page, request }) => {
   await page.setViewportSize({ width: 390, height: 780 });
   await page.goto('/projects/nexushq/');
-  const shown = page.locator('.side .shot:visible');
+  const shown = page.locator('.shots .shot:visible');
   await expect(shown).toHaveCount(1);
   await expect(shown.locator('img')).toHaveAttribute('alt', /on a phone/);
   expect((await request.get((await shown.getAttribute('href'))!)).headers()['content-type']).toMatch(/^image\//);
   await page.setViewportSize({ width: 1440, height: 900 });
-  await expect(page.locator('.side .shot:visible img')).toHaveAttribute('alt', /first screen/);
+  await expect(page.locator('.shots .shot:visible img')).toHaveAttribute('alt', /first screen/);
 });
 
 test('an article on a wide screen has a card beside it that stays in view and never covers the text', async ({ page }) => {
@@ -374,4 +374,46 @@ test('the page for clients has its two tables, the price pages and a letter that
   await page.goto('/');
   await page.getByRole('link', { name: /^I have a process with paper or AI in it/ }).click();
   await expect(page.locator('main h1')).toHaveText('From paper form to checked data');
+});
+
+test('a picture on the home page leads to the demo it shows, and one "back" returns to the same place', async ({ page }) => {
+  for (const size of [{ width: 1440, height: 900 }, { width: 390, height: 780 }]) {
+    await page.setViewportSize(size);
+    await page.goto('/');
+    const picture = page.locator('.proof .shot').nth(1);
+    await picture.scrollIntoViewIfNeeded();
+    const before = await page.evaluate(() => scrollY);
+    await picture.click();
+    await expect(page).toHaveURL(/\/projects\/four-eyes\/#try$/);
+    // The demo begins on the screen, with nothing over its first line, and the next press works.
+    const top = () => page.locator('#try').evaluate((e) => Math.round(e.getBoundingClientRect().top));
+    await expect.poll(top, `${size.width} px`).toBeLessThan(size.height / 2);
+    expect(await top(), `${size.width} px`).toBeGreaterThanOrEqual(0);
+    await page.getByRole('button', { name: 'Approve' }).click();
+    await expect(page.locator('[data-claim] .say')).toContainText('your own expense');
+    await page.goBack();
+    await expect(page).toHaveURL(/\/$/);
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(before - 40);
+    expect(await page.evaluate(() => scrollY)).toBeLessThan(before + 40);
+  }
+});
+
+test('the lists read well: first lines level, the four projects first, and a phone gets the demo before the long text', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/projects/');
+  expect((await page.locator('.list h2').allTextContents()).slice(0, 4)).toEqual(['Clinical-lab portal', 'Four Eyes', 'Spent Once', 'Client-reporting engine']);
+  await page.goto('/');
+  expect(await page.locator('.proof h3').allTextContents()).toEqual(['Clinical-lab portal', 'Four Eyes', 'Spent Once', 'Client-reporting engine']);
+  // A title of two lines: the text beside it starts at the title's first line, not at its last.
+  await page.goto('/writing/');
+  for (const row of await page.locator('.list.big > div').all()) {
+    const [title, text] = await Promise.all([row.locator('h2 a'), row.locator('p').first()].map((l) => l.evaluate((e) => e.getClientRects()[0].top)));
+    expect(Math.abs(title - text)).toBeLessThan(24);
+  }
+  await page.setViewportSize({ width: 390, height: 780 });
+  await page.goto('/projects/nexushq/');
+  const y = async (s: string) => (await page.locator(s).first().boundingBox())!.y;
+  expect(await y('#try')).toBeGreaterThan(await y('.glance'));
+  expect(await y('#try')).toBeLessThan(await y('.cols .text'));
+  expect(await y('.shots')).toBeGreaterThan(await y('.cols .text'));
 });

@@ -9,9 +9,9 @@ import { articles, day } from '../data/writing';
 const written = await articles();
 const to = (href: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + href;
 const live = (href?: string) => href && !href.startsWith('https://github.com/');
-// The step where a person checks the machine, built four times. The order is the order of the argument, not of the data file.
-const built = ['clinical-lab-portal', 'four-eyes', 'spent-once', 'client-reporting-engine'].map((slug) => projects.find((p) => p.slug === slug)!);
-const other = projects.filter((p) => !built.includes(p));
+// The step where a person checks the machine, built four times: the projects that have a picture of it.
+const built = projects.filter((p) => p.picture);
+const other = projects.filter((p) => !p.picture);
 // Each of the four has a picture of its own demo, made by tools/proof-shots.mjs, and a second one for a dark screen.
 const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/shots/*-proof*.png', { eager: true });
 const widths = [480, 800, 1200];
@@ -79,7 +79,8 @@ const schema = {
                 {live(p.links[0]?.href) && <a href={p.links[0].href}>{p.links[0].label}</a>}
               </p>
             </div>
-            <a class="shot" href={to(`/projects/${p.slug}/`)} tabindex="-1">
+            {/* The picture shows the demo, so it leads to the demo itself. */}
+            <a class="shot" href={to(`/projects/${p.slug}/#try`)}>
               <picture>
                 <source media="(prefers-color-scheme: dark)" srcset={dark} sizes={sizes} />
                 <Image src={light} alt={p.picture!.alt} widths={widths} sizes={sizes} loading="lazy" />
