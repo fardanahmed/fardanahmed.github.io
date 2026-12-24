@@ -159,7 +159,7 @@ export const projects: Project[] = [
     name: 'Four Eyes',
     line: 'Expense approvals where nobody can approve their own claim, the boss included.',
     description:
-      'A Django app for expense claims: one person sends it in, a second approves it and a third pays it. Every step is on record. 29 tests.',
+      'A Django app for expense claims: one person sends it in, a second approves it and a third pays it. Every step is on record. 30 tests.',
     sheet: 'pink',
     problem: ['Many approval tools check one thing: may this person approve? Then the person who may approve sends in a claim, and approves it.'],
     built: [
@@ -167,8 +167,8 @@ export const projects: Project[] = [
       'Every step is saved with who did it, when, and a note. A rejection needs a reason.',
       'When two people press a button at the same moment, one decision counts and the other person is told.',
     ],
-    checked: ['29 tests: the rules, two people deciding at once, who can see what, and the admin pages.', 'They run on every change.'],
-    proof: '29 tests: the rules, two people deciding at once, who can see what, and the admin pages.',
+    checked: ['30 tests: the rules, two people deciding at once, who can see what, and the admin pages.', 'They run on every change.'],
+    proof: '30 tests: the rules, two people deciding at once, who can see what, and the admin pages.',
     state: 'It began in 2025 as a small exercise in permissions, called PBAC. I rebuilt it in December 2026. Nobody uses it at work yet.',
     stack: 'Python, Django, SQLite',
     links: [{ label: 'Open Four Eyes', href: 'https://fardanahmed.github.io/four-eyes/' }, { label: 'Code on GitHub', href: 'https://github.com/fardanahmed/four-eyes' }],

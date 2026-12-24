@@ -1,8 +1,9 @@
 import { test, expect } from '@playwright/test';
 import { AxeBuilder } from '@axe-core/playwright';
+import { published } from './articles';
 
 // axe-core on every page of the built site; serious and critical findings fail, lesser ones are printed.
-const pages = ['/', '/projects/', '/projects/clinical-lab-portal/', '/projects/client-reporting-engine/', '/projects/spent-once/', '/projects/four-eyes/', '/projects/one-column/', '/projects/nexushq/', '/about/', '/writing/', '/writing/when-the-answer-never-arrives/', '/writing/six-people-one-slot/', '/writing/tests-passed-page-empty/', '/writing/old-settings-come-back/'];
+const pages = ['/', '/projects/', '/projects/clinical-lab-portal/', '/projects/client-reporting-engine/', '/projects/spent-once/', '/projects/four-eyes/', '/projects/one-column/', '/projects/nexushq/', '/about/', '/writing/', ...published.map((a) => a.path)];
 
 for (const path of pages) {
   test(`axe: ${path} has no serious or critical violations`, async ({ page }) => {

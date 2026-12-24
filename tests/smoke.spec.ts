@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { articles, published } from './articles';
 import { decide } from '../src/scripts/form';
 import { projects } from '../src/data/projects';
 
@@ -13,10 +14,7 @@ const pages: { path: string; h1: string }[] = [
   { path: '/projects/one-column/', h1: 'One Column' },
   { path: '/about/', h1: 'About me' },
   { path: '/writing/', h1: 'Writing' },
-  { path: '/writing/when-the-answer-never-arrives/', h1: 'What to do when the answer never arrives' },
-  { path: '/writing/six-people-one-slot/', h1: 'Six people, one slot' },
-  { path: '/writing/tests-passed-page-empty/', h1: 'All 144 tests passed and the page was empty' },
-  { path: '/writing/old-settings-come-back/', h1: 'The page that brought back old bank details' },
+  ...published,
 ];
 
 for (const p of pages) {
@@ -147,12 +145,20 @@ test('the resume and the ways to write are on the first screen, and a wrong addr
   await expect(page.getByRole('link', { name: 'home page' })).toHaveAttribute('href', '/');
 });
 
+test('an article appears on its date and not before', async ({ request }) => {
+  const [list, feed, map] = await Promise.all(['/writing/', '/rss.xml', '/sitemap-0.xml'].map(async (p) => (await request.get(p)).text()));
+  for (const { path, out } of articles) {
+    expect((await request.get(path)).status(), path).toBe(out ? 200 : 404);
+    for (const text of [list, feed, map]) expect(text.includes(path), path).toBe(out);
+  }
+});
+
 test('the articles are listed, in the feed, and carry their own data and source links', async ({ page, request }) => {
   const feed = await (await request.get('/rss.xml')).text();
-  expect(feed.match(/<item>/g)).toHaveLength(4);
+  expect(feed.match(/<item>/g)).toHaveLength(published.length);
   await page.goto('/writing/');
   const links = page.locator('main dt a');
-  await expect(links).toHaveCount(4);
+  await expect(links).toHaveCount(published.length);
   for (const href of await links.evaluateAll((all) => all.map((a) => a.getAttribute('href')!))) {
     await page.goto(href);
     const data = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);

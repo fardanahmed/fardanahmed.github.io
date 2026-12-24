@@ -3,6 +3,11 @@ name: Check and publish
 on:
   push:
   pull_request:
+  # Tuesday morning: builds the site again, so an article dated today appears by itself.
+  # GitHub stops this after 60 days without a commit in the repository.
+  schedule:
+    - cron: '20 6 * * 2'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -22,13 +27,13 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm test
       - uses: actions/upload-pages-artifact@v3
-        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           path: dist
 
   publish:
     needs: check-build-test
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       pages: write

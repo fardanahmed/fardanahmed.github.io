@@ -1,7 +1,8 @@
 import { test, expect } from '@playwright/test';
+import { published } from './articles';
 
 // Nothing may scroll sideways, on any screen, with normal or doubled text.
-const pages = ['/', '/projects/', '/projects/clinical-lab-portal/', '/projects/four-eyes/', '/projects/one-column/', '/projects/spent-once/', '/projects/nexushq/', '/projects/client-reporting-engine/', '/about/', '/writing/', '/writing/when-the-answer-never-arrives/', '/writing/six-people-one-slot/', '/writing/tests-passed-page-empty/', '/writing/old-settings-come-back/'];
+const pages = ['/', '/projects/', '/projects/clinical-lab-portal/', '/projects/four-eyes/', '/projects/one-column/', '/projects/spent-once/', '/projects/nexushq/', '/projects/client-reporting-engine/', '/about/', '/writing/', ...published.map((a) => a.path)];
 
 for (const path of pages) {
   test(`${path} fits every width`, async ({ page }) => {
