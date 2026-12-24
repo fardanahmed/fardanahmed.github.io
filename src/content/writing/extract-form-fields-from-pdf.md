@@ -18,7 +18,7 @@ The [most read question about this](https://stackoverflow.com/questions/3984003)
         return {plain(f.get("T")): plain(f.get("V")) for f in map(resolve1, fields)}
 ```
 
-[read.py, lines @TOP@](https://github.com/fardanahmed/pdf-form-fields/blob/4e359f472162d93e3dad31c21f8dd61f34f763b5/read.py#@TOPL@)
+[read.py, lines 30 and 31](https://github.com/fardanahmed/pdf-form-fields/blob/4e359f472162d93e3dad31c21f8dd61f34f763b5/read.py#L30-L31)
 
 Its author says that it is for simple cases. Fields can stand in groups, and then this list holds only the groups. On the [W-9 form](https://www.irs.gov/pub/irs-pdf/fw9.pdf) of the US tax office, which has 23 fields, it gives back one entry without a value.
 
@@ -48,7 +48,7 @@ In Python I would take pypdf:
     return {name: f.value for name, f in fields.items() if f.field_type}
 ```
 
-[read.py, lines @PYPDF@](https://github.com/fardanahmed/pdf-form-fields/blob/4e359f472162d93e3dad31c21f8dd61f34f763b5/read.py#@PYPDFL@)
+[read.py, lines 39 and 40](https://github.com/fardanahmed/pdf-form-fields/blob/4e359f472162d93e3dad31c21f8dd61f34f763b5/read.py#L39-L40)
 
 The last condition leaves out the groups, which have a name and no value.
 
@@ -62,7 +62,7 @@ The same form can come back without its fields. Somebody printed it, or a progra
     return "text" if any(page.get_text().strip() for page in pdf) else "picture"
 ```
 
-[check.py, lines @KIND@](https://github.com/fardanahmed/pdf-form-fields/blob/4e359f472162d93e3dad31c21f8dd61f34f763b5/check.py#@KINDL@)
+[check.py, lines 12 to 14](https://github.com/fardanahmed/pdf-form-fields/blob/4e359f472162d93e3dad31c21f8dd61f34f763b5/check.py#L12-L14)
 
 With "fields" you read the fields. With "text" the answers are ordinary words on the page. Only "picture" needs text recognition, and only there you get values that the software isn't sure about.
 
@@ -83,7 +83,7 @@ None of the seven ways says a word about it. This does:
             out.append({"field": name, "value": value, "page": shown.strip()})
 ```
 
-[check.py, lines @DIFF@](https://github.com/fardanahmed/pdf-form-fields/blob/4e359f472162d93e3dad31c21f8dd61f34f763b5/check.py#@DIFFL@)
+[check.py, lines 26 to 31](https://github.com/fardanahmed/pdf-form-fields/blob/4e359f472162d93e3dad31c21f8dd61f34f763b5/check.py#L26-L31)
 
 It also finds answers that are too long for their box, because the page doesn't show all of them. Which one is right, a person has to say.
 

@@ -193,4 +193,9 @@ export const smaller = [
     text: 'How often is a text reader right when it says it is sure? 12,800 words, checked against what was on the page.',
     href: 'https://github.com/fardanahmed/tesseract-confidence',
   },
+  {
+    name: 'Seven ways to read a PDF form',
+    text: 'A filled-in form with 14 fields, read in seven ways. Two got every field. None noticed when a field and the page showed different totals.',
+    href: 'https://github.com/fardanahmed/pdf-form-fields',
+  },
 ];

@@ -16,7 +16,7 @@ def gauss(img):
     return cv2.GaussianBlur(img, (5, 5), 0)
 ```
 
-[fix.py, lines 31 and 32](https://github.com/fardanahmed/tesseract-confidence/blob/0000000000000000000000000000000000000000/faded/fix.py#L31-L32)
+[fix.py, lines 31 and 32](https://github.com/fardanahmed/tesseract-confidence/blob/69aabfc477f8a1faf928fcdfeec839f6d5590763/faded/fix.py#L31-L32)
 
 It mixes every pixel with its neighbours. The letters get a little softer, and most of the grain is gone.
 
@@ -48,7 +48,7 @@ def dilate_erode(img):
     return cv2.erode(cv2.dilate(img, one), one)
 ```
 
-[fix.py, lines 43 to 45](https://github.com/fardanahmed/tesseract-confidence/blob/0000000000000000000000000000000000000000/faded/fix.py#L43-L45)
+[fix.py, lines 43 to 45](https://github.com/fardanahmed/tesseract-confidence/blob/69aabfc477f8a1faf928fcdfeec839f6d5590763/faded/fix.py#L43-L45)
 
 ## Why black and white fails
 
@@ -64,7 +64,7 @@ Tesseract makes a black and white copy of its own, so an untouched page runs int
 await tesseract.setParameters({ thresholding_method: job.sauvola ? '2' : '0' });
 ```
 
-[read.js, line 29](https://github.com/fardanahmed/tesseract-confidence/blob/0000000000000000000000000000000000000000/faded/read.js#L29)
+[read.js, line 29](https://github.com/fardanahmed/tesseract-confidence/blob/69aabfc477f8a1faf928fcdfeec839f6d5590763/faded/read.js#L29)
 
 With 2 the faded pages went from 8 % to 70 %. Better than nothing, and the blur is still ahead.
 
@@ -94,7 +94,7 @@ Pillow does it as well. On the page with grain 18 it got 497 of 500:
 "Pillow GaussianBlur(1)": lambda img: np.asarray(Image.fromarray(img).filter(ImageFilter.GaussianBlur(1))),
 ```
 
-[limits.py, line 18](https://github.com/fardanahmed/tesseract-confidence/blob/0000000000000000000000000000000000000000/faded/limits.py#L18)
+[limits.py, line 18](https://github.com/fardanahmed/tesseract-confidence/blob/69aabfc477f8a1faf928fcdfeec839f6d5590763/faded/limits.py#L18)
 
 ## What I would do
 
@@ -103,4 +103,4 @@ Pillow does it as well. On the page with grain 18 it got 497 of 500:
 - Time it. My grainy pages took ten times as long as the others.
 - Count the words before and after on a few pages where you know the text. If the grain is coarse, try a wider blur and count again.
 
-My pages were drawn by a program at 200 dots per inch, and the grain was made by it too, a new value for every pixel. A real scan also has shadows, folds and stains, and I didn't measure those. The [script and all the results](https://github.com/fardanahmed/tesseract-confidence/tree/0000000000000000000000000000000000000000/faded) are there, so you can put your own pages in.
+My pages were drawn by a program at 200 dots per inch, and the grain was made by it too, a new value for every pixel. A real scan also has shadows, folds and stains, and I didn't measure those. The [script and all the results](https://github.com/fardanahmed/tesseract-confidence/tree/69aabfc477f8a1faf928fcdfeec839f6d5590763/faded) are there, so you can put your own pages in.
