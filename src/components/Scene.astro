@@ -1,0 +1,22 @@
+---
+// The lab portal in one picture: the form as it comes in, and the record it becomes.
+// What it shows: the name of the field, how it was written, and how the record has it when that differs.
+const form = [['Patient', 'Sara Malik'], ['Sample', 'Blood'], ['Date', '14 March', '14 March 2026']];
+---
+
+<figure class="scene" aria-label="A handwritten order form, and the patient record it becomes">
+  <div class="sheet">
+    <p class="ftitle">Order form</p>
+    <dl>
+      {form.map(([name, hand], i) => <div data-r={i + 1}><dt>{name}</dt><dd>{hand}</dd></div>)}
+    </dl>
+    <p class="made-up">The patient is made up.</p>
+  </div>
+  <div class="record">
+    <p class="ftitle">Patient record</p>
+    <dl>
+      {form.map(([name, hand, typed = hand], i) => <div data-r={i + 1}><dt>{name}</dt><dd>{typed}</dd></div>)}
+    </dl>
+    <a class="btn line" href={`${import.meta.env.BASE_URL}projects/clinical-lab-portal/#try`}>Try the demo</a>
+  </div>
+</figure>

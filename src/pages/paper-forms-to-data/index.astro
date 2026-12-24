@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Contact from '../../components/Contact.astro';
+import Scene from '../../components/Scene.astro';
 
 const to = (href: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + href;
 const write = {
@@ -32,18 +33,26 @@ const parts = [
 <Base
   title="Paper forms to checked data | Fardan Ahmed Khan"
   description="Software reads your paper forms, your people check what it wasn't sure about, and the data lands where you need it. What goes wrong and what it costs."
+  ground
 >
+  <section class="hero">
+    <div class="wrap">
+      <div class="words">
+        <h1>I turn your paper forms into a web app.</h1>
+        <p class="lede">You get forms on paper, or as scans, and somebody types them in. I build the software that reads them, and the page where your people check the parts it wasn't sure about.</p>
+        <p class="doors"><a class="btn" href={write.href}>{write.label}</a></p>
+      </div>
+      <Scene />
+    </div>
+  </section>
   <div class="wrap page">
-    <h1>From paper form to checked data</h1>
-    <p class="lede">You get forms on paper, or as scans, and somebody types them in. I build the software that reads them, and the page where your people check the parts it wasn't sure about.</p>
-    <p class="acts"><a class="btn" href={write.href}>{write.label}</a></p>
     <div class="read">
       <article class="prose">
         <h2 id="how">How it works</h2>
         <ol class="how">
           <li>Somebody scans the form, or takes a picture with a phone.</li>
-          <li class="m"><b>Machine</b> A reader from Amazon, Microsoft or Google turns the page into fields, each with a number for how sure it is.</li>
-          <li class="p"><b>Person</b> Your person sees the page and the doubtful fields side by side, and accepts or corrects them.</li>
+          <li>A reader from Amazon, Microsoft or Google turns the page into fields, each with a number for how sure it is.</li>
+          <li>Your person sees the page and the doubtful fields side by side, and accepts or corrects them.</li>
           <li>The record goes to your database, your spreadsheet or the system you already use, with a note of who checked it.</li>
         </ol>
 
