@@ -133,6 +133,8 @@ test('the articles are listed, in the feed, and carry their own data and source 
     const samples = await page.locator('.prose pre').count();
     expect(samples).toBeGreaterThan(3);
     expect(await page.locator('.prose pre + p a[href*="github.com/fardanahmed/"]').count()).toBeGreaterThanOrEqual(samples - 1);
+    // On a phone a table has no head, so every cell after the first names its column.
+    expect(await page.locator('.prose tbody td:not(:first-child):not([data-label])').count()).toBe(0);
   }
 });
 

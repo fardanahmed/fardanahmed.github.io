@@ -199,4 +199,9 @@ export const smaller = [
     text: 'An API built on an open-source starter. Gemini writes quizzes, the code throws out malformed questions, and you see the right answers only after you have answered.',
     href: 'https://github.com/fardanahmed/recite-right',
   },
+  {
+    name: "Tesseract's confidence, measured",
+    text: 'How often is a text reader right when it says it is sure? 12,800 words, checked against what was on the page.',
+    href: 'https://github.com/fardanahmed/tesseract-confidence',
+  },
 ];
