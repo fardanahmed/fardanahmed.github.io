@@ -89,10 +89,11 @@ export const projects: Project[] = [
       'The student sends the transaction ID. The tutor checks their own account and confirms. NexusHQ never touches the money.',
       'The database refuses a second booking that overlaps a live one, so two people can\'t get the same time.',
       'Tutors can add weekly lessons, move a lesson, take days off and see how many people open their page.',
+      'Many tutors here charge by the month, so the app also shows who has not paid and writes the WhatsApp reminder.',
     ],
     checked: [
       'One test sends six bookings for the same time at once. One gets it and five are refused.',
-      '34 tests cover the API and 23 browser tests cover the site. They run on every change.',
+      'More than 60 automated tests cover the API and the site. They run on every change.',
       'An accessibility scan runs with them.',
     ],
     state: 'Online since December 2026. No tutor uses it yet.',
