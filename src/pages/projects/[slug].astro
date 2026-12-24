@@ -27,30 +27,29 @@ const full = async (src: ImageMetadata) => (await getImage({ src })).src;
       <div><dt>Checked</dt><dd>{p.proof}</dd></div>
       <div><dt>Where it stands</dt><dd>{p.state}</dd></div>
     </dl>
-    <article class:list={['sheet', p.sheet]}>
-      <div class="cols">
-        <div class="text">
-          <h2>The problem</h2>
-          {p.problem.map((t) => <p>{t}</p>)}
-          <h2>What I built</h2>
-          <ul>{p.built.map((t) => <li>{t}</li>)}</ul>
-          <h2>How it is checked</h2>
-          <ul>{p.checked.map((t) => <li>{t}</li>)}</ul>
-          {written.map((a) => <p>I wrote about it: <a href={a.path}>{a.data.title}</a></p>)}
-        </div>
-        <div class="side">
-          <Try slug={p.slug} />
-          {shot && (
-            <a class:list={['shot', phone && 'wide']} href={await full(shot)}>
-              <Image src={shot} alt={p.shot!} widths={[600, 1200]} sizes="(min-width: 60rem) 37rem, 90vw" />
-            </a>
-          )}
-          {phone && (
-            <a class="shot phone" href={await full(phone)}>
-              <Image src={phone} alt={p.shotPhone!} widths={[320, 640]} sizes="20rem" />
-            </a>
-          )}
-        </div>
+    <article class="cols">
+      <div class="text">
+        <h2>The problem</h2>
+        {p.problem.map((t) => <p>{t}</p>)}
+        <h2>What I built</h2>
+        {p.machine && <p class="does"><span class="m"><b>Machine</b> {p.machine}</span><span class="p"><b>Person</b> {p.person}</span></p>}
+        <ul>{p.built.map((t) => <li>{t}</li>)}</ul>
+        <h2>How it is checked</h2>
+        <ul>{p.checked.map((t) => <li>{t}</li>)}</ul>
+        {written.map((a) => <p>I wrote about it: <a href={a.path}>{a.data.title}</a></p>)}
+      </div>
+      <div class="side">
+        <Try slug={p.slug} />
+        {shot && (
+          <a class:list={['shot', phone && 'wide']} href={await full(shot)}>
+            <Image src={shot} alt={p.shot!} widths={[600, 1200]} sizes="(min-width: 60rem) 37rem, 90vw" />
+          </a>
+        )}
+        {phone && (
+          <a class="shot phone" href={await full(phone)}>
+            <Image src={phone} alt={p.shotPhone!} widths={[320, 640]} sizes="20rem" />
+          </a>
+        )}
       </div>
     </article>
   </div>

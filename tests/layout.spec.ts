@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { published } from './articles';
 
 // Nothing may scroll sideways, on any screen, with normal or doubled text.
-const pages = ['/', '/projects/', '/projects/clinical-lab-portal/', '/projects/four-eyes/', '/projects/one-column/', '/projects/spent-once/', '/projects/nexushq/', '/projects/client-reporting-engine/', '/about/', '/writing/', ...published.map((a) => a.path)];
+const pages = ['/', '/projects/', '/projects/clinical-lab-portal/', '/projects/four-eyes/', '/projects/one-column/', '/projects/spent-once/', '/projects/nexushq/', '/projects/client-reporting-engine/', '/about/', '/writing/', '/paper-forms-to-data/', ...published.map((a) => a.path)];
 
 for (const path of pages) {
   test(`${path} fits every width`, async ({ page }) => {
@@ -27,14 +27,15 @@ test('with the letters of the browser at 200 % on a phone, nothing sticks out an
   const browser = await playwright.chromium.launch({ ...info.project.use.launchOptions, args: ['--blink-settings=defaultFontSize=32'] });
   for (const width of [390, 320]) {
     const page = await browser.newPage({ viewport: { width, height: 800 }, baseURL: info.project.use.baseURL });
-    for (const path of ['/', '/projects/', '/projects/one-column/', '/projects/client-reporting-engine/', '/projects/four-eyes/', '/about/', '/writing/old-settings-come-back/']) {
+    for (const path of ['/', '/projects/', '/projects/one-column/', '/projects/client-reporting-engine/', '/projects/four-eyes/', '/about/', '/paper-forms-to-data/', '/writing/old-settings-come-back/']) {
       await page.goto(path);
       const found = await page.evaluate(() => {
         const pieces: string[] = [];
         const walk = document.createTreeWalker(document.querySelector('main')!, NodeFilter.SHOW_TEXT);
         for (let n; (n = walk.nextNode()); ) {
           const el = n.parentElement!;
-          if (el.closest('pre, code, .sr-only') || !el.getClientRects().length) continue;
+          // On a phone the head of a table is kept for screen readers only, like .sr-only.
+          if (el.closest('pre, code, .sr-only, .prose thead') || !el.getClientRects().length) continue;
           // An address or a file path may break anywhere. An ordinary word on three lines or more is the fault.
           for (const m of n.textContent!.matchAll(/[^\s@/]+(?=\s|$)/g)) {
             const range = document.createRange();

@@ -1,4 +1,5 @@
-// The small things to try on the project sheets.
+// The small things to try on the project pages.
+import { decide, type Request } from './form';
 for (const box of document.querySelectorAll<HTMLElement>('[data-scan]')) {
   const say = box.querySelector<HTMLElement>('.say')!;
   box.addEventListener('click', (e) => {
@@ -71,4 +72,62 @@ for (const box of document.querySelectorAll<HTMLElement>('[data-read]')) {
   };
   box.addEventListener('change', show);
   show();
+}
+
+// The leave form of Spent Once: a request that got no answer is held, and asked again when the HR system is back.
+const form = document.querySelector<HTMLFormElement>('#ask');
+if (form) {
+  const START = 10;
+  const out = form.querySelector('output')!;
+  const again = form.querySelector<HTMLButtonElement>('#again')!;
+  const log = form.querySelector('#log')!;
+  const word = { approved: 'Approved', rejected: 'Rejected', unclear: 'Not clear yet' };
+  let balance = START;
+  // The request that never got an answer, and its line in the log.
+  let open: { r: Request; line: Element } | undefined;
+  const read = (): Request => {
+    const f = new FormData(form);
+    return { name: String(f.get('who') ?? '').trim(), days: Math.min(30, Math.max(1, Math.round(Number(f.get('days'))) || 1)), online: f.has('online'), balance };
+  };
+  // The words beside the switch say what it shows.
+  const label = form.querySelector('.switch span')!;
+  form.addEventListener('input', () => {
+    label.textContent = `HR system is ${read().online ? 'on' : 'off'}`;
+    if (!open || !read().online) return;
+    const result = decide({ ...open.r, online: true });
+    balance = result.balance;
+    out.textContent = `Asked again with the same request. ${result.text}`;
+    open.line.textContent = word[result.status];
+    open = undefined;
+  });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (open) {
+      out.textContent = 'You already have a request without an answer. Switch the HR system on to settle it.';
+      return;
+    }
+    const r = read();
+    const result = decide(r);
+    balance = result.balance;
+    out.textContent = result.text;
+    again.hidden = false;
+    const li = document.createElement('li');
+    const what = document.createElement('span');
+    const verdict = document.createElement('b');
+    what.textContent = `${r.name || 'No name'}, ${r.days} ${r.days === 1 ? 'day' : 'days'}`;
+    verdict.textContent = word[result.status];
+    if (result.status === 'unclear') open = { r, line: verdict };
+    li.append(what, verdict);
+    log.prepend(li);
+    while (log.children.length > 5) log.lastElementChild!.remove();
+  });
+  again.addEventListener('click', () => {
+    open = undefined;
+    balance = START;
+    form.reset();
+    label.textContent = 'HR system is on';
+    log.replaceChildren();
+    out.textContent = `Back to ${START} days.`;
+    again.hidden = true;
+  });
 }

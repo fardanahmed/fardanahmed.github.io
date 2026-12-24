@@ -27,8 +27,10 @@ const schema = {
     <p class="lede">{a.data.description}</p>
     <p class="quiet"><time datetime={iso}>{day(a.data.date)}</time>. About <a href={a.about.href}>{a.about.name}</a>.</p>
     <div class="read">
-      <article class="sheet white">
-        <div class="text prose"><Content /></div>
+      <article>
+        <div class="prose"><Content /></div>
+        {/* How the article was made. The two marks are for what a product does, so they are not used here. */}
+        <p class="made">I use AI tools for code and text. What is described here was run, and the code is linked.</p>
       </article>
       <aside class="card" aria-label="About the author">
         <p><b>Fardan Ahmed Khan</b></p>

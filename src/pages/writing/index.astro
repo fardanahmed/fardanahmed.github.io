@@ -14,16 +14,14 @@ const list = await articles();
   <div class="wrap page">
     <h1>Writing</h1>
     <p class="lede">Each article starts from a fault in my own code, and shows the fix and the test.</p>
-    <div class="sheet white">
-      <dl class="facts">
-        {list.map((a) => (
-          <div>
-            <dt><a href={a.path}>{a.data.title}</a></dt>
-            <dd>{a.data.description}</dd>
-            <dd><time datetime={a.data.date.toISOString().slice(0, 10)}>{day(a.data.date)}</time>, about {a.about.name}</dd>
-          </div>
-        ))}
-      </dl>
+    <div class="list big">
+      {list.map((a) => (
+        <div>
+          <h2><a href={a.path}>{a.data.title}</a></h2>
+          <p>{a.data.description}</p>
+          <p class="quiet"><time datetime={a.data.date.toISOString().slice(0, 10)}>{day(a.data.date)}</time>, about {a.about.name}</p>
+        </div>
+      ))}
     </div>
   </div>
   <Contact />

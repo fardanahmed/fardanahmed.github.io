@@ -1,14 +1,27 @@
 ---
+import type { ImageMetadata } from 'astro';
+import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Contact from '../components/Contact.astro';
-import Try from '../components/Try.astro';
 import { projects, smaller } from '../data/projects';
 import { articles, day } from '../data/writing';
-import { H, W } from '../scripts/form';
 
 const written = await articles();
+const to = (href: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + href;
 const live = (href?: string) => href && !href.startsWith('https://github.com/');
+// The step where a person checks the machine, built four times. The order is the order of the argument, not of the data file.
+const built = ['clinical-lab-portal', 'four-eyes', 'spent-once', 'client-reporting-engine'].map((slug) => projects.find((p) => p.slug === slug)!);
+const other = projects.filter((p) => !built.includes(p));
+// Each of the four has a picture of its own demo, made by tools/proof-shots.mjs, and a second one for a dark screen.
+const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/shots/*-proof*.png', { eager: true });
+const widths = [480, 800, 1200];
+const sizes = '(min-width: 60rem) 45vw, 92vw';
+const pictures = await Promise.all(built.map(async (p) => ({
+  light: shots[`../assets/shots/${p.slug}-proof.png`].default,
+  dark: (await getImage({ src: shots[`../assets/shots/${p.slug}-proof-dark.png`].default, widths })).srcSet.attribute,
+})));
 
+// Says only what the page shows: who, what, where.
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
@@ -20,98 +33,100 @@ const schema = {
     sameAs: ['https://github.com/fardanahmed', 'https://linkedin.com/in/fardan-ahmed'],
     address: { '@type': 'PostalAddress', addressLocality: 'Lahore', addressCountry: 'PK' },
     alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of the People' },
-    knowsAbout: ['TypeScript', 'React', 'Next.js', 'Node.js', 'NestJS', 'PostgreSQL', 'Playwright'],
   },
 };
 ---
 
 <Base
   title="Fardan Ahmed Khan, full-stack software engineer"
-  description="Full-stack software engineer in Lahore working in TypeScript, React, Next.js and Node.js. Try to break my form, then see how I built the real thing."
+  description="Full-stack software engineer in Lahore. I build the step where a person checks the machine: forms read by software, approvals, reports. Open to remote roles."
   schema={schema}
 >
   <div class="wrap hero">
-    <div>
-      <h1>I build web software, then I try to break it.</h1>
-      <p class="lede">I'm Fardan, a full-stack software engineer in Lahore. I work in TypeScript, React and Node.js, and I'm open to remote roles and relocation.</p>
-      <dl class="now">
-        <div><dt>Now</dt><dd>Contract Web Developer for a hospitality marketing agency in the USA</dd></div>
-        <div><dt>Also</dt><dd>Software Engineer at Averywell, <span class="whitespace-nowrap">part-time</span></dd></div>
-        <div><dt>Degree</dt><dd>BSc Computer Science, University of the People, 2026</dd></div>
-      </dl>
-      <p class="reach">
-        <a class="btn" href={`${import.meta.env.BASE_URL}Fardan-Ahmed-Khan-resume.pdf`}>Resume (PDF)</a>
-        <a class="btn line" href="mailto:fardanijaz@gmail.com">Email me</a>
-        <a class="btn line" href="https://linkedin.com/in/fardan-ahmed">LinkedIn</a>
-      </p>
+    <p class="who-i-am">Full-stack software engineer in Lahore. Open to remote roles and relocation.</p>
+    {/* The text of the heading is the right sentence. The two misread letters are drawn by the stylesheet over the letter m. */}
+    <h1 aria-label="I build the step where a person checks the machine.">I build the step where a person checks the <span class="word"><button class="mis" type="button" aria-pressed="false" aria-label="The machine read two letters wrong here: r n. Press to correct them to m."><span>m</span></button>achine.</span></h1>
+    <p class="note" role="status"><span class="ask">The machine read "rnachine". It was not sure about two letters. Press them.</span><span class="done" hidden><b>Checked by a person: you.</b> That step is what I build.</span></p>
+    <div class="doors">
+      <a class="door" href={to('/paper-forms-to-data/')}><b>I have a process with paper or AI in it</b><small>How a first small job with me would go</small><i aria-hidden="true">→</i></a>
+      <a class="door" href="#contact"><b>I'm hiring</b><small>Resume, four projects with their tests, how to reach me</small><i aria-hidden="true">→</i></a>
     </div>
-
-    <div class="paper" id="paper"><canvas class="flat" width={W} height={H} aria-hidden="true"></canvas></div>
-
-    <form class="ask" id="ask" autocomplete="off">
-      <p>Your turn. This leave form follows the rules of a service I wrote. You start with 10 days. Ask for more, or switch the HR system off.</p>
-      <div class="row">
-        <label>Your name<input class="in" name="who" maxlength="22" placeholder="Stays on this page" /></label>
-        <label>Days off<input class="in" name="days" type="number" min="1" max="30" value="3" inputmode="numeric" required /></label>
-        <label class="switch"><input type="checkbox" role="switch" name="online" checked />HR system is on</label>
-        <div class="send">
-          <button class="btn line" type="submit">Send the request</button>
-          <button class="btn line" type="button" id="again" hidden>Start again</button>
-        </div>
-        <output></output>
-      </div>
-    </form>
+    <p class="reach">
+      <a href={to('/Fardan-Ahmed-Khan-resume.pdf')}>Resume (PDF)</a>
+      <a href="mailto:fardanijaz@gmail.com">Email me</a>
+      <a href="https://linkedin.com/in/fardan-ahmed">LinkedIn</a>
+      <a href="https://github.com/fardanahmed">GitHub</a>
+    </p>
   </div>
 
-  <div class="wrap sheets">
-    {projects.map((p) => (
-      <section class:list={['sheet', p.sheet]} aria-labelledby={p.slug}>
-        <div class="cols">
-          <div class="text">
-            <h2 id={p.slug}>{p.name}</h2>
-            <p class="line">{p.line}</p>
-            <p><b>Checked:</b> {p.proof}</p>
-            <p>{p.state}</p>
-            <p class="more">
-              {live(p.links[0]?.href) && <a class="btn dark" href={p.links[0].href}>{p.links[0].label}</a>}
-              <a href={`${import.meta.env.BASE_URL}projects/${p.slug}/`}>How I built {p.links.length ? p.name : `the ${p.name.toLowerCase()}`}</a>
-            </p>
-          </div>
-          <details class="fold" open>
-            <summary>Try it here<span class="sr-only">: {p.name}</span></summary>
-            <Try slug={p.slug} home />
-          </details>
-        </div>
-      </section>
-    ))}
-  </div>
-  <script is:inline>
-    // A phone gets the first demo open and the others folded. Without this script every demo stays open.
-    {
-      const wide = matchMedia('(min-width: 40rem)');
-      const folds = [...document.querySelectorAll('details.fold')];
-      const set = () => folds.forEach((d, i) => (d.open = wide.matches || i === 0));
-      set();
-      wide.addEventListener('change', set);
-    }
-  </script>
+  <section class="wrap proofs" aria-labelledby="built">
+    <h2 id="built">What I built</h2>
+    <p>Each one says what the machine does, what a person does, and how it is checked.</p>
+    <ul>
+      {built.map((p, i) => {
+        const { light, dark } = pictures[i];
+        const [x, y, w, h] = p.picture!.field;
+        const place = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`;
+        return (
+          <li class="proof">
+            <div>
+              <h3><a href={to(`/projects/${p.slug}/`)}>{p.name}</a></h3>
+              <p class="line">{p.line}</p>
+              <p class="does"><span class="m"><b>Machine</b> {p.machine}</span><span class="p"><b>Person</b> {p.person}</span></p>
+              <p class="checked"><b>Checked:</b> {p.proof}</p>
+              <p class="more">
+                <a href={to(`/projects/${p.slug}/`)}>How I built {p.links.length ? p.name : `the ${p.name.toLowerCase()}`}</a>
+                {live(p.links[0]?.href) && <a href={p.links[0].href}>{p.links[0].label}</a>}
+              </p>
+            </div>
+            <a class="shot" href={to(`/projects/${p.slug}/`)} tabindex="-1">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcset={dark} sizes={sizes} />
+                <Image src={light} alt={p.picture!.alt} widths={widths} sizes={sizes} loading="lazy" />
+              </picture>
+              <span class="box" style={place}></span>
+              <span class="pen" style={place}></span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
 
-  <section class="wrap also three" aria-labelledby="writing">
+  <Contact title="The person is me.">
+    <p class="lede">I'm Fardan, a full-stack software engineer in Lahore. I work in TypeScript, React and Node.js, and I'm open to remote roles and relocation.</p>
+    <dl class="now">
+      <div><dt>Now</dt><dd>Contract Web Developer for a hospitality marketing agency in the USA</dd></div>
+      <div><dt>Also</dt><dd>Software Engineer at Averywell, <span class="whitespace-nowrap">part-time</span></dd></div>
+      <div><dt>Degree</dt><dd>BSc Computer Science, University of the People, 2026</dd></div>
+    </dl>
+  </Contact>
+
+  <section class="wrap rows dated" aria-labelledby="writing">
     <h2 id="writing">Writing</h2>
     <ul>
       {written.slice(0, 3).map((a) => (
         <li>
+          <time datetime={a.data.date.toISOString().slice(0, 10)}>{day(a.data.date)}</time>
           <h3><a href={a.path}>{a.data.title}</a></h3>
           <p>{a.data.description}</p>
-          <p><time datetime={a.data.date.toISOString().slice(0, 10)}>{day(a.data.date)}</time>, about {a.about.name}</p>
         </li>
       ))}
     </ul>
   </section>
 
-  <section class="wrap also" aria-labelledby="also">
-    <h2 id="also">Smaller work</h2>
+  <section class="wrap rows" aria-labelledby="also">
+    <h2 id="also">Other work</h2>
     <ul>
+      {other.map((p) => (
+        <li>
+          <h3><a href={to(`/projects/${p.slug}/`)}>{p.name}</a></h3>
+          <div>
+            <p>{p.line}</p>
+            {live(p.links[0]?.href) && <p class="more"><a href={p.links[0].href}>{p.links[0].label}</a></p>}
+          </div>
+        </li>
+      ))}
       {smaller.map((s) => (
         <li>
           <h3>{s.href ? <a href={s.href}>{s.name}</a> : s.name}</h3>
@@ -120,11 +135,17 @@ const schema = {
       ))}
     </ul>
   </section>
-
-  <Contact />
 </Base>
 
 <script>
-  import '../scripts/hero';
-  import '../scripts/try';
+  // The whole behaviour of the first screen. It changes no address, so one press of "back" leaves the page.
+  const mis = document.querySelector<HTMLButtonElement>('.mis')!;
+  const hero = document.querySelector<HTMLElement>('.hero')!;
+  mis.addEventListener('click', () => {
+    const ok = mis.getAttribute('aria-pressed') !== 'true';
+    mis.setAttribute('aria-pressed', String(ok));
+    hero.toggleAttribute('data-ok', ok);
+    hero.querySelector<HTMLElement>('.ask')!.hidden = ok;
+    hero.querySelector<HTMLElement>('.done')!.hidden = !ok;
+  });
 </script>

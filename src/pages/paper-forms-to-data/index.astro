@@ -1,0 +1,105 @@
+---
+import Base from '../../layouts/Base.astro';
+import Contact from '../../components/Contact.astro';
+
+const to = (href: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + href;
+const write = {
+  label: 'Tell me about your form',
+  href: 'mailto:fardanijaz@gmail.com?subject=A%20paper%20form&body=What%20the%20form%20is%3A%0AHow%20many%20in%20a%20week%3A%0AWhere%20the%20data%20should%20go%3A',
+};
+// Own run on 24 Dec 2026: six made-up forms read by Tesseract, 58 fields compared exactly with what was put in.
+const read = [
+  ['Typewriter font', 15, 13],
+  ['Neat handwriting fonts', 33, 15],
+  ['Joined-up handwriting font', 10, 0],
+];
+// List prices of the three readers for the fields of a form, read on their own price pages on 24 Dec 2026.
+const prices = [
+  ['Amazon Textract, forms (US West)', '$50', 'https://aws.amazon.com/textract/pricing/'],
+  ['Google Document AI, form parser', '$30', 'https://cloud.google.com/document-ai/pricing'],
+  ['Microsoft Azure Document Intelligence, custom fields', '$30', 'https://azure.microsoft.com/en-us/pricing/details/document-intelligence/'],
+];
+const parts = [
+  ['how', 'How it works'],
+  ['wrong', 'What the software gets wrong'],
+  ['cost', 'What it costs to run'],
+  ['first-job', 'A small first job'],
+  ['not-needed', "When you don't need me"],
+  ['built', 'What I have built so far'],
+];
+---
+
+<Base
+  title="Paper forms to checked data | Fardan Ahmed Khan"
+  description="Software reads your paper forms, your people check what it wasn't sure about, and the data lands where you need it. What goes wrong and what it costs."
+>
+  <div class="wrap page">
+    <h1>From paper form to checked data</h1>
+    <p class="lede">You get forms on paper, or as scans, and somebody types them in. I build the software that reads them, and the page where your people check the parts it wasn't sure about.</p>
+    <p class="acts"><a class="btn" href={write.href}>{write.label}</a></p>
+    <div class="read">
+      <article class="prose">
+        <h2 id="how">How it works</h2>
+        <ol class="how">
+          <li>Somebody scans the form, or takes a picture with a phone.</li>
+          <li class="m"><b>Machine</b> A reader from Amazon, Microsoft or Google turns the page into fields, each with a number for how sure it is.</li>
+          <li class="p"><b>Person</b> Your person sees the page and the doubtful fields side by side, and accepts or corrects them.</li>
+          <li>The record goes to your database, your spreadsheet or the system you already use, with a note of who checked it.</li>
+        </ol>
+
+        <h2 id="wrong">What the software gets wrong</h2>
+        <p>I made six forms, had a free reader (Tesseract) read them, and compared all 58 fields with what was written.</p>
+        <table>
+          <thead><tr><th scope="col">Filled in with</th><th scope="col">Fields</th><th scope="col">Read exactly right</th></tr></thead>
+          <tbody>{read.map(([name, fields, right]) => <tr><td>{name}</td><td data-label="Fields">{fields}</td><td data-label="Read exactly right">{right}</td></tr>)}</tbody>
+        </table>
+        <p>No person wrote on these forms, the handwriting is computer fonts. "Exactly" is strict too: one wrong capital counts as wrong. The paid readers are made for forms, so your numbers will differ. Expect the same kind of mistake, though. "24 parcels" was read as 29, and the reader said it was 89 % sure.</p>
+        <p>So the checking is the part I care about most. In that test, sending a person everything below 80 % meant 32 fields to look at, and 4 mistakes still got through. At 90 % it was 42 fields and none. Where your line belongs depends on what a mistake costs you.</p>
+        <p>A few plain rules help too. One of those 4 was a delivery at "09:90". Any program can know that this isn't a time.</p>
+
+        <h2 id="cost">What it costs to run</h2>
+        <p>The readers charge for each page. These are their list prices for reading the fields of a form, on 24 December 2026:</p>
+        <table>
+          <thead><tr><th scope="col">Reader</th><th scope="col">For 1,000 pages</th></tr></thead>
+          <tbody>{prices.map(([name, price, href]) => <tr><td><a href={href}>{name}</a></td><td data-label="For 1,000 pages">{price}</td></tr>)}</tbody>
+        </table>
+        <p>You pay them directly, from your own account. Plain text without fields costs far less, about $1.50 for 1,000 pages at all three.</p>
+
+        <h2 id="first-job">A small first job</h2>
+        <p>One form, from start to finish.</p>
+        <p><b>You send</b> the empty form, some filled copies with made-up or blacked-out names, how many you get in a week, and where the data should end up.</p>
+        <p><b>You get</b> a working page for that one form, a list of what the reader got wrong on your copies, and the code in your own repository.</p>
+        <p>You know the price before I start. If the reader can't handle your form, you hear that first, and the job ends there.</p>
+
+        <h2 id="not-needed">When you don't need me</h2>
+        <ul>
+          <li>You get a handful of forms a week. Typing them is cheaper.</li>
+          <li>The people who fill in the form could do it on a phone. Then a web form is better, because nothing has to be read. I can build that too.</li>
+          <li>A mistake doesn't matter much. Then use the reader alone.</li>
+        </ul>
+
+        <h2 id="built">What I have built so far</h2>
+        <ul>
+          <li><a href={to('/projects/clinical-lab-portal/')}>The lab portal</a>: handwritten order forms from doctors, read by Azure, checked beside the scan, saved to patient records. I'm its only developer. It runs on a test server and isn't in daily use yet.</li>
+          <li><a href={to('/projects/four-eyes/')}>Four Eyes</a>: approvals where nobody can decide on their own request. You can try it.</li>
+          <li><a href={to('/projects/spent-once/')}>Spent Once</a>: what to do when the other system doesn't answer, so nothing is saved twice. You can try it.</li>
+        </ul>
+      </article>
+      {/* On a wide screen the empty half holds the button and the parts of the page, as beside an article. */}
+      <aside class="card" aria-label="On this page">
+        <p><b>Fardan Ahmed Khan</b></p>
+        <p>Full-stack software engineer in Lahore, Pakistan.</p>
+        <p class="acts"><a class="btn" href={write.href}>{write.label}</a></p>
+        <nav aria-labelledby="inside">
+          <h2 id="inside">On this page</h2>
+          <ul>{parts.map(([id, text]) => <li><a href={`#${id}`}>{text}</a></li>)}</ul>
+        </nav>
+      </aside>
+    </div>
+  </div>
+  <Contact title="Before you write" write={write}>
+    <p><b>Who does the work?</b> I do, alone. I live in Lahore, five hours ahead of London in winter. English is fine for everything.</p>
+    <p><b>Where does the data go?</b> Into your own accounts. I test with made-up forms.</p>
+    <p><b>What about health or bank data?</b> The software can be built for it. Which country it may be stored in is a question for whoever handles your legal side, and I need the answer before we start.</p>
+  </Contact>
+</Base>

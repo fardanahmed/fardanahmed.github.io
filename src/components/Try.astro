@@ -1,6 +1,6 @@
 ---
-interface Props { slug: string; home?: boolean }
-const { slug, home } = Astro.props;
+interface Props { slug: string }
+const { slug } = Astro.props;
 ---
 
 {slug === 'clinical-lab-portal' && (
@@ -37,25 +37,20 @@ const { slug, home } = Astro.props;
 )}
 
 {slug === 'spent-once' && (
-  <div class="try">
-    {home ? (
-      <>
-        <p>An example: Sana asks for 3 days, and the HR system hangs up before it answers.</p>
-        <ul class="log" id="log" data-example>
-          <li><span>Right away</span><b>Not clear yet</b></li>
-          <li><span>Her 3 days</span><b>Held</b></li>
-          <li><span>Within 30 seconds</span><b>Asked again</b></li>
-          <li><span>The answer</span><b>Approved, 3 days taken once</b></li>
-        </ul>
-        <p style="margin-top:1.25rem"><a class="btn dark" href="#ask">Send your own</a></p>
-      </>
-    ) : (
-      <>
-        <p>The form on the home page follows the same rules. Switch the HR system off there, send a request, then switch it on again.</p>
-        <p style="margin-top:1.25rem"><a class="btn dark" href={`${import.meta.env.BASE_URL}#ask`}>Try to break it</a></p>
-      </>
-    )}
-  </div>
+  <form class="try ask" id="ask" autocomplete="off">
+    <p>This leave form follows the rules of the service. You start with 10 days. Ask for more, or switch the HR system off.</p>
+    <div class="row">
+      <label>Your name<input class="in" name="who" maxlength="22" placeholder="Stays on this page" /></label>
+      <label>Days off<input class="in" name="days" type="number" min="1" max="30" value="3" inputmode="numeric" required /></label>
+      <label class="switch"><input type="checkbox" role="switch" name="online" checked /><span>HR system is on</span></label>
+      <div class="send">
+        <button class="btn" type="submit">Send the request</button>
+        <button class="btn line" type="button" id="again" hidden>Start again</button>
+      </div>
+      <output></output>
+    </div>
+    <ul class="log" id="log" aria-label="Your requests"></ul>
+  </form>
 )}
 
 {slug === 'four-eyes' && (
@@ -67,7 +62,7 @@ const { slug, home } = Astro.props;
       <label><input type="radio" name="person" value="Bilal" />Bilal, may approve and pay</label>
       <label><input type="radio" name="person" value="Noor" />Noor, may pay</label>
     </fieldset>
-    <p class="acts"><button class="btn dark" type="button" value="approve">Approve</button> <button class="btn line" type="button" value="pay">Pay it back</button></p>
+    <p class="acts"><button class="btn" type="button" value="approve">Approve</button> <button class="btn line" type="button" value="pay">Pay it back</button></p>
     <p class="say" role="status">Waiting for a decision.</p>
   </div>
 )}
@@ -78,7 +73,7 @@ const { slug, home } = Astro.props;
     <ul class="log" aria-live="polite">
       {['Ayesha', 'Bilal', 'Hina', 'Omar', 'Sana', 'Zain'].map((n) => <li><span>{n}</span><b>Waiting</b></li>)}
     </ul>
-    <p style="margin-top:1.25rem"><button class="btn dark" type="button">Book all six</button></p>
+    <p style="margin-top:1.25rem"><button class="btn" type="button">Book all six</button></p>
     <p class="say">This is a demo in your browser. The people are made up.</p>
   </div>
 )}
