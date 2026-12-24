@@ -6,7 +6,7 @@ import { articles, day } from '../../data/writing';
 
 export const getStaticPaths = async () => (await articles()).map((article) => ({ params: { slug: article.id }, props: { article } }));
 const { article: a } = Astro.props as { article: Awaited<ReturnType<typeof articles>>[number] };
-const { Content } = await render(a);
+const { Content, headings } = await render(a);
 const iso = a.data.date.toISOString().slice(0, 10);
 const schema = {
   '@context': 'https://schema.org',
@@ -26,9 +26,23 @@ const schema = {
     <h1>{a.data.title}</h1>
     <p class="lede">{a.data.description}</p>
     <p class="quiet"><time datetime={iso}>{day(a.data.date)}</time>. About <a href={a.about.href}>{a.about.name}</a>.</p>
-    <article class="sheet white">
-      <div class="text prose"><Content /></div>
-    </article>
+    <div class="read">
+      <article class="sheet white">
+        <div class="text prose"><Content /></div>
+      </article>
+      <aside class="card" aria-label="About the author">
+        <p><b>Fardan Ahmed Khan</b></p>
+        <p>Full-stack software engineer in Lahore. Open to remote roles and relocation.</p>
+        <p class="acts">
+          <a class="btn" href={`${import.meta.env.BASE_URL}Fardan-Ahmed-Khan-resume.pdf`}>Resume (PDF)</a>
+          <a class="btn line" href="mailto:fardanijaz@gmail.com">Email me</a>
+        </p>
+        <nav aria-labelledby="inside">
+          <h2 id="inside">In this article</h2>
+          <ul>{headings.filter((h) => h.depth === 2).map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+        </nav>
+      </aside>
+    </div>
     <p class="back"><a href={`${import.meta.env.BASE_URL}writing/`}>All articles</a></p>
   </div>
   <Contact />

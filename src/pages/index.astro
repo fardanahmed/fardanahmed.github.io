@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Contact from '../components/Contact.astro';
 import Try from '../components/Try.astro';
 import { projects, smaller } from '../data/projects';
-import { articles } from '../data/writing';
+import { articles, day } from '../data/writing';
 
 const written = await articles();
 const live = (href?: string) => href && !href.startsWith('https://github.com/');
@@ -33,10 +33,15 @@ const schema = {
     <div>
       <h1>I build web software, then I try to break it.</h1>
       <p class="lede">I'm Fardan, a full-stack software engineer in Lahore. I work in TypeScript, React and Node.js, and I'm open to remote roles and relocation.</p>
+      <dl class="now">
+        <div><dt>Now</dt><dd>Contract Web Developer for a hospitality marketing agency in the USA</dd></div>
+        <div><dt>Also</dt><dd>Software Engineer at Averywell, part-time</dd></div>
+        <div><dt>Degree</dt><dd>BSc Computer Science, University of the People, 2026</dd></div>
+      </dl>
       <p class="reach">
-        <a href={`${import.meta.env.BASE_URL}Fardan-Ahmed-Khan-resume.pdf`}>Resume (PDF)</a>
-        <a href="mailto:fardanijaz@gmail.com">Email me</a>
-        <a href="https://linkedin.com/in/fardan-ahmed">LinkedIn</a>
+        <a class="btn" href={`${import.meta.env.BASE_URL}Fardan-Ahmed-Khan-resume.pdf`}>Resume (PDF)</a>
+        <a class="btn line" href="mailto:fardanijaz@gmail.com">Email me</a>
+        <a class="btn line" href="https://linkedin.com/in/fardan-ahmed">LinkedIn</a>
       </p>
     </div>
 
@@ -47,13 +52,13 @@ const schema = {
       <div class="row">
         <label>Your name<input class="in" name="who" maxlength="22" placeholder="Stays on this page" /></label>
         <label>Days off<input class="in" name="days" type="number" min="1" max="30" value="3" inputmode="numeric" required /></label>
+        <label class="switch"><input type="checkbox" role="switch" name="online" checked />HR system is on</label>
+        <div class="send">
+          <button class="btn line" type="submit">Send the request</button>
+          <button class="btn line" type="button" id="again" hidden>Start again</button>
+        </div>
+        <output></output>
       </div>
-      <label class="switch"><input type="checkbox" role="switch" name="online" checked />HR system is on</label>
-      <div class="send">
-        <button class="btn" type="submit">Send the request</button>
-        <button class="btn line" type="button" id="again" hidden>Start again</button>
-      </div>
-      <output></output>
     </form>
   </div>
 
@@ -64,17 +69,31 @@ const schema = {
           <div class="text">
             <h2 id={p.slug}>{p.name}</h2>
             <p class="line">{p.line}</p>
+            <p><b>Checked:</b> {p.proof}</p>
             <p>{p.state}</p>
             <p class="more">
               {live(p.links[0]?.href) && <a class="btn dark" href={p.links[0].href}>{p.links[0].label}</a>}
               <a href={`${import.meta.env.BASE_URL}projects/${p.slug}/`}>How I built {p.links.length ? p.name : `the ${p.name.toLowerCase()}`}</a>
             </p>
           </div>
-          <Try slug={p.slug} home />
+          <details class="fold" open>
+            <summary>Try it here<span class="sr-only">: {p.name}</span></summary>
+            <Try slug={p.slug} home />
+          </details>
         </div>
       </section>
     ))}
   </div>
+  <script is:inline>
+    // A phone gets the first demo open and the others folded. Without this script every demo stays open.
+    {
+      const wide = matchMedia('(min-width: 40rem)');
+      const folds = [...document.querySelectorAll('details.fold')];
+      const set = () => folds.forEach((d, i) => (d.open = wide.matches || i === 0));
+      set();
+      wide.addEventListener('change', set);
+    }
+  </script>
 
   <section class="wrap also three" aria-labelledby="writing">
     <h2 id="writing">Writing</h2>
@@ -83,6 +102,7 @@ const schema = {
         <li>
           <h3><a href={a.path}>{a.data.title}</a></h3>
           <p>{a.data.description}</p>
+          <p><time datetime={a.data.date.toISOString().slice(0, 10)}>{day(a.data.date)}</time>, about {a.about.name}</p>
         </li>
       ))}
     </ul>

@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { decide } from '../src/scripts/form';
+import { projects } from '../src/data/projects';
 
 const pages: { path: string; h1: string }[] = [
   { path: '/', h1: 'I build web software, then I try to break it.' },
@@ -134,7 +135,7 @@ test('the resume and the ways to write are on the first screen, and a wrong addr
   for (const size of [{ width: 1440, height: 900 }, { width: 390, height: 780 }]) {
     await page.setViewportSize(size);
     await page.goto('/');
-    for (const name of ['Resume (PDF)', 'Email me', 'LinkedIn']) await expect(page.getByRole('link', { name, exact: true })).toBeInViewport({ ratio: 1 });
+    for (const name of ['Resume (PDF)', 'Email me', 'LinkedIn']) await expect(page.getByRole('main').getByRole('link', { name, exact: true })).toBeInViewport({ ratio: 1 });
   }
   const missing = await page.goto('/no-such-page/');
   expect(missing!.status()).toBe(404);
@@ -172,4 +173,129 @@ test('a project page shows its links first and uses the full width', async ({ pa
   await expect(page.getByRole('link', { name: 'Try it, no sign-up' })).toBeInViewport({ ratio: 1 });
   const [sheet, head] = await Promise.all(['.sheet', '.top'].map((s) => page.locator(s).evaluate((e) => e.getBoundingClientRect().width)));
   expect(sheet).toBeGreaterThan(head * 0.8);
+});
+
+test('the home page says where I work, in the words of the About page', async ({ page }) => {
+  await page.goto('/');
+  const lines = await page.locator('.now dd').allTextContents();
+  expect(lines).toHaveLength(3);
+  await page.goto('/about/');
+  const about = await page.locator('main').innerText();
+  // The degree line ends with its year, which the About page prints as a date.
+  for (const line of lines) expect(about).toContain(line.replace(/, 2026$/, ''));
+});
+
+test('the first screen has one yellow button and the first project begins on it', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 2, name: 'NexusHQ' })).toBeInViewport({ ratio: 1 });
+  const yellow = await page.locator('.btn:not(.sr-only)').evaluateAll((all) =>
+    all.filter((b) => b.getBoundingClientRect().top < innerHeight && b.getBoundingClientRect().width > 0 && getComputedStyle(b).backgroundColor === 'rgb(255, 229, 107)').map((b) => b.textContent),
+  );
+  expect(yellow).toEqual(['Resume (PDF)']);
+  // The fields of the form keep their labels above them.
+  for (const label of ['Your name', 'Days off']) await expect(page.getByText(label, { exact: true })).toBeVisible();
+});
+
+for (const path of ['/', '/projects/nexushq/', '/writing/six-people-one-slot/'])
+  for (const size of [{ width: 1440, height: 900 }, { width: 390, height: 780 }, { width: 320, height: 700 }])
+    test(`${path} at ${size.width} px: "Hire me" in the header reaches the contact block`, async ({ page }) => {
+      await page.setViewportSize(size);
+      await page.goto(path);
+      const hire = page.getByRole('banner').getByRole('link', { name: 'Hire me' });
+      await expect(hire).toBeInViewport({ ratio: 1 });
+      // It never covers the menu, and on a phone it stands in the row of the name.
+      const [h, name, nav] = await Promise.all(['.hire', '.name', 'nav'].map((s) => page.locator(`.top ${s}`).boundingBox()));
+      expect(h!.x >= nav!.x + nav!.width || h!.y + h!.height <= nav!.y || h!.y >= nav!.y + nav!.height).toBe(true);
+      if (size.width < 720) expect(Math.abs(h!.y + h!.height / 2 - (name!.y + name!.height / 2))).toBeLessThan(4);
+      await hire.click();
+      await expect(page.getByRole('heading', { name: 'Hiring? Write to me.' })).toBeInViewport();
+      await expect(page.getByRole('link', { name: 'Read my resume (PDF)' })).toBeInViewport();
+    });
+
+test('on a phone the first demo is open, the others are folded, and a folded one opens and works', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 780 });
+  await page.goto('/');
+  expect(await page.locator('details.fold').evaluateAll((all) => all.map((d) => (d as HTMLDetailsElement).open))).toEqual([true, false, false, false, false, false]);
+  await expect(page.getByRole('button', { name: 'Book all six' })).toBeVisible();
+  const say = page.locator('[data-read] .say');
+  await expect(say).toBeHidden();
+  await page.locator('summary', { hasText: 'One Column' }).click();
+  // This demo draws its line from the layout, so it is the one to try after it was folded.
+  await expect(say).toHaveText('Software gets: Work Skills City School Teaching maths 2022 to 2026 First aid');
+  await page.getByRole('radio', { name: 'One column' }).check();
+  await expect(say).toHaveText('Software gets: Work City School 2022 to 2026 Skills Teaching maths First aid');
+  expect((await page.locator('[data-read] path').boundingBox())!.height).toBeGreaterThan(50);
+  // A request from the form at the top opens the demo that lists it.
+  await page.getByRole('button', { name: 'Send the request' }).click();
+  await expect(page.locator('#log li').first()).toBeVisible();
+  // A wide screen shows every demo and no row to fold it.
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(page.locator('details.fold:not([open])')).toHaveCount(0);
+  await expect(page.locator('details.fold > summary').first()).toBeHidden();
+});
+
+test('without JavaScript every demo is open and the header link still works', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 780 } });
+  const page = await context.newPage();
+  await page.goto('/');
+  expect(await page.locator('details.fold[open]').count()).toBe(6);
+  await expect(page.getByText('Untick a source and see what the report prints.')).toBeVisible();
+  await expect(page.getByRole('banner').getByRole('link', { name: 'Hire me' })).toHaveAttribute('href', '#contact');
+  await expect(page.locator('#contact')).toHaveCount(1);
+  await context.close();
+});
+
+test('a project page shows three facts under its title, and its proof line is the one on the home page', async ({ page }) => {
+  for (const p of projects) {
+    await page.goto(`/projects/${p.slug}/`);
+    await expect(page.locator('.glance dt')).toHaveText(['Built with', 'Checked', 'Where it stands']);
+    await expect(page.locator('.glance dd').nth(1)).toHaveText(p.proof);
+    // A number in the proof line is also in the list of checks, so the two cannot drift apart.
+    for (const n of p.proof.match(/\d+/g) ?? []) expect(p.checked.join(' '), `${p.name}: ${n}`).toContain(n);
+  }
+  await page.goto('/');
+  for (const p of projects) await expect(page.locator(`section[aria-labelledby="${p.slug}"] .text`)).toContainText(`Checked: ${p.proof}`);
+});
+
+test('the NexusHQ page gives a phone its own picture, and a picture opens', async ({ page, request }) => {
+  await page.setViewportSize({ width: 390, height: 780 });
+  await page.goto('/projects/nexushq/');
+  const shown = page.locator('.side .shot:visible');
+  await expect(shown).toHaveCount(1);
+  await expect(shown.locator('img')).toHaveAttribute('alt', /on a phone/);
+  expect((await request.get((await shown.getAttribute('href'))!)).headers()['content-type']).toMatch(/^image\//);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(page.locator('.side .shot:visible img')).toHaveAttribute('alt', /first screen/);
+});
+
+test('an article on a wide screen has a card beside it that stays in view and never covers the text', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/writing/six-people-one-slot/');
+  const card = page.getByRole('complementary', { name: 'About the author' });
+  await expect(card.getByRole('link', { name: 'Resume (PDF)' })).toBeInViewport();
+  await card.getByRole('link', { name: 'Quarter hours' }).click();
+  await expect(page.getByRole('heading', { name: 'Quarter hours' })).toBeInViewport();
+  await expect(card.getByRole('link', { name: 'Email me' })).toBeInViewport({ ratio: 1 });
+  const [c, text] = await Promise.all([card.boundingBox(), page.locator('.read > .sheet').boundingBox()]);
+  expect(c!.x).toBeGreaterThanOrEqual(text!.x + text!.width);
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await expect(card).toBeHidden();
+});
+
+test('links that stand alone are tall enough to tap, and the footer has the menu', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 780 });
+  for (const path of ['/', '/projects/', '/writing/', '/writing/six-people-one-slot/']) {
+    await page.goto(path);
+    const low = await page.locator('.more a, .facts dt a, .facts .open a, .back a, .foot a, .top a, .reach a').evaluateAll((all) =>
+      all.filter((a) => a.getBoundingClientRect().height > 0 && a.getBoundingClientRect().height < 44).map((a) => `${a.textContent} ${a.getBoundingClientRect().height}`),
+    );
+    expect(low, path).toEqual([]);
+  }
+  const foot = page.getByRole('contentinfo').getByRole('navigation', { name: 'Footer' });
+  for (const name of ['Home', 'Projects', 'Writing', 'About', 'Email me']) await expect(foot.getByRole('link', { name })).toBeVisible();
+  await page.goto('/about/');
+  await expect(page.getByRole('main').getByRole('link', { name: 'Resume (PDF)', exact: true })).toBeInViewport();
+  await page.goto('/');
+  await expect(page.locator('.also.three time')).toHaveCount(3);
 });

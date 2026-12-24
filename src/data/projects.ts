@@ -7,12 +7,19 @@ export interface Project {
   problem: string[];
   built: string[];
   checked: string[];
+  // One line of proof: the home sheet and the facts under the title of the project page both print it.
+  proof: string;
   state: string;
   stack: string;
   links: { label: string; href: string }[];
   // Describes the picture in src/assets/shots, for people who can't see it.
   shot?: string;
+  // The same for the phone picture (<slug>-phone.png), which phones get in its place.
+  shotPhone?: string;
 }
+
+// The NexusHQ test count stands here once. The proof line and the list of checks both read it.
+const nexusTests = 'More than 180 automated tests';
 
 export const projects: Project[] = [
   {
@@ -35,10 +42,11 @@ export const projects: Project[] = [
     checked: [
       'One test sends six bookings for the same time at once. One gets it and five are refused.',
       'Before inviting anyone, I had Claude Code attack the API on purpose: bookings racing each other, wrong input, a dead database and a tutor with 13,000 bookings. Every fault it found was reproduced and fixed, and 17 tests that failed on the old code pass now.',
-      'More than 130 automated tests cover the API and the site. They run on every change.',
+      `${nexusTests} cover the API and the site. They run on every change.`,
       'An accessibility scan runs with them.',
       'Once a day a check on the live site opens a test account, books a lesson and confirms a made-up payment.',
     ],
+    proof: `${nexusTests}. One of them sends six bookings for the same time at once.`,
     state: 'Online since December 2026. No tutor uses it yet.',
     stack: 'Astro, React, Tailwind, TypeScript, Express, MongoDB, Playwright',
     links: [
@@ -48,6 +56,7 @@ export const projects: Project[] = [
       { label: 'API code on GitHub', href: 'https://github.com/fardanahmed/nexushq-backend' },
     ],
     shot: 'The tutor\'s first screen in NexusHQ. One payment to check with its transaction ID, two monthly fees to collect, and what was paid this month.',
+    shotPhone: 'NexusHQ on a phone, right after the tutor pressed Payment received. A green bar says PKR 2,500 received, with a button to send a receipt and a link to undo. Above it are two monthly fees to collect.',
   },
   {
     slug: 'client-reporting-engine',
@@ -64,6 +73,7 @@ export const projects: Project[] = [
       'A missing figure is never printed as zero. It carries the reason it is missing.',
     ],
     checked: ['41 tests, including full reports compared with known-good numbers. If one source changes a figure by accident, a test fails.'],
+    proof: '41 tests, including full reports compared with known-good numbers.',
     state: 'Client work, so there is no public link.',
     stack: 'TypeScript, Node.js, Next.js, Vitest, and the GA4, Google Ads, Meta and Search Console APIs',
     links: [],
@@ -85,6 +95,7 @@ export const projects: Project[] = [
       'It comes with a page where you can cut the line to a pretend HR system and watch both books.',
     ],
     checked: ['41 tests over real HTTP, with connections that really drop. One sends ten copies of a request at the same moment and finds one booking.'],
+    proof: '41 tests over real HTTP, with connections that really drop.',
     state: 'It began as a take-home assignment in May 2026. I rewrote it in December, because the first version got the lost answer wrong.',
     stack: 'NestJS, TypeScript, TypeORM, SQLite, Jest',
     links: [{ label: 'Open Spent Once', href: 'https://fardanahmed.github.io/spent-once/' }, { label: 'Code on GitHub', href: 'https://github.com/fardanahmed/spent-once' }],
@@ -108,6 +119,7 @@ export const projects: Project[] = [
       '26 automated tests.',
       'An accessibility scan of seven pages finds no problems since the November 2026 update.',
     ],
+    proof: '26 automated tests, and an accessibility scan of seven pages.',
     state: 'I am the only developer, part-time, for Averywell. It runs on a staging server and is not in daily use yet.',
     stack: 'Next.js, React, TypeScript, Express, Prisma, PostgreSQL, Azure Document Intelligence',
     links: [],
@@ -132,6 +144,7 @@ export const projects: Project[] = [
       'One test writes a resume, saves the PDF, reads it back and expects the same words in the same order.',
       '15 tests cover the rules and 9 run in a real browser, on every change.',
     ],
+    proof: '15 tests cover the rules and 9 run in a real browser.',
     state: 'Online since December 2026. I made it after checking my own resume this way.',
     stack: 'JavaScript, HTML, CSS, PDF.js, Playwright',
     links: [
@@ -154,6 +167,7 @@ export const projects: Project[] = [
       'When two people press a button at the same moment, one decision counts and the other person is told.',
     ],
     checked: ['29 tests: the rules, two people deciding at once, who can see what, and the admin pages.', 'They run on every change.'],
+    proof: '29 tests: the rules, two people deciding at once, who can see what, and the admin pages.',
     state: 'It began in 2025 as a small exercise in permissions, called PBAC. I rebuilt it in December 2026. Nobody uses it at work yet.',
     stack: 'Python, Django, SQLite',
     links: [{ label: 'Open Four Eyes', href: 'https://fardanahmed.github.io/four-eyes/' }, { label: 'Code on GitHub', href: 'https://github.com/fardanahmed/four-eyes' }],

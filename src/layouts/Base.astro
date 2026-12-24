@@ -57,9 +57,16 @@ const isActive = (href: string) => (href === '/' ? path === to('/') : path.start
           ))}
         </ul>
       </nav>
+      <a href="#contact" class="btn line hire">Hire me</a>
     </header>
     <main id="main"><slot /></main>
     <footer class="wrap foot">
+      <nav aria-label="Footer">
+        <ul>
+          {links.map((l) => <li><a href={to(l.href)}>{l.label}</a></li>)}
+          <li><a href="mailto:fardanijaz@gmail.com">Email me</a></li>
+        </ul>
+      </nav>
       <p>© {new Date().getFullYear()} Fardan Ahmed Khan</p>
     </footer>
   </body>

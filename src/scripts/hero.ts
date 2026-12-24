@@ -83,6 +83,8 @@ form.addEventListener('submit', (e) => {
   if (open) open.line = verdict;
   li.append(what, verdict);
   log.prepend(li);
+  // On a phone the log sits in a folded demo: open it, so the new line can be seen.
+  log.closest('details')?.setAttribute('open', '');
   while (log.children.length > 5) log.lastElementChild!.remove();
 });
 again.addEventListener('click', () => {
