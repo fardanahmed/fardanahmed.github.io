@@ -64,7 +64,7 @@ const schema = {
               </dd>
             </div>
           </dl>
-          <p class="note" role="status"><span class="ask">The machine read "19 March". It was not sure. Press the date.</span><span class="done" hidden><b>Checked by a person: you.</b> That step is what I build.</span></p>
+          <p class="note" role="status"><span class="ask">The machine read "19 March". It was not sure. Press the date.</span><span class="done"><b>Checked by a person: you.</b> That step is what I build.</span></p>
         </div>
       </figure>
     </div>
@@ -149,8 +149,7 @@ const schema = {
   lens.addEventListener('click', () => {
     const ok = lens.getAttribute('aria-pressed') !== 'true';
     lens.setAttribute('aria-pressed', String(ok));
+    // The stylesheet shows the machine's line or the person's, by this mark.
     hero.toggleAttribute('data-ok', ok);
-    hero.querySelector<HTMLElement>('.ask')!.hidden = ok;
-    hero.querySelector<HTMLElement>('.done')!.hidden = !ok;
   });
 </script>

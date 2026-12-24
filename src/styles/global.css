@@ -129,7 +129,11 @@
 .hero[data-ok] .tick { opacity: 1; }
 .hero[data-ok] .tick path { stroke-dashoffset: 0; transition: stroke-dashoffset 0.28s 0.14s ease-out; }
 /* The line under the date. The machine speaks in the typewriter face, a person in the hand face. Its letters follow the reader's letter size, not the sheet. */
-.note { line-height: 1.4; font-size: 1rem; }
+/* Both lines lie in one place and the unseen one keeps its room, so the line is as tall as the taller of the two and nothing moves at the press. */
+.note { display: grid; align-items: start; line-height: 1.4; font-size: 1rem; }
+.note > span { grid-area: 1 / 1; }
+.note .done, .hero[data-ok] .note .ask { visibility: hidden; }
+.hero[data-ok] .note .done { visibility: visible; }
 .note .ask { font: 1rem/1.45 var(--mono); color: var(--machine); }
 .note .ask::before { content: ''; display: inline-block; width: 0.7rem; height: 0.7rem; margin-right: 0.6rem; background: var(--machine); }
 .note .done b { font: 400 min(2rem, 9vw)/1 var(--hand); color: var(--person); margin-right: 0.5rem; }
@@ -145,23 +149,26 @@
   .sheet dd { font-size: 3.875em; }
   .sheet dl > div { padding: 0.3em 0 0.45em; margin-bottom: 1.1em; }
   .sheet .doubt dd { padding-top: 0.22em; }
-  .note { margin-top: 4.4em; min-height: 3.2rem; max-width: min(100%, 50vw - var(--gap) - 3em); }
+  .note { margin-top: 4.4em; max-width: min(100%, 50vw - var(--gap) - 3em); }
 }
 /* A phone: the sheet first and whole, then the words. It leaves the screen on the right only. */
 @media (max-width: 59.99rem) {
   .hero .wrap { padding-bottom: 1.75rem; }
-  .form { --big: 1.6; order: -1; margin: 0.25rem 0 1.1rem; }
+  .form { --big: 1.7; order: -1; margin: 0.25rem 0 1.1rem; }
   .who-i-am { font-size: 1rem; }
   .hero h1 { margin-top: 0.625rem; }
   .doors { margin-top: 1rem; }
-  .sheet { width: calc(100% + var(--gap) + 2.5rem); padding: 1rem 1.5rem 0.75rem 1.75rem; rotate: 2deg; transform-origin: 0 0; }
+  .sheet { width: calc(100% + var(--gap) + 2.5rem); padding: 0.875rem 1.5rem 0.75rem 1.75rem; rotate: 2deg; transform-origin: 0 0; }
   .sheet .ftitle, .sheet dt { font-size: 0.875rem; line-height: 1.25; }
   .sheet .ftitle { margin-bottom: 0.4rem; }
-  .sheet dd { font-size: min(2.125rem, 9vw); }
-  .sheet dl > div { padding: 0.15rem 0 0.3rem; margin-bottom: 0.35rem; }
+  .sheet dd { font-size: min(1.9375rem, 8.4vw); }
+  .sheet dl > div { padding: 0.15rem 0 0.3rem; margin-bottom: 0.25rem; }
   .sheet .doubt dd { padding-top: 0.45rem; }
-  .note { margin-top: min(2.4rem, 10vw); min-height: 2.75rem; max-width: calc(100vw - 2 * var(--gap) - 2rem); }
-  .note .ask { font-size: min(0.9375rem, 4.4vw); }
+  /* A phone's typewriter face may be wide. The line has room for it in two rows at 360 px. */
+  .note { margin-top: min(2.25rem, 9.5vw); max-width: calc(100vw - 2 * var(--gap) - 1.25rem); }
+  .note .ask { font-size: min(0.875rem, 4.1vw); }
+  .note .ask::before { margin-right: 0.4rem; }
+  .note .done b { font-size: min(1.75rem, 7.6vw); }
 }
 
 /* What I built: one row per project. The picture leads, the name and one line follow, the rest is small and quiet. Space parts the rows. */

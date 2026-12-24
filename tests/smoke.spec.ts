@@ -246,6 +246,16 @@ test('the heading is the plain sentence, and the date on the form is checked wit
   expect(await page.locator('.hero').evaluate((e) => e.getBoundingClientRect().height)).toBe(before);
   await page.keyboard.press('Space');
   await expect(press).toHaveAttribute('aria-pressed', 'false');
+  // On a phone the person's line is longer than the machine's. The words under the form still stay where they are.
+  for (const width of [390, 320]) {
+    await page.setViewportSize({ width, height: 780 });
+    const top = () => page.locator('.hero h1').evaluate((e) => e.getBoundingClientRect().top);
+    const rest = await top();
+    await press.click();
+    await expect(page.locator('.note > :visible')).toHaveText('Checked by a person: you. That step is what I build.');
+    expect(await top(), `${width} px`).toBe(rest);
+    await press.click();
+  }
 });
 
 test('with reduced motion the checked state is there at once', async ({ browser }) => {
@@ -253,8 +263,13 @@ test('with reduced motion the checked state is there at once', async ({ browser 
   const page = await context.newPage();
   await page.goto('/');
   await page.locator('.lens').click();
-  expect(await page.locator('.lens .glass').evaluate((e) => [getComputedStyle(e).scale, getComputedStyle(e, '::before').opacity])).toEqual(['1', '0']);
-  expect(await page.locator('.tick path').evaluate((e) => getComputedStyle(e).strokeDashoffset)).toBe('0px');
+  // Nothing waits and nothing takes time: the glass and the tick have no delay and no duration worth the name.
+  for (const [part, pseudo] of [['.lens .glass', ''], ['.lens .glass', '::before'], ['.tick path', '']]) {
+    const [delay, duration] = await page.locator(part).evaluate((e, pseudo) => [getComputedStyle(e, pseudo || null).transitionDelay, getComputedStyle(e, pseudo || null).transitionDuration], pseudo);
+    for (const value of [...delay.split(', '), ...duration.split(', ')]) expect(parseFloat(value), `${part}${pseudo}`).toBeLessThan(0.001);
+  }
+  await expect.poll(() => page.locator('.lens .glass').evaluate((e) => [getComputedStyle(e).scale, getComputedStyle(e, '::before').opacity])).toEqual(['1', '0']);
+  await expect.poll(() => page.locator('.tick path').evaluate((e) => getComputedStyle(e).strokeDashoffset)).toBe('0px');
   await context.close();
 });
 
