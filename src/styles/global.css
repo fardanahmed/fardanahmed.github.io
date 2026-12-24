@@ -35,7 +35,7 @@
     letter-spacing: -0.012em;
     text-wrap: balance;
   }
-  h1 { font-size: clamp(2.9rem, 1.5rem + 5.4vw, 6rem); line-height: 0.94; }
+  h1 { font-size: clamp(2.9rem, 1.5rem + 5.4vw, 5.25rem); line-height: 0.94; }
   h2 { font-size: clamp(2.1rem, 1.5rem + 2.4vw, 3.5rem); }
   h3 { font-size: 1.5rem; }
   p, li { text-wrap: pretty; }
@@ -50,12 +50,24 @@
 .quiet { color: var(--on-carbon); }
 
 /* Header, footer */
-.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 2rem; padding-block: 1.25rem; }
-.top a { display: inline-block; padding-block: 0.5rem; text-decoration: none; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.5rem; padding-block: 1.25rem; }
+.top a { display: inline-block; padding-block: 0.5625rem; text-decoration: none; }
 .top a:hover, .top a[aria-current] { text-decoration: underline; }
-.top .name { font-weight: 700; }
-.top ul { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+.top .name { margin-right: auto; font-weight: 700; }
+.top ul, .foot ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+/* A way to write on every page, without scrolling to its end. */
+.top .hire { display: inline-flex; min-height: 2.75rem; padding: 0.25rem 1rem; }
+.top .hire:hover { text-decoration: none; }
+/* On a phone the button stands in the row of the name and the menu takes the next row. */
+@media (max-width: 44.99rem) {
+  /* reading-flow: the Tab key follows the drawn order (name, button, menu) where the browser knows it. Elsewhere the menu comes first. */
+  .top { column-gap: 0.75rem; reading-flow: flex-visual; }
+  .top nav { order: 1; flex-basis: 100%; }
+  .top .hire { padding-inline: 0.625rem; }
+}
 .foot { padding-block: 2rem 3rem; color: var(--on-carbon); font-size: 1rem; }
+/* Links that stand alone get a touch area of 44 px. Links inside a sentence stay as they are. */
+.foot a, .more a:not(.btn), .facts .open a, .facts dt a, .back a, .card li a { display: inline-block; padding-block: 0.625rem; }
 
 /* Buttons and fields */
 .btn {
@@ -73,35 +85,59 @@
 .hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem var(--gap); padding-block: clamp(1rem, round(3vw, 1px), 2.5rem) 5rem; }
 .hero > *, .scan > * { min-width: 0; }
 .hero .lede { margin-top: 1.5rem; max-width: 34rem; font-size: 1.25rem; }
+/* Where I work now, so nobody has to open the About page for it. */
+.now { display: grid; gap: 0.25rem; margin-top: 1rem; font-size: 1rem; }
+.now div { display: grid; grid-template-columns: 4.25rem minmax(0, 1fr); }
+.now dt { font-weight: 700; }
 /* A recruiter has a minute: the resume and the ways to write are on the first screen, not six screens down. */
-.hero .reach { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 0.75rem; font-weight: 700; }
-.hero .reach a { padding-block: 0.5rem; }
-.paper { position: relative; height: 23rem; }
+.hero .reach { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+/* On a phone the three buttons share one row from 360 px up. */
+@media (max-width: 44.99rem) {
+  .hero { padding-bottom: 3rem; }
+  .hero .reach { gap: 0.5rem; }
+  .hero .reach .btn { flex: 1 1 auto; padding-inline: 0.5rem; font-size: 1rem; }
+}
+.paper { position: relative; height: 19rem; }
 .paper canvas { position: absolute; inset: 0; width: 100%; height: 100%; margin: auto; }
 .paper .flat { height: 100%; width: auto; box-shadow: 0 1.2rem 2.5rem rgb(10 14 52 / 0.45); transform: rotate(3deg); }
 .paper.is-3d .flat { display: none; }
 .ask { max-width: 36rem; }
 .ask .row { display: grid; grid-template-columns: minmax(0, 1fr) min(7.5rem, 35%); gap: 1rem; margin-top: 1.25rem; }
+.ask .row > :not(label:has(.in)) { grid-column: 1 / -1; }
 .ask label { display: block; font-weight: 600; font-size: 1rem; }
 .ask .in {
   width: 100%; height: 3.25rem; margin-top: 0.375rem; padding-inline: 0.875rem; background: var(--carbon-deep);
   border: 2px solid #8f9cf0; border-radius: 3px;
 }
 .ask .in::placeholder { color: #b3bdf5; }
-.switch { display: flex !important; align-items: center; gap: 0.8125rem; min-height: 3rem; margin-top: 1rem; cursor: pointer; }
+.switch { display: flex !important; align-items: center; gap: 0.8125rem; min-height: 3rem; cursor: pointer; }
 .switch input { appearance: none; flex: none; width: 3.5rem; height: 2rem; border-radius: 2rem; background: #8f9cf0; position: relative; cursor: pointer; transition: background 0.15s; }
 .switch input::after { content: ''; position: absolute; top: 0.25rem; left: 0.25rem; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--carbon-deep); transition: translate 0.15s; }
 .switch input:checked { background: var(--canary); }
 .switch input:checked::after { translate: 1.5rem 0; }
-.ask .send { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
-.ask output { display: block; min-height: 3.2em; margin-top: 1rem; }
-@media (min-width: 60rem) {
-  .hero { grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); grid-template-rows: auto 1fr; align-items: start; }
-  .paper { grid-column: 2; grid-row: 1 / span 2; height: 44rem; margin-top: -2rem; }
-  .paper .flat { height: 80%; }
+.ask .send { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.ask output { display: block; min-height: 3.2em; }
+/* From a tablet up the drawing stands beside the text and the form runs below both. */
+@media (min-width: 45rem) {
+  .hero { grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); align-items: start; }
+  .paper { grid-column: 2; grid-row: 1; align-self: stretch; height: auto; min-height: 23rem; }
+  /* The flat sheet keeps its shape and stays inside a narrow column. */
+  .paper .flat { width: auto; height: auto; max-width: 88%; max-height: 80%; }
+  .ask { grid-column: 1 / -1; }
 }
-
-@media (min-width: 60rem) { .paper { margin-right: clamp(-4rem, (77rem - 100vw) / 2 + 1rem, 0px); } }
+/* On a laptop the form is one row with its answer at the end, so the first project starts on the first screen. */
+@media (min-width: 60rem) {
+  .hero { row-gap: 1rem; padding-block: 1rem 0.5rem; }
+  .now { gap: 0; }
+  .paper { margin-top: -1rem; margin-right: clamp(-4rem, (77rem - 100vw) / 2 + 1rem, 0px); }
+  .ask { max-width: none; }
+  .ask .row { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem 1.25rem; margin-top: 0.75rem; }
+  .ask .row > label:has(.in) { flex: 0 1 15rem; }
+  .ask .row > label:has([type='number']) { flex-basis: 7rem; }
+  .ask .switch { min-height: 3.25rem; }
+  /* Small enough that the longest answer fits the row and the sheets below do not move. */
+  .ask output { flex: 1 1 16rem; min-height: 3.25rem; font-size: 0.9375rem; line-height: 1.3; }
+}
 
 /* Sheets: each project is a page torn from the pad */
 .sheets { display: grid; gap: clamp(2rem, round(5vw, 1px), 4rem); padding-block: 1rem 5rem; }
@@ -127,6 +163,10 @@
 }
 
 /* Things to try on the sheets */
+/* A phone folds every demo but the first behind this row (the home page's script closes them). Wider screens show no row. */
+.fold > summary { padding: 0.8rem 1rem; border: 2px solid var(--ink); font-weight: 700; cursor: pointer; }
+.fold[open] > summary { border-bottom: 0; }
+@media (min-width: 40rem) { .fold > summary { display: none; } }
 .try { border: 2px solid var(--ink); background: rgb(255 255 255 / 0.55); padding: clamp(1rem, round(2.5vw, 1px), 1.75rem); }
 .white .try { background: #f1f3ff; }
 .try > p { font-size: 1.0625rem; }
@@ -187,7 +227,17 @@
 .page .sheet .text li + li { margin-top: 0.625rem; }
 /* The part you can try stays in view beside the longer text. */
 @media (min-width: 60rem) and (min-height: 48rem) { .page .side:not(:has(img)) { position: sticky; top: 1.5rem; } }
-.side img { display: block; width: 100%; height: auto; margin-top: 2rem; border: 2px solid var(--ink); }
+.side .shot { display: block; margin-top: 2rem; cursor: zoom-in; }
+.side img { display: block; width: 100%; height: auto; border: 2px solid var(--ink); }
+/* A phone gets the phone picture, in which the words can be read. */
+.side .shot.phone { max-width: 20rem; }
+@media (min-width: 40rem) { .side .shot.phone { display: none; } }
+@media (max-width: 39.99rem) { .side .shot.wide { display: none; } }
+/* Three facts under a project's title, before the long text. */
+.glance { display: grid; gap: 1rem var(--gap); margin-top: 1.75rem; max-width: 42rem; }
+.glance dt { font-weight: 700; }
+.glance dd { color: var(--on-carbon); }
+@media (min-width: 60rem) { .glance { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; } }
 .facts { display: grid; gap: 0; }
 .facts > div { display: grid; gap: 0.125rem 1.5rem; padding-block: 0.875rem; border-top: 2px solid var(--ink); }
 .facts dt { font-weight: 700; }
@@ -204,7 +254,16 @@
 .page > .quiet { margin-top: 1rem; }
 .page > .back { margin-top: 2rem; font-weight: 700; }
 /* The sheet is as wide as the text, so half of it does not stay empty on a wide screen. */
-.page > .sheet:has(> .prose) { max-width: calc(46rem + 2 * var(--gap)); }
+.read > .sheet { max-width: calc(46rem + 2 * var(--gap)); }
+/* From 1440 px the empty half holds a card: who wrote this, how to reach him, and the headings. It has its own column, so it never covers the text. */
+.card { display: none; }
+@media (min-width: 90rem) {
+  .read { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--gap); align-items: start; }
+  .card { display: block; position: sticky; top: 1.5rem; max-height: calc(100vh - 3rem); overflow-y: auto; margin-top: 2.5rem; padding-top: 1rem; border-top: 2px solid var(--on-carbon); }
+  .card > p + p:not(.acts) { margin-top: 0.5rem; color: var(--on-carbon); }
+  .card h2 { margin-top: 2rem; font-size: 1.5rem; }
+  .card ul { margin-top: 0.5rem; }
+}
 .prose > ul { padding-left: 1.25rem; list-style: disc; }
 .prose pre, .prose code { font-family: ui-monospace, 'Cascadia Mono', Consolas, 'Liberation Mono', monospace; }
 .prose pre { margin-top: 1rem; padding: 1rem; background: #f1f3ff; border: 2px solid var(--ink); font-size: 0.875rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; }
