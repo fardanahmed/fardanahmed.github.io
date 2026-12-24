@@ -56,7 +56,10 @@ const schema = {
             <h2 id={p.slug}>{p.name}</h2>
             <p class="line">{p.line}</p>
             <p>{p.state}</p>
-            <p class="more"><a href={`${import.meta.env.BASE_URL}projects/${p.slug}/`}>How I built {p.links.length ? p.name : `the ${p.name.toLowerCase()}`}</a></p>
+            <p class="more">
+              <a href={`${import.meta.env.BASE_URL}projects/${p.slug}/`}>How I built {p.links.length ? p.name : `the ${p.name.toLowerCase()}`}</a>
+              {p.links.map((l) => <a href={l.href}>{l.label}</a>)}
+            </p>
           </div>
           <Try slug={p.slug} home />
         </div>

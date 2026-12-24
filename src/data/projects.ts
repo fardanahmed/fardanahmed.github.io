@@ -157,7 +157,7 @@ export const smaller = [
   },
   {
     name: 'Recite Right',
-    text: 'A quiz feature I added to an open-source starter. Gemini writes the questions, and the code throws out any that are malformed.',
+    text: 'An API built on an open-source starter. Gemini writes quizzes, the code throws out malformed questions, and you see the right answers only after you have answered.',
     href: 'https://github.com/fardanahmed/recite-right',
   },
 ];
