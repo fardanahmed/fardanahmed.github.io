@@ -9,6 +9,7 @@ const pages: { path: string; h1: string }[] = [
   { path: '/projects/spent-once/', h1: 'Spent Once' },
   { path: '/projects/four-eyes/', h1: 'Four Eyes' },
   { path: '/projects/nexushq/', h1: 'NexusHQ' },
+  { path: '/projects/one-column/', h1: 'One Column' },
   { path: '/about/', h1: 'About me' },
 ];
 
@@ -76,6 +77,14 @@ test('six bookings for one time leave one booked', async ({ page }) => {
   await page.getByRole('button', { name: 'Book all six' }).click();
   await expect(page.getByText('Booked', { exact: true })).toHaveCount(1);
   await expect(page.getByText('That time has just been taken')).toHaveCount(5);
+});
+
+test('two columns mix the words, one column does not', async ({ page }) => {
+  await page.goto('/projects/one-column/');
+  const say = page.locator('[data-read] .say');
+  await expect(say).toHaveText('Software gets: Work Skills City School Teaching maths 2022 to 2026 First aid');
+  await page.getByLabel('One column').check();
+  await expect(say).toHaveText('Software gets: Work City School 2022 to 2026 Skills Teaching maths First aid');
 });
 
 test('a claim needs three people', async ({ page }) => {

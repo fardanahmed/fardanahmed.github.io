@@ -56,3 +56,19 @@ for (const box of document.querySelectorAll<HTMLElement>('[data-claim]')) {
     if (button) say.textContent = act(box.querySelector<HTMLInputElement>('input:checked')!.value, button.value);
   });
 }
+
+for (const box of document.querySelectorAll<HTMLElement>('[data-read]')) {
+  const cv = box.querySelector<HTMLElement>('.cv')!;
+  const lines = [...cv.querySelectorAll('p')];
+  const show = () => {
+    const two = box.querySelector<HTMLInputElement>('input:checked')!.value === 'two';
+    cv.classList.toggle('two', two);
+    // Software reads row by row, so in two columns it goes left, right, left, right.
+    const read = two ? [0, 3, 1, 4, 2, 5] : [0, 1, 2, 3, 4, 5];
+    const points = read.map((_, i) => (two ? [3 + (i % 2) * 50, (Math.floor(i / 2) + 0.5) * (100 / 3)] : [3, (i + 0.5) * (100 / 6)]));
+    cv.querySelector('path')!.setAttribute('d', `M${points.map((p) => p.join(' ')).join('L')}`);
+    box.querySelector('.say')!.textContent = `Software gets: ${read.map((i) => lines[i].textContent).join(' ')}`;
+  };
+  box.addEventListener('change', show);
+  show();
+}
