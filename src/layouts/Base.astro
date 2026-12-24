@@ -42,8 +42,7 @@ const isActive = (href: string) => path.startsWith(to(href));
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <link rel="alternate" type="application/rss+xml" title="Writing by Fardan Ahmed Khan" href={to('/rss.xml')} />
     <link rel="preload" href={archivo} as="font" type="font/woff2" crossorigin />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#111315" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" />
     {schema && <script type="application/ld+json" is:inline set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />}
   </head>
   <body>

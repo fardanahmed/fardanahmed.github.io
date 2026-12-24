@@ -309,7 +309,7 @@ test('the two marks describe a product, never the builder', async ({ page }) => 
   await expect(page.getByRole('heading', { name: 'What I built' })).toBeVisible();
 });
 
-test('each of the four projects on the home page has a picture with the two marks on one field', async ({ page, request, browser }) => {
+test('each of the four projects on the home page has a picture with the two marks on one field', async ({ page, browser }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   const rows = page.locator('.proof');
@@ -319,9 +319,6 @@ test('each of the four projects on the home page has a picture with the two mark
     await expect(img).toHaveAttribute('loading', 'lazy');
     for (const attr of ['width', 'height', 'sizes', 'alt']) expect(await img.getAttribute(attr), attr).toBeTruthy();
     await expect(row.locator('.shot .box')).toHaveCount(1);
-    // A dark screen gets the dark picture.
-    const dark = (await row.locator('source[media="(prefers-color-scheme: dark)"]').getAttribute('srcset'))!.split(' ')[0];
-    expect((await request.get(dark)).ok()).toBe(true);
     // With a pointer the ring is drawn when the row is under it.
     const ring = row.locator('.shot .pen');
     const drawn = () => ring.evaluate((e) => getComputedStyle(e).getPropertyValue('--drawn'));
@@ -329,10 +326,11 @@ test('each of the four projects on the home page has a picture with the two mark
     await row.locator('h3').hover();
     await expect.poll(drawn).toBe('360deg');
   }
-  // On a phone nothing can hover, so the ring is simply there.
-  const context = await browser.newContext({ isMobile: true, hasTouch: true, viewport: { width: 390, height: 780 } });
+  // On a phone nothing can hover, so the ring is simply there. The page stays light when the phone is set to dark.
+  const context = await browser.newContext({ colorScheme: 'dark', isMobile: true, hasTouch: true, viewport: { width: 390, height: 780 } });
   const phone = await context.newPage();
   await phone.goto('/');
+  expect(await phone.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(255, 255, 255)');
   expect(await phone.locator('.shot .pen').evaluateAll((all) => all.map((e) => getComputedStyle(e).getPropertyValue('--drawn')))).toEqual(['360deg', '360deg', '360deg', '360deg']);
   await context.close();
 });
