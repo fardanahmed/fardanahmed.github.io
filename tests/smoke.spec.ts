@@ -130,6 +130,18 @@ test('the resume and the live projects open from the home page', async ({ page, 
   await expect(page.getByRole('link', { name: 'Open One Column' })).toHaveAttribute('href', 'https://fardanahmed.github.io/one-column/');
 });
 
+test('the resume and the ways to write are on the first screen, and a wrong address gets a way back', async ({ page }) => {
+  for (const size of [{ width: 1440, height: 900 }, { width: 390, height: 780 }]) {
+    await page.setViewportSize(size);
+    await page.goto('/');
+    for (const name of ['Resume (PDF)', 'Email me', 'LinkedIn']) await expect(page.getByRole('link', { name, exact: true })).toBeInViewport({ ratio: 1 });
+  }
+  const missing = await page.goto('/no-such-page/');
+  expect(missing!.status()).toBe(404);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('This page is not here.');
+  await expect(page.getByRole('link', { name: 'home page' })).toHaveAttribute('href', '/');
+});
+
 test('the articles are listed, in the feed, and carry their own data and source links', async ({ page, request }) => {
   const feed = await (await request.get('/rss.xml')).text();
   expect(feed.match(/<item>/g)).toHaveLength(3);
