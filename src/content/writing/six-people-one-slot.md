@@ -29,7 +29,7 @@ Bookings have the same gap, and it costs more there. Two students who both paid 
 
 The usual advice is a unique index on tutor and start time. The database then refuses the second booking for Monday at five.
 
-That works while every session has one length. In NexusHQ a tutor can offer a one-hour lesson and a 30-minute first call. A lesson from 5:00 to 6:00 and a call from 5:30 to 6:00 start at different times, so that index lets both in.
+That works while every session has the same length and they all start on the same grid, for example every full hour. In NexusHQ a tutor can offer a one-hour lesson and a 30-minute first call. A lesson from 5:00 to 6:00 and a call from 5:30 to 6:00 start at different times, so that index lets both in.
 
 PostgreSQL has a tool for this, the exclusion constraint, which can refuse two rows whose time ranges overlap. MongoDB has nothing like it.
 
