@@ -59,6 +59,7 @@ test('the leave form follows the rules of the real service', () => {
 
 test('a visitor can break the form and see it logged', async ({ page }) => {
   await page.goto('/');
+  await expect(page.locator('#log')).toContainText('3 days taken once');
   await page.getByLabel('Days off').fill('14');
   await page.getByRole('button', { name: 'Send the request' }).click();
   await expect(page.locator('#ask output')).toContainText('Rejected.');
@@ -123,7 +124,9 @@ test('the resume and the live projects open from the home page', async ({ page, 
   await page.goto('/');
   const resume = await request.get((await page.getByRole('link', { name: /resume \(PDF\)/ }).getAttribute('href'))!);
   expect(resume.headers()['content-type']).toContain('application/pdf');
-  await expect(page.getByRole('link', { name: 'Open NexusHQ' })).toHaveAttribute('href', 'https://www.nexushq.tech/');
+  await expect(page.getByRole('link', { name: 'Try it, no sign-up' })).toHaveAttribute('href', 'https://www.nexushq.tech/try/');
+  await expect(page.getByRole('link', { name: 'Open Spent Once' })).toHaveAttribute('href', 'https://fardanahmed.github.io/spent-once/');
+  await expect(page.getByRole('link', { name: 'Open Four Eyes' })).toHaveAttribute('href', 'https://fardanahmed.github.io/four-eyes/');
   await expect(page.getByRole('link', { name: 'Open One Column' })).toHaveAttribute('href', 'https://fardanahmed.github.io/one-column/');
 });
 

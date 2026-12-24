@@ -16,69 +16,6 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    slug: 'clinical-lab-portal',
-    name: 'Clinical-lab portal',
-    line: 'Paper order forms become patient records, and a person checks every field first.',
-    description:
-      'How I built an OCR portal for a clinical lab: Azure reads the paper order form, staff check each field beside the scan, then it is saved.',
-    sheet: 'white',
-    problem: [
-      "Doctors send this lab handwritten order forms. Typing them in is slow, and software that reads handwriting gets some of it wrong.",
-    ],
-    built: [
-      'Upload a form and Azure Document Intelligence reads it. The scan stays on screen beside the fields it filled in, so staff can correct a field before the record is saved.',
-      'Sign-in with three roles (admin, staff and viewer) and an audit log of changes.',
-      'Patient and case lists, lab results uploaded from Excel, search and a dashboard.',
-    ],
-    checked: [
-      '26 automated tests.',
-      'An accessibility scan of seven pages finds no problems since the November 2026 update.',
-    ],
-    state: 'I am the only developer, part-time, for Averywell. It runs on a staging server and is not in daily use yet.',
-    stack: 'Next.js, React, TypeScript, Express, Prisma, PostgreSQL, Azure Document Intelligence',
-    links: [],
-  },
-  {
-    slug: 'client-reporting-engine',
-    name: 'Client-reporting engine',
-    line: 'One monthly report per hotel. When a number is missing, the report says why.',
-    description:
-      'A TypeScript reporting engine that joins hotel revenue with six marketing sources and labels every missing figure with its reason.',
-    sheet: 'canary',
-    problem: [
-      'A hotel marketing agency reports to each client every month. The numbers sit in revenue exports and six marketing sources, and any of them can be missing in a given month.',
-    ],
-    built: [
-      'A command-line tool collects the sources and freezes one edition of the report per client and month. A Next.js dashboard shows it, and it comes out as a PDF.',
-      'A missing figure is never printed as zero. It carries the reason it is missing.',
-    ],
-    checked: ['41 tests, including full reports compared with known-good numbers. If one source changes a figure by accident, a test fails.'],
-    state: 'Client work, so there is no public link.',
-    stack: 'TypeScript, Node.js, Next.js, Vitest, and the GA4, Google Ads, Meta and Search Console APIs',
-    links: [],
-  },
-  {
-    slug: 'spent-once',
-    name: 'Spent Once',
-    line: 'Leave days that are never booked twice, even when the HR system hangs up halfway.',
-    description:
-      'A NestJS leave-request service that never books a day twice, even when the HR system books it and hangs up before it answers. 36 tests.',
-    sheet: 'pink',
-    problem: [
-      'Another system owns the leave balance. Sometimes it books the days and the line drops before the answer arrives. Call that an error, and the person sends it again and loses the days twice.',
-    ],
-    built: [
-      'A lost answer is "not clear yet". The days are held, and the HR system is asked again with the same reference until it says yes or no.',
-      'The sender picks the request id, so pressing send ten times is still one booking.',
-      'The days left are worked out from the requests, not stored a second time, so the two can\'t drift apart.',
-      'It comes with a page where you can cut the line to a pretend HR system and watch both books.',
-    ],
-    checked: ['36 tests over real HTTP, with connections that really drop. One sends ten copies of a request at the same moment and finds one booking.'],
-    state: 'It began as a take-home assignment in May 2026. I rewrote it in December, because the first version got the lost answer wrong.',
-    stack: 'NestJS, TypeScript, TypeORM, SQLite, Jest',
-    links: [{ label: 'Code on GitHub', href: 'https://github.com/fardanahmed/spent-once' }],
-  },
-  {
     slug: 'nexushq',
     name: 'NexusHQ',
     line: 'My own product. Booking pages for tutors who are paid by bank transfer.',
@@ -109,6 +46,69 @@ export const projects: Project[] = [
       { label: 'API code on GitHub', href: 'https://github.com/fardanahmed/nexushq-backend' },
     ],
     shot: 'The tutor\'s first screen in NexusHQ. One payment to check with its transaction ID, two monthly fees to collect, and what was paid this month.',
+  },
+  {
+    slug: 'client-reporting-engine',
+    name: 'Client-reporting engine',
+    line: 'One monthly report per hotel. When a number is missing, the report says why.',
+    description:
+      'A TypeScript reporting engine that joins hotel revenue with six marketing sources and labels every missing figure with its reason.',
+    sheet: 'canary',
+    problem: [
+      'A hotel marketing agency reports to each client every month. The numbers sit in revenue exports and six marketing sources, and any of them can be missing in a given month.',
+    ],
+    built: [
+      'A command-line tool collects the sources and freezes one edition of the report per client and month. A Next.js dashboard shows it, and it comes out as a PDF.',
+      'A missing figure is never printed as zero. It carries the reason it is missing.',
+    ],
+    checked: ['41 tests, including full reports compared with known-good numbers. If one source changes a figure by accident, a test fails.'],
+    state: 'Client work, so there is no public link.',
+    stack: 'TypeScript, Node.js, Next.js, Vitest, and the GA4, Google Ads, Meta and Search Console APIs',
+    links: [],
+  },
+  {
+    slug: 'spent-once',
+    name: 'Spent Once',
+    line: 'Leave days that are never booked twice, even when the HR system hangs up halfway.',
+    description:
+      'A NestJS leave-request service that never books a day twice, even when the HR system books it and hangs up before it answers. 41 tests.',
+    sheet: 'pink',
+    problem: [
+      'Another system owns the leave balance. Sometimes it books the days and the line drops before the answer arrives. Call that an error, and the person sends it again and loses the days twice.',
+    ],
+    built: [
+      'A lost answer is "not clear yet". The days are held, and the HR system is asked again with the same reference until it says yes or no.',
+      'The sender picks the request id, so pressing send ten times is still one booking.',
+      'The days left are worked out from the requests, not stored a second time, so the two can\'t drift apart.',
+      'It comes with a page where you can cut the line to a pretend HR system and watch both books.',
+    ],
+    checked: ['41 tests over real HTTP, with connections that really drop. One sends ten copies of a request at the same moment and finds one booking.'],
+    state: 'It began as a take-home assignment in May 2026. I rewrote it in December, because the first version got the lost answer wrong.',
+    stack: 'NestJS, TypeScript, TypeORM, SQLite, Jest',
+    links: [{ label: 'Open Spent Once', href: 'https://fardanahmed.github.io/spent-once/' }, { label: 'Code on GitHub', href: 'https://github.com/fardanahmed/spent-once' }],
+  },
+  {
+    slug: 'clinical-lab-portal',
+    name: 'Clinical-lab portal',
+    line: 'Paper order forms become patient records, and a person checks every field first.',
+    description:
+      'How I built an OCR portal for a clinical lab: Azure reads the paper order form, staff check each field beside the scan, then it is saved.',
+    sheet: 'white',
+    problem: [
+      "Doctors send this lab handwritten order forms. Typing them in is slow, and software that reads handwriting gets some of it wrong.",
+    ],
+    built: [
+      'Upload a form and Azure Document Intelligence reads it. The scan stays on screen beside the fields it filled in, so staff can correct a field before the record is saved.',
+      'Sign-in with three roles (admin, staff and viewer) and an audit log of changes.',
+      'Patient and case lists, lab results uploaded from Excel, search and a dashboard.',
+    ],
+    checked: [
+      '26 automated tests.',
+      'An accessibility scan of seven pages finds no problems since the November 2026 update.',
+    ],
+    state: 'I am the only developer, part-time, for Averywell. It runs on a staging server and is not in daily use yet.',
+    stack: 'Next.js, React, TypeScript, Express, Prisma, PostgreSQL, Azure Document Intelligence',
+    links: [],
   },
   {
     slug: 'one-column',
@@ -143,7 +143,7 @@ export const projects: Project[] = [
     name: 'Four Eyes',
     line: 'Expense approvals where nobody can approve their own claim, the boss included.',
     description:
-      'A Django app for expense claims: one person sends it in, a second approves it and a third pays it. Every step is on record. 24 tests.',
+      'A Django app for expense claims: one person sends it in, a second approves it and a third pays it. Every step is on record. 29 tests.',
     sheet: 'pink',
     problem: ['Many approval tools check one thing: may this person approve? Then the person who may approve sends in a claim, and approves it.'],
     built: [
@@ -151,10 +151,10 @@ export const projects: Project[] = [
       'Every step is saved with who did it, when, and a note. A rejection needs a reason.',
       'When two people press a button at the same moment, one decision counts and the other person is told.',
     ],
-    checked: ['24 tests: the rules, two people deciding at once, who can see what, and the admin pages.', 'They run on every change.'],
+    checked: ['29 tests: the rules, two people deciding at once, who can see what, and the admin pages.', 'They run on every change.'],
     state: 'It began in 2025 as a small exercise in permissions, called PBAC. I rebuilt it in December 2026. Nobody uses it at work yet.',
     stack: 'Python, Django, SQLite',
-    links: [{ label: 'Code on GitHub', href: 'https://github.com/fardanahmed/four-eyes' }],
+    links: [{ label: 'Open Four Eyes', href: 'https://fardanahmed.github.io/four-eyes/' }, { label: 'Code on GitHub', href: 'https://github.com/fardanahmed/four-eyes' }],
   },
 ];
 

@@ -3,6 +3,10 @@ import Base from '../layouts/Base.astro';
 import Contact from '../components/Contact.astro';
 import Try from '../components/Try.astro';
 import { projects, smaller } from '../data/projects';
+import { articles } from '../data/writing';
+
+const written = await articles();
+const live = (href?: string) => href && !href.startsWith('https://github.com/');
 
 const schema = {
   '@context': 'https://schema.org',
@@ -57,8 +61,8 @@ const schema = {
             <p class="line">{p.line}</p>
             <p>{p.state}</p>
             <p class="more">
+              {live(p.links[0]?.href) && <a class="btn dark" href={p.links[0].href}>{p.links[0].label}</a>}
               <a href={`${import.meta.env.BASE_URL}projects/${p.slug}/`}>How I built {p.links.length ? p.name : `the ${p.name.toLowerCase()}`}</a>
-              {p.links.map((l) => <a href={l.href}>{l.label}</a>)}
             </p>
           </div>
           <Try slug={p.slug} home />
@@ -66,6 +70,18 @@ const schema = {
       </section>
     ))}
   </div>
+
+  <section class="wrap also three" aria-labelledby="writing">
+    <h2 id="writing">Writing</h2>
+    <ul>
+      {written.slice(0, 3).map((a) => (
+        <li>
+          <h3><a href={a.path}>{a.data.title}</a></h3>
+          <p>{a.data.description}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
 
   <section class="wrap also" aria-labelledby="also">
     <h2 id="also">Smaller work</h2>
