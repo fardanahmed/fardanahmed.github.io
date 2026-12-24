@@ -15,4 +15,6 @@ export default defineConfig({
   redirects: { '/projects/time-off-service/': `${pathname}projects/spent-once/` },
   integrations: [sitemap({ filter: (page) => !page.includes('time-off-service') })],
   build: { inlineStylesheets: 'always' },
+  // Astro 7 drops spaces at line ends by default; this keeps the words apart.
+  compressHTML: true,
 });
