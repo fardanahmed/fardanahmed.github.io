@@ -108,7 +108,7 @@
 }
 .sheet::before {
   content: ''; position: absolute; inset: 0.8rem 0.5rem auto; height: 0.8rem;
-  background: radial-gradient(circle, var(--carbon) 0.32rem, transparent 0.36rem) center / 1.6rem 0.8rem repeat-x;
+  background: radial-gradient(circle, var(--carbon) 0.32rem, transparent 0.36rem) center / 1.6rem 0.8rem space no-repeat;
 }
 .sheet.canary { --sheet: var(--canary); }
 .sheet.pink { --sheet: var(--pink); }

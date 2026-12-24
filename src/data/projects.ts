@@ -90,15 +90,18 @@ export const projects: Project[] = [
       'The database refuses a second booking that overlaps a live one, so two people can\'t get the same time.',
       'Tutors can add weekly lessons, move a lesson, take days off and see how many people open their page.',
       'Many tutors here charge by the month, so the app also shows who has not paid and writes the WhatsApp reminder.',
+      'You can look around in a test account with made-up students. It is deleted after a day.',
     ],
     checked: [
       'One test sends six bookings for the same time at once. One gets it and five are refused.',
       'More than 60 automated tests cover the API and the site. They run on every change.',
       'An accessibility scan runs with them.',
+      'Once a day a check on the live site opens a test account, books a lesson and confirms a made-up payment.',
     ],
     state: 'Online since December 2026. No tutor uses it yet.',
     stack: 'Astro, React, Tailwind, TypeScript, Express, MongoDB, Playwright',
     links: [
+      { label: 'Try it, no sign-up', href: 'https://www.nexushq.tech/try/' },
       { label: 'Open NexusHQ', href: 'https://www.nexushq.tech/' },
       { label: 'Site code on GitHub', href: 'https://github.com/fardanahmed/nexushq' },
       { label: 'API code on GitHub', href: 'https://github.com/fardanahmed/nexushq-backend' },
