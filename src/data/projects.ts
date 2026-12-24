@@ -104,12 +104,39 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'one-column',
+    name: 'One Column',
+    line: 'Shows the order in which software reads your resume, and what it gets wrong.',
+    description:
+      'A free page that draws the order in which software reads your resume, lists what to fix, and helps you write one that reads straight down.',
+    sheet: 'canary',
+    problem: [
+      'Hiring software takes the text out of a PDF in some order. In two columns that order jumps, and words from both sides end up in one sentence. You can\'t see that when you look at the page.',
+    ],
+    built: [
+      'Open a PDF and it draws a line through the text in the order it is stored. It shows the text that comes out and lists what to fix.',
+      'Or write the resume there. The preview breaks into pages where the saved PDF does.',
+      'Your resume never leaves the browser. There is no server, and the page\'s security rules block sending it to another site.',
+      'It gives no score. Nobody outside a company knows how its software ranks people.',
+    ],
+    checked: [
+      'One test writes a resume, saves the PDF, reads it back and expects the same words in the same order.',
+      '15 tests cover the rules and 9 run in a real browser, on every change.',
+    ],
+    state: 'Online since December 2026. I made it after checking my own resume this way.',
+    stack: 'JavaScript, HTML, CSS, PDF.js, Playwright',
+    links: [
+      { label: 'Open One Column', href: 'https://fardanahmed.github.io/one-column/' },
+      { label: 'Code on GitHub', href: 'https://github.com/fardanahmed/one-column' },
+    ],
+  },
+  {
     slug: 'four-eyes',
     name: 'Four Eyes',
     line: 'Expense approvals where nobody can approve their own claim, the boss included.',
     description:
       'A Django app for expense claims: one person sends it in, a second approves it and a third pays it. Every step is on record. 24 tests.',
-    sheet: 'canary',
+    sheet: 'pink',
     problem: ['Many approval tools check one thing: may this person approve? Then the person who may approve sends in a claim, and approves it.'],
     built: [
       'Three steps, three people. You can\'t decide on your own claim, and whoever approved it can\'t pay it. An administrator follows the same rules.',
