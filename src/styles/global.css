@@ -2,7 +2,7 @@
 @import '@fontsource-variable/archivo/standard.css';
 @import '@fontsource/reenie-beanie/latin-400.css';
 
-/* Black on white. Two colours, each with one meaning: teal is what the machine did, red is what a person did.
+/* Light on every screen, also when the computer is set to dark. Two colours, each with one meaning: teal is what the machine did, red is what a person did.
    The machine's mark is a box and its words are in the typewriter face. A person's mark is a ring and their words are in the hand face.
    Nothing else is coloured, and nothing but the machine speaks in the typewriter face (code is code). */
 :root {
@@ -13,14 +13,7 @@
   --hand: 'Reenie Beanie', 'Segoe Print', cursive;
   /* The vw caps here and on the headings do nothing at normal letter sizes. They hold when the browser's own letter size is doubled on a phone. */
   --gap: clamp(min(1.25rem, 6.25vw), round(4vw, 2px), 3rem);
-  color-scheme: light dark;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #111315; --ink: #f2f1ed; --quiet: #aeb3bb; --unsure: #8a9099; --soft: #1b1e21; --hair: #3a3e44;
-    --machine: #5fd6ca; --machine-soft: #11332f;
-    --person: #ff9088; --person-soft: #3e181b; --person-block: #b00f29;
-  }
+  color-scheme: light;
 }
 /* On a wide screen every letter is at least 18 px and the page uses more of the width. */
 @media (min-width: 100rem) { html { font-size: 112.5%; } }
@@ -160,7 +153,7 @@
 @media (min-width: 60rem) { .proof { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; } }
 /* The picture, with the machine's box and a person's ring on the one field that matters. */
 .shot { position: relative; display: block; }
-.shot picture, .shot img { display: block; width: 100%; height: auto; }
+.shot img { display: block; width: 100%; height: auto; }
 /* Both marks stand a little outside the field, so they never cover its letters. Their room is in percent of the picture: it stays small when the letters of the browser are large. */
 .shot .box, .shot .pen { position: absolute; box-sizing: content-box; pointer-events: none; }
 .shot .box { --w: clamp(2px, 0.22vw, 3px); padding: 1.2%; margin: calc(-1.2% - var(--w)); border: var(--w) solid var(--machine); background: color-mix(in srgb, var(--machine) 10%, transparent); }
