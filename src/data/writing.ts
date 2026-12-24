@@ -4,9 +4,10 @@ import { projects, smaller } from './projects';
 export const day = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 // Newest first. Each article is about one project: a page on this site, or a repository.
+// An article with a later date stays out of a real build until that day. The weekly run in ci.yml brings it in.
 export async function articles() {
   const base = import.meta.env.BASE_URL;
-  return (await getCollection('writing'))
+  return (await getCollection('writing', (a) => import.meta.env.DEV || a.data.date.getTime() <= Date.now()))
     .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
     .map((a) => {
       const page = projects.find((p) => p.slug === a.data.project);
