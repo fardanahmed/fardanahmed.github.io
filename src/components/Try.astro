@@ -36,7 +36,7 @@ const { slug, home } = Astro.props;
   </div>
 )}
 
-{slug === 'time-off-service' && (
+{slug === 'spent-once' && (
   <div class="try">
     {home ? (
       <>
@@ -45,10 +45,24 @@ const { slug, home } = Astro.props;
       </>
     ) : (
       <>
-        <p>The form on the home page follows the same rules. Switch the HR system off there and send a request.</p>
+        <p>The form on the home page follows the same rules. Switch the HR system off there, send a request, then switch it on again.</p>
         <p style="margin-top:1.25rem"><a class="btn dark" href={`${import.meta.env.BASE_URL}#ask`}>Try to break it</a></p>
       </>
     )}
+  </div>
+)}
+
+{slug === 'four-eyes' && (
+  <div class="try" data-claim>
+    <p>Amir paid $38.50 for a taxi. Pick who you are, then try to get it approved and paid.</p>
+    <fieldset class="who">
+      <legend class="sr-only">Who you are</legend>
+      <label><input type="radio" name="person" value="Amir" checked />Amir, sent it in</label>
+      <label><input type="radio" name="person" value="Bilal" />Bilal, may approve and pay</label>
+      <label><input type="radio" name="person" value="Noor" />Noor, may pay</label>
+    </fieldset>
+    <p class="acts"><button class="btn dark" type="button" value="approve">Approve</button> <button class="btn line" type="button" value="pay">Pay it back</button></p>
+    <p class="say" role="status">Waiting for a decision.</p>
   </div>
 )}
 

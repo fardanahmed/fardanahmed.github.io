@@ -10,6 +10,8 @@ const again = $<HTMLButtonElement>('#again');
 const log = document.querySelector('#log');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let balance = START;
+// The request that never got an answer, and its line in the log.
+let open: { r: Request; line?: Element | null } | undefined;
 let pad: ReturnType<typeof import('./pad').createPad> | undefined;
 
 const read = (): Request => {
@@ -35,13 +37,33 @@ function paint(r: Request, status?: Status) {
 }
 
 form.addEventListener('input', () => {
+  if (open && read().online) return settle();
   paint(read());
   pad?.edit(read());
 });
+const word = (status: Status) => stampText[status][0] + stampText[status].slice(1).toLowerCase();
+
+function settle() {
+  const { r, line } = open!;
+  open = undefined;
+  const asked = { ...r, online: true };
+  const result = decide(asked);
+  balance = result.balance;
+  out.textContent = `Asked again with the same request. ${result.text}`;
+  paint(asked, result.status);
+  pad?.send(asked, result.status);
+  if (line) line.textContent = word(result.status);
+}
+
 form.addEventListener('submit', (e) => {
   e.preventDefault();
+  if (open) {
+    out.textContent = 'You already have a request without an answer. Switch the HR system on to settle it.';
+    return;
+  }
   const r = read();
   const result = decide(r);
+  if (result.status === 'unclear') open = { r };
   balance = result.balance;
   out.textContent = result.text;
   again.hidden = false;
@@ -53,13 +75,14 @@ form.addEventListener('submit', (e) => {
   const what = document.createElement('span');
   const verdict = document.createElement('b');
   what.textContent = `${r.name || 'No name'}, ${r.days} ${r.days === 1 ? 'day' : 'days'}`;
-  const word = stampText[result.status].toLowerCase();
-  verdict.textContent = word[0].toUpperCase() + word.slice(1);
+  verdict.textContent = word(result.status);
+  if (open) open.line = verdict;
   li.append(what, verdict);
   log.prepend(li);
   while (log.children.length > 5) log.lastElementChild!.remove();
 });
 again.addEventListener('click', () => {
+  open = undefined;
   balance = START;
   form.reset();
   out.textContent = `Back to ${START} days.`;

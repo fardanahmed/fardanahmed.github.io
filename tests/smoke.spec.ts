@@ -6,7 +6,8 @@ const pages: { path: string; h1: string }[] = [
   { path: '/projects/', h1: 'Projects' },
   { path: '/projects/clinical-lab-portal/', h1: 'Clinical-lab portal' },
   { path: '/projects/client-reporting-engine/', h1: 'Client-reporting engine' },
-  { path: '/projects/time-off-service/', h1: 'Time-off service' },
+  { path: '/projects/spent-once/', h1: 'Spent Once' },
+  { path: '/projects/four-eyes/', h1: 'Four Eyes' },
   { path: '/projects/nexushq/', h1: 'NexusHQ' },
   { path: '/about/', h1: 'About me' },
 ];
@@ -43,7 +44,7 @@ test('the leave form follows the rules of the real service', () => {
   const ask = { name: 'Sam', days: 10, online: true, balance: 10 };
   expect(decide(ask)).toMatchObject({ status: 'approved', balance: 0 });
   expect(decide({ ...ask, days: 11 })).toMatchObject({ status: 'rejected', balance: 10 });
-  expect(decide({ ...ask, online: false })).toMatchObject({ status: 'error', balance: 10 });
+  expect(decide({ ...ask, online: false })).toMatchObject({ status: 'unclear', balance: 10 });
 });
 
 test('a visitor can break the form and see it logged', async ({ page }) => {
@@ -53,7 +54,12 @@ test('a visitor can break the form and see it logged', async ({ page }) => {
   await expect(page.locator('#ask output')).toContainText('Rejected.');
   await page.getByLabel('HR system is on').uncheck();
   await page.getByRole('button', { name: 'Send the request' }).click();
-  await expect(page.locator('#ask output')).toContainText('nothing was approved');
+  await expect(page.locator('#ask output')).toContainText('Not clear yet');
+  await page.getByRole('button', { name: 'Send the request' }).click();
+  await expect(page.locator('#ask output')).toContainText('already have a request');
+  await page.getByLabel('Days off').fill('4');
+  await page.getByLabel('HR system is on').check();
+  await expect(page.locator('#ask output')).toContainText('Asked again');
   await expect(page.locator('#log li')).toHaveCount(2);
 });
 
@@ -70,4 +76,27 @@ test('six bookings for one time leave one booked', async ({ page }) => {
   await page.getByRole('button', { name: 'Book all six' }).click();
   await expect(page.getByText('Booked', { exact: true })).toHaveCount(1);
   await expect(page.getByText('That time has just been taken')).toHaveCount(5);
+});
+
+test('a claim needs three people', async ({ page }) => {
+  await page.goto('/projects/four-eyes/');
+  const say = page.locator('[data-claim] .say');
+  const as = async (who: RegExp, action: string) => {
+    await page.getByLabel(who).check();
+    await page.getByRole('button', { name: action }).click();
+  };
+  await as(/^Amir/, 'Approve');
+  await expect(say).toContainText('your own expense');
+  await as(/^Bilal/, 'Pay it back');
+  await expect(say).toContainText('Nobody has approved');
+  await as(/^Bilal/, 'Approve');
+  await as(/^Bilal/, 'Pay it back');
+  await expect(say).toContainText('You approved it');
+  await as(/^Noor/, 'Pay it back');
+  await expect(say).toContainText('Paid back by Noor');
+});
+
+test('the old project address still works', async ({ page }) => {
+  await page.goto('/projects/time-off-service/');
+  await expect(page).toHaveURL(/\/projects\/spent-once\/$/);
 });

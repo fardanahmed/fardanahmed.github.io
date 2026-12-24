@@ -11,6 +11,8 @@ export default defineConfig({
   site: origin,
   base: pathname,
   trailingSlash: 'always',
-  integrations: [sitemap()],
+  // The old address is in applications that were already sent.
+  redirects: { '/projects/time-off-service/': `${pathname}projects/spent-once/` },
+  integrations: [sitemap({ filter: (page) => !page.includes('time-off-service') })],
   build: { inlineStylesheets: 'always' },
 });
