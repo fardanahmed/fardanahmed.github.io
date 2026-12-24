@@ -4,6 +4,7 @@ import Contact from '../components/Contact.astro';
 import Try from '../components/Try.astro';
 import { projects, smaller } from '../data/projects';
 import { articles, day } from '../data/writing';
+import { H, W } from '../scripts/form';
 
 const written = await articles();
 const live = (href?: string) => href && !href.startsWith('https://github.com/');
@@ -45,7 +46,7 @@ const schema = {
       </p>
     </div>
 
-    <div class="paper" id="paper"><canvas class="flat" aria-hidden="true"></canvas></div>
+    <div class="paper" id="paper"><canvas class="flat" width={W} height={H} aria-hidden="true"></canvas></div>
 
     <form class="ask" id="ask" autocomplete="off">
       <p>Your turn. This leave form follows the rules of a service I wrote. You start with 10 days. Ask for more, or switch the HR system off.</p>

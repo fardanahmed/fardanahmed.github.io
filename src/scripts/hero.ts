@@ -1,4 +1,4 @@
-import { decide, drawForm, drawStamp, H, stampText, W, type Request, type Status } from './form';
+import { decide, drawForm, drawStamp, stampText, type Request, type Status } from './form';
 
 const START = 10;
 const $ = <T extends Element>(s: string) => document.querySelector<T>(s)!;
@@ -97,8 +97,6 @@ again.addEventListener('click', () => {
   pad?.edit(read());
 });
 
-flat.width = W;
-flat.height = H;
 const fonts = Promise.all(['600 29px "Archivo Variable"', '150px "Reenie Beanie"'].map((f) => document.fonts.load(f)));
 fonts.finally(() => paint(read()));
 
@@ -113,7 +111,13 @@ const load = async () => {
   }
 };
 if (!saver) {
-  const soon = () => ('requestIdleCallback' in window ? requestIdleCallback(load, { timeout: 1500 }) : setTimeout(load, 200));
-  if (document.readyState === 'complete') soon();
-  else addEventListener('load', soon);
+  // Starting the pad blocks the page for a moment, so it waits for the first touch, key or mouse move, or for five quiet seconds.
+  let started = false;
+  const start = () => {
+    if (started) return;
+    started = true;
+    load();
+  };
+  for (const e of ['pointermove', 'pointerdown', 'touchstart', 'keydown', 'scroll']) addEventListener(e, start, { passive: true, once: true });
+  setTimeout(start, 5000);
 }
