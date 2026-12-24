@@ -8,14 +8,18 @@ interface Props {
   schema?: Record<string, unknown>;
   // Drafts: kept out of search results and the sitemap until they are approved.
   noindex?: boolean;
+  // The picture a shared link shows. Each project and article has its own in public/og/.
+  image?: string;
+  article?: boolean;
 }
-const { title, description, schema, noindex } = Astro.props;
+const { title, description, schema, noindex, image = '/og.png', article } = Astro.props;
 const path = Astro.url.pathname;
 // Prefixes the base path, so links keep working when the site is served from /<repo>/ on GitHub Pages.
 const to = (href: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + href;
 const links = [
   { href: '/', label: 'Home' },
   { href: '/projects/', label: 'Projects' },
+  { href: '/writing/', label: 'Writing' },
   { href: '/about/', label: 'About' },
 ];
 const isActive = (href: string) => (href === '/' ? path === to('/') : path.startsWith(to(href)));
@@ -32,11 +36,12 @@ const isActive = (href: string) => (href === '/' ? path === to('/') : path.start
     <link rel="icon" type="image/svg+xml" href={to("/favicon.svg")} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
     <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
-    <meta property="og:image" content={new URL(to('/og.png'), Astro.site)} />
+    <meta property="og:image" content={new URL(to(image), Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="alternate" type="application/rss+xml" title="Writing by Fardan Ahmed Khan" href={to('/rss.xml')} />
     <link rel="preload" href={archivo} as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#232d86" />
     {schema && <script type="application/ld+json" is:inline set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />}

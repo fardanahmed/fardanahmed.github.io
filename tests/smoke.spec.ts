@@ -11,6 +11,10 @@ const pages: { path: string; h1: string }[] = [
   { path: '/projects/nexushq/', h1: 'NexusHQ' },
   { path: '/projects/one-column/', h1: 'One Column' },
   { path: '/about/', h1: 'About me' },
+  { path: '/writing/', h1: 'Writing' },
+  { path: '/writing/when-the-answer-never-arrives/', h1: 'What to do when the answer never arrives' },
+  { path: '/writing/six-people-one-slot/', h1: 'Six people, one slot' },
+  { path: '/writing/tests-passed-page-empty/', h1: 'All 144 tests passed and the page was empty' },
 ];
 
 for (const p of pages) {
@@ -26,6 +30,9 @@ for (const p of pages) {
     const description = await page.locator('meta[name=description]').getAttribute('content');
     expect(description!.length).toBeGreaterThan(100);
     expect(description!.length).toBeLessThanOrEqual(160);
+    // The picture a shared link shows must exist.
+    const image = new URL((await page.locator('meta[property="og:image"]').getAttribute('content'))!).pathname;
+    expect((await page.request.get(image)).headers()['content-type']).toBe('image/png');
     expect(errors).toEqual([]);
   });
 }
@@ -35,6 +42,8 @@ test('header links reach every page', async ({ page }) => {
   const nav = page.getByRole('navigation', { name: 'Main' });
   await nav.getByRole('link', { name: 'Projects' }).click();
   await expect(page).toHaveURL(/\/projects\/$/);
+  await nav.getByRole('link', { name: 'Writing' }).click();
+  await expect(page).toHaveURL(/\/writing\/$/);
   await nav.getByRole('link', { name: 'About' }).click();
   await expect(page).toHaveURL(/\/about\/$/);
   await nav.getByRole('link', { name: 'Home' }).click();
@@ -116,4 +125,28 @@ test('the resume and the live projects open from the home page', async ({ page, 
   expect(resume.headers()['content-type']).toContain('application/pdf');
   await expect(page.getByRole('link', { name: 'Open NexusHQ' })).toHaveAttribute('href', 'https://www.nexushq.tech/');
   await expect(page.getByRole('link', { name: 'Open One Column' })).toHaveAttribute('href', 'https://fardanahmed.github.io/one-column/');
+});
+
+test('the articles are listed, in the feed, and carry their own data and source links', async ({ page, request }) => {
+  const feed = await (await request.get('/rss.xml')).text();
+  expect(feed.match(/<item>/g)).toHaveLength(3);
+  await page.goto('/writing/');
+  const links = page.locator('main dt a');
+  await expect(links).toHaveCount(3);
+  for (const href of await links.evaluateAll((all) => all.map((a) => a.getAttribute('href')!))) {
+    await page.goto(href);
+    const data = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
+    expect(data).toMatchObject({ '@type': 'Article', headline: await page.locator('main h1').textContent(), datePublished: '2026-12-24' });
+    expect(feed).toContain(`<link>${data.mainEntityOfPage}</link>`);
+    // Every code sample is followed by a link to the commit it was copied from.
+    const samples = await page.locator('.prose pre').count();
+    expect(samples).toBeGreaterThan(3);
+    expect(await page.locator('.prose pre + p a[href*="github.com/fardanahmed/"]').count()).toBeGreaterThanOrEqual(samples - 1);
+  }
+});
+
+test('a project page links to its article', async ({ page }) => {
+  await page.goto('/projects/spent-once/');
+  await page.getByRole('link', { name: 'What to do when the answer never arrives' }).click();
+  await expect(page.locator('main h1')).toHaveText('What to do when the answer never arrives');
 });

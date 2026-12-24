@@ -3,12 +3,14 @@ import Base from '../../layouts/Base.astro';
 import Contact from '../../components/Contact.astro';
 import Try from '../../components/Try.astro';
 import { projects, type Project } from '../../data/projects';
+import { articles } from '../../data/writing';
 
 export const getStaticPaths = () => projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
 const { project: p } = Astro.props as { project: Project };
+const written = (await articles()).filter((a) => a.data.project === p.slug);
 ---
 
-<Base title={`${p.name}: how I built it | Fardan Ahmed Khan`} description={p.description}>
+<Base title={`${p.name}: how I built it | Fardan Ahmed Khan`} description={p.description} image={`/og/${p.slug}.png`}>
   <div class="wrap page">
     <h1>{p.name}</h1>
     <p class="lede">{p.line}</p>
@@ -26,6 +28,7 @@ const { project: p } = Astro.props as { project: Project };
           <h2>Built with</h2>
           <p>{p.stack}.</p>
           {p.links.map((l) => <p><a href={l.href}>{l.label}</a></p>)}
+          {written.map((a) => <p>I wrote about it: <a href={a.path}>{a.data.title}</a></p>)}
         </div>
         <Try slug={p.slug} />
       </div>

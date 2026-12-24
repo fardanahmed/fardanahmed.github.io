@@ -190,6 +190,17 @@
 .facts + h2 { margin-top: 3rem; }
 .sheet h2 + .facts { margin-top: 1rem; }
 
+/* Articles: one column of text, code in ink on a pale sheet. Long lines wrap, so nothing scrolls sideways. */
+.page > .quiet { margin-top: 1rem; }
+.page > .back { margin-top: 2rem; font-weight: 700; }
+/* The sheet is as wide as the text, so half of it does not stay empty on a wide screen. */
+.page > article.sheet { max-width: calc(46rem + 2 * var(--gap)); }
+.prose > ul { padding-left: 1.25rem; list-style: disc; }
+.prose pre, .prose code { font-family: ui-monospace, 'Cascadia Mono', Consolas, 'Liberation Mono', monospace; }
+.prose pre { margin-top: 1rem; padding: 1rem; background: #f1f3ff; border: 2px solid var(--ink); font-size: 0.875rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; }
+.prose :not(pre) > code { padding: 0.05em 0.3em; background: #f1f3ff; font-size: 0.9em; }
+.prose pre + p { font-size: 1rem; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
