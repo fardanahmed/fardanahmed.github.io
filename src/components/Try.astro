@@ -40,8 +40,14 @@ const { slug, home } = Astro.props;
   <div class="try">
     {home ? (
       <>
-        <p>Your requests from the form at the top:</p>
-        <ul class="log" id="log"><li>Nothing sent yet.</li></ul>
+        <p>An example: Sana asks for 3 days, and the HR system hangs up before it answers.</p>
+        <ul class="log" id="log" data-example>
+          <li><span>Right away</span><b>Not clear yet</b></li>
+          <li><span>Her 3 days</span><b>Held</b></li>
+          <li><span>Within 30 seconds</span><b>Asked again</b></li>
+          <li><span>The answer</span><b>Approved, 3 days taken once</b></li>
+        </ul>
+        <p style="margin-top:1.25rem"><a class="btn dark" href="#ask">Send your own</a></p>
       </>
     ) : (
       <>

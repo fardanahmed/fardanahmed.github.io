@@ -70,7 +70,11 @@ form.addEventListener('submit', (e) => {
   paint(r, result.status);
   pad?.send(r, result.status);
   if (!log) return;
-  if (!log.querySelector('b')) log.replaceChildren();
+  if (log.matches('[data-example]')) {
+    log.replaceChildren();
+    log.removeAttribute('data-example');
+    log.previousElementSibling!.textContent = 'Your requests from the form at the top:';
+  }
   const li = document.createElement('li');
   const what = document.createElement('span');
   const verdict = document.createElement('b');

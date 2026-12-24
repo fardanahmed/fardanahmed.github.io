@@ -116,7 +116,7 @@
 .sheet .cols > * { min-width: 0; }
 .sheet .text > p { margin-top: 1rem; max-width: 34rem; }
 .sheet .text > .line { font-size: 1.4rem; line-height: 1.35; }
-.sheet .text > .more { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin-top: 1.5rem; font-weight: 700; }
+.sheet .text > .more { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.5rem; font-weight: 700; }
 @media (min-width: 60rem) {
   .sheet .cols { grid-template-columns: 5fr 6fr; align-items: start; }
   .sheets .sheet:nth-child(odd) { margin-right: round(5%, 1px); }
@@ -151,7 +151,7 @@
 .who input { flex: none; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--ink); }
 .try .acts { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
 [data-claim] .say, [data-read] .say { min-height: 3em; }
-.cv { position: relative; display: grid; grid-auto-rows: 1fr; margin-top: 1rem; padding: 0; background: #fff; }
+.cv { position: relative; display: grid; grid-auto-rows: 1fr; align-items: center; margin-top: 1rem; padding: 0; background: #fff; }
 .cv.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .cv p { margin: 0; overflow-wrap: anywhere; padding: 0.3rem 0.5rem 0.3rem max(9%, 1.5rem); }
 .cv:not(.two) p { order: 0 !important; padding-left: max(6%, 1.5rem); }
@@ -164,8 +164,12 @@
 /* Smaller work, contact */
 .also { display: grid; gap: 2rem var(--gap); padding-bottom: 5rem; }
 .also ul { display: grid; gap: 2rem var(--gap); }
+.also h3 { line-height: 1.25; }
 .also li p { margin-top: 0.5rem; color: var(--on-carbon); }
-@media (min-width: 60rem) { .also ul { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 60rem) {
+  .also ul { grid-template-columns: repeat(2, 1fr); }
+  .also.three ul { grid-template-columns: repeat(3, 1fr); }
+}
 .contact { padding-block: 1rem 5rem; }
 .contact p { margin-top: 1rem; max-width: 36rem; }
 .acts { display: flex; flex-wrap: wrap; gap: 0.875rem; margin-top: 1.75rem; }
