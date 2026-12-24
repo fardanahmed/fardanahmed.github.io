@@ -233,4 +233,14 @@ export const smaller = [
     text: 'A filled-in form with 14 fields, read in seven ways. Two got every field. None noticed when a field and the page showed different totals.',
     href: 'https://github.com/fardanahmed/pdf-form-fields',
   },
+  {
+    name: 'Day or month',
+    text: 'Is 03/04/2026 in March or in April? 17 date readers and every day of a year. Only one got both ways of writing right.',
+    href: 'https://github.com/fardanahmed/day-or-month',
+  },
+  {
+    name: 'Comma or point',
+    text: 'Is 1.234 one or one thousand? 28 number readers, 1,000 amounts, five countries. When the cents are missing, 22 of them get German amounts wrong and say nothing.',
+    href: 'https://github.com/fardanahmed/comma-or-point',
+  },
 ];

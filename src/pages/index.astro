@@ -3,6 +3,7 @@ import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Contact from '../components/Contact.astro';
+import Scene from '../components/Scene.astro';
 import { projects, smaller } from '../data/projects';
 import { articles, day } from '../data/writing';
 
@@ -13,8 +14,6 @@ const built = projects.filter((p) => p.picture);
 const other = projects.filter((p) => !p.picture);
 // Each of the four has a picture of its own demo, made by tools/proof-shots.mjs.
 const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/shots/*-proof*.png', { eager: true });
-// What the first screen shows: the name of the field, how it was written, and how the record has it when that differs.
-const form = [['Patient', 'Sara Malik'], ['Sample', 'Blood'], ['Date', '14 March', '14 March 2026']];
 const widths = [480, 800, 1200];
 const sizes = '(min-width: 60rem) 45vw, 92vw';
 
@@ -51,23 +50,7 @@ const schema = {
         </p>
         <p class="where">In Lahore. Open to remote jobs, relocation and <a href={to('/paper-forms-to-data/')}>freelance projects</a>.</p>
       </div>
-      {/* The lab portal in one picture: the form as it comes in, and the record it becomes. */}
-      <figure class="scene" aria-label="A handwritten order form, and the patient record it becomes">
-        <div class="sheet">
-          <p class="ftitle">Order form</p>
-          <dl>
-            {form.map(([name, hand], i) => <div data-r={i + 1}><dt>{name}</dt><dd>{hand}</dd></div>)}
-          </dl>
-          <p class="made-up">The patient is made up.</p>
-        </div>
-        <div class="record">
-          <p class="ftitle">Patient record</p>
-          <dl>
-            {form.map(([name, hand, typed = hand], i) => <div data-r={i + 1}><dt>{name}</dt><dd>{typed}</dd></div>)}
-          </dl>
-          <a class="btn line" href={to('/projects/clinical-lab-portal/#try')}>Try the demo</a>
-        </div>
-      </figure>
+      <Scene />
     </div>
   </section>
 

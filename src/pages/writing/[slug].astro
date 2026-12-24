@@ -23,13 +23,13 @@ const schema = {
 
 <Base title={`${a.data.title} | Fardan Ahmed Khan`} description={a.data.description} schema={schema} image={a.image} article>
   <div class="wrap page">
-    <h1>{a.data.title}</h1>
-    <p class="lede">{a.data.description}</p>
-    <p class="quiet"><time datetime={iso}>{day(a.data.date)}</time>. About <a href={a.about.href}>{a.about.name}</a>.</p>
     <div class="read">
       <article>
+        <h1>{a.data.title}</h1>
+        <p class="lede">{a.data.description}</p>
+        <p class="quiet"><time datetime={iso}>{day(a.data.date)}</time>. About <a href={a.about.href}>{a.about.name}</a>.</p>
         <div class="prose"><Content /></div>
-        {/* How the article was made. The two marks are for what a product does, so they are not used here. */}
+        {/* How the article was made. */}
         <p class="made">I use AI tools for code and text. What is described here was run, and the code is linked.</p>
       </article>
       <aside class="card" aria-label="About the author">

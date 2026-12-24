@@ -57,16 +57,9 @@
 .wrap { width: min(100% - 2 * var(--gap), 84rem); margin-inline: auto; }
 .quiet { color: var(--quiet); }
 
-/* The two marks. A box for the machine, a ring for a person, each with its word. They describe what a product does, never how it was built. */
-.m, .p { display: block; position: relative; padding-left: 1.5rem; }
-.m::before, .p::before { content: ''; position: absolute; left: 0; box-sizing: border-box; }
-.m::before { top: 0.45em; width: 0.7rem; height: 0.7rem; background: var(--machine); }
-.p::before { top: 0.38em; width: 0.85rem; height: 0.85rem; border: 0.17rem solid var(--person); border-radius: 50%; }
-.m b { color: var(--machine); }
-.p b { color: var(--person); }
 
 /* Glass: clear enough for the colour behind it, with a bright edge and a shadow. */
-.head .top, .proof::after, .rows li, .person .wrap, .try, .card, .prose pre, .list.big > div {
+.head .top, .proof::after, .rows li, .person .wrap, .try, .card, .prose pre, .list.big > div, .pane, .prose table, .prose > ol.how {
   background: var(--glass); border: 1px solid var(--rim); box-shadow: var(--glass-shade);
   -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4);
 }
@@ -243,14 +236,13 @@ main { overflow-x: clip; }
 /* Inner pages. The title leads, the line under it is quiet. */
 .page { padding-block: clamp(1.5rem, 4vw, 3.5rem) 0; }
 .page h1 { font-size: min(clamp(2.25rem, 1.3rem + 3.2vw, 3.5rem), 11vw); letter-spacing: -0.025em; }
-.page > .lede { margin-top: 1.25rem; max-width: 42rem; font-size: min(1.25rem, 6.5vw); line-height: 1.4; color: var(--quiet); }
-.page > .quiet { margin-top: 1rem; }
+.page .lede { margin-top: 1.25rem; max-width: 42rem; font-size: min(1.25rem, 6.5vw); line-height: 1.4; color: var(--quiet); }
+.page .lede + .quiet { margin-top: 1rem; }
 .page > .back { margin-top: 2rem; font-weight: 500; }
-/* Three facts under a project's title, before the long text. */
-.glance { display: grid; gap: 1rem var(--gap); margin-top: 2.5rem; padding-block: 1.25rem; border-block: 1px solid var(--hair); }
-.glance dt { font-size: 1rem; color: var(--quiet); }
-@media (min-width: 60rem) { .glance { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem var(--gap); margin-top: 2.5rem; }
+/* Three facts about a project, quiet, at the head of the long text. */
+.glance { display: grid; gap: 0.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--hair); font-size: 1rem; }
+.glance dt { color: var(--quiet); }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem var(--gap); }
 .cols > * { min-width: 0; }
 .text h2 { font-size: min(1.5rem, 8.75vw); letter-spacing: -0.015em; }
 .text > h2:not(:first-child) { margin-top: 2.5rem; }
@@ -258,20 +250,23 @@ main { overflow-x: clip; }
 .text li + li { margin-top: 0.625rem; }
 .text > ul > li, .prose > ul > li { position: relative; padding-left: 1.5rem; }
 .text > ul > li::before, .prose > ul > li::before { content: ''; position: absolute; left: 0; top: 0.72em; width: 0.7rem; height: 1.5px; background: var(--unsure); }
-/* On a phone the demo comes right after the three facts, then the text, then the pictures. On a wide screen the text has the left half. */
+/* The demo of a project is the first thing to see: beside the title on a wide screen, right under it on a phone. */
 .demo { scroll-margin-top: 1rem; }
+/* A wide screen: the words and the long text on the left, and on the right the demo, or on the About page the three panes. The right side spans the flexible row, so it never pushes the text down. */
 @media (min-width: 60rem) {
   .cols { grid-template-columns: 5fr 6fr; grid-template-rows: auto 1fr; align-items: start; }
-  .cols .text { grid-column: 1; grid-row: 1 / span 2; }
-  .cols .demo, .cols .shots { grid-column: 2; }
+  .cols:has(.shots) { grid-template-rows: auto auto 1fr; }
+  .cols > * { grid-column: 1; }
+  .cols .demo, .cols .panes { grid-column: 2; grid-row: 1 / -1; }
+  .facts .lead { grid-row: 1 / -1; }
 }
-/* The part you can try stays in view beside the longer text. */
-@media (min-width: 60rem) and (min-height: 48rem) { .cols:not(:has(.shots)) .demo { grid-row: 1 / span 2; position: sticky; top: 1.5rem; } }
+/* What stands beside the longer side stays in view. */
+@media (min-width: 60rem) and (min-height: 48rem) { .cols .demo, .facts .lead { position: sticky; top: 6rem; } }
+.shots { display: grid; gap: 2rem; justify-items: start; }
 .shots .shot { border: 1px solid var(--hair); border-radius: 1rem; overflow: hidden; cursor: zoom-in; }
 .shots .shot img { border-radius: 0; }
-.shots .shot + .shot { margin-top: 2rem; }
 /* A phone gets the phone picture, in which the words can be read. */
-.shots .shot.phone { max-width: 20rem; margin-top: 0; }
+.shots .shot.phone { max-width: 20rem; }
 @media (min-width: 40rem) { .shots .shot.phone { display: none; } }
 @media (max-width: 39.99rem) { .shots .shot.wide { display: none; } }
 
@@ -285,8 +280,13 @@ main { overflow-x: clip; }
   .list dt { grid-row: span 2; }
   .list dd { grid-column: 2; }
 }
-.page h2.part { margin-top: 3.5rem; font-size: min(1.5rem, 8.75vw); letter-spacing: -0.015em; }
-.page h2.part + .list { margin-top: 1rem; }
+/* The About page: each list of facts lies on its own pane of glass. */
+.panes { display: grid; gap: 1.25rem; }
+.pane { padding: min(1.5rem, 6vw) min(2rem, 6vw); border-radius: 1.5rem; }
+.pane h2 { font-size: min(1.5rem, 8.75vw); letter-spacing: -0.015em; }
+.pane .list { margin-top: 0.5rem; border-bottom: 0; }
+.pane .list > div:first-child { border-top: 0; }
+@media (min-width: 45rem) { .pane .list > div { grid-template-columns: 10.5rem minmax(0, 1fr); } }
 /* The lists of projects and articles: a title, a line, and where it leads. No lines here, space parts them. */
 .list.big { display: grid; gap: 1.25rem; margin-top: 3rem; border: 0; }
 .list.big > div { position: relative; isolation: isolate; grid-template-columns: minmax(0, 1fr); padding: min(1.5rem, 6vw) min(2rem, 6vw); border-radius: 1.5rem; }
@@ -297,6 +297,12 @@ main { overflow-x: clip; }
 .list.big p { max-width: 44rem; }
 .list.big .quiet { font-size: 1rem; }
 @media (min-width: 60rem) { .list.big > div { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: baseline; } .list.big h2 { grid-row: span 2; } }
+/* The first entry leads: it is larger, and on the list of projects it shows the picture of its demo. */
+.list.big > .first { padding-block: clamp(min(1.5rem, 6vw), 3vw, 2.5rem); }
+.list.big > .first h2 { font-size: min(clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem), 9vw); font-weight: 560; }
+.list.big > .first:has(.shot) { gap: 1.5rem var(--gap); align-items: center; }
+.list.big > .first > div { display: grid; gap: 0.5rem; }
+.list.big > .first > div h2 { grid-row: auto; }
 
 /* Things to try. The handwriting is the page, the boxes are what the machine read, the ring is what a person corrected. */
 .try { border-radius: 1.25rem; padding: clamp(min(1rem, 5vw), round(2.5vw, 1px), 1.75rem); }
@@ -357,7 +363,8 @@ main { overflow-x: clip; }
 .ask output { display: block; min-height: 3.2em; }
 
 /* Articles and the client page: one column of text. Long lines of code wrap, so nothing scrolls sideways. */
-.read { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); margin-top: 2.5rem; }
+.read { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
+.read .prose:not(:first-child) { margin-top: 2.5rem; }
 .prose { max-width: min(44rem, 100%); }
 .prose > * + * { margin-top: 1rem; }
 .prose > h2 { margin-top: 2.75rem; font-size: min(1.5rem, 8.75vw); letter-spacing: -0.015em; }
@@ -368,35 +375,36 @@ main { overflow-x: clip; }
 .prose pre { padding: 1rem; border-radius: 1rem; font-size: 1rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; }
 .prose :not(pre) > code { padding: 0.05em 0.3em; background: var(--soft); border-radius: 0.25em; font-size: 0.95em; }
 .prose pre + p { font-size: 1rem; }
-.prose table { width: 100%; border-collapse: collapse; border-bottom: 1px solid var(--hair); font-variant-numeric: tabular-nums; }
-.prose :is(th, td) { padding: 0.6rem 1rem 0.6rem 0; border-top: 1px solid var(--hair); text-align: left; vertical-align: top; font-weight: 400; }
+/* A table lies on a pane of glass. */
+.prose table { width: 100%; border-collapse: separate; border-spacing: 0; border-radius: 1.25rem; overflow: hidden; font-variant-numeric: tabular-nums; }
+.prose :is(th, td) { padding: 0.7rem min(1.25rem, 4vw); border-top: 1px solid var(--hair); text-align: left; vertical-align: top; font-weight: 400; }
 .prose thead th { border-top: 0; font-weight: 500; color: var(--quiet); }
 /* On a phone each row of a table becomes a small block. */
 @media (max-width: 480px) {
   .prose :is(table, thead, tbody, tr, th, td) { display: block; }
   .prose thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .prose tr { padding: 0.6rem 0; border-top: 1px solid var(--hair); }
+  .prose tr { padding: 0.7rem min(1.25rem, 4vw); border-top: 1px solid var(--hair); }
+  .prose tbody tr:first-child { border-top: 0; }
   .prose :is(th, td) { padding: 0; border: 0; }
   .prose td:first-child { font-weight: 500; }
   .prose td[data-label]::before { content: attr(data-label) ': '; color: var(--quiet); }
 }
 /* One quiet line under an article: how it was made. */
 .made { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--hair); max-width: 44rem; color: var(--quiet); font-size: 1rem; }
-/* From 1440 px the empty half holds a card: who wrote this, how to reach him, and the headings. It has its own column, so it never covers the text. */
+/* From a laptop on a card stands beside the text, from the title down: who wrote this, how to reach him, and the headings. It has its own column, so it never covers the text. */
 .card { display: none; }
-@media (min-width: 90rem) {
-  .read { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
-  .card { display: block; position: sticky; top: 1.5rem; max-height: calc(100vh - 3rem); overflow-y: auto; padding: 1.5rem; border-radius: 1.5rem; }
+@media (min-width: 72rem) {
+  .read { grid-template-columns: minmax(0, 44rem) minmax(17rem, 1fr); align-items: start; }
+  .card { display: block; justify-self: end; width: min(100%, 24rem); position: sticky; top: 6rem; max-height: calc(100vh - 7.5rem); overflow-y: auto; padding: 1.5rem; border-radius: 1.5rem; }
   .card > p + p:not(.acts) { margin-top: 0.5rem; color: var(--quiet); }
   .card h2 { margin-top: 2rem; font-size: 1.125rem; font-weight: 500; letter-spacing: 0; }
   .card ul { margin-top: 0.5rem; }
 }
-/* The steps of the client page: the reader's step carries the machine's mark, the checking step a person's. */
-.prose > ol.how { padding: 0; list-style: none; counter-reset: s; border-bottom: 1px solid var(--hair); }
-.how li { counter-increment: s; position: relative; margin: 0; padding: 0.75rem 0 0.75rem 3.25rem; border-top: 1px solid var(--hair); }
+/* The steps of the client page, numbered, on a pane of glass. */
+.prose > ol.how { padding: 0.25rem min(1.25rem, 4vw); list-style: none; counter-reset: s; border-radius: 1.25rem; }
+.how li { counter-increment: s; position: relative; margin: 0; padding: 0.75rem 0 0.75rem 2.25rem; border-top: 1px solid var(--hair); }
+.how li:first-child { border-top: 0; }
 .how li::after { content: counter(s) '.'; position: absolute; left: 0; top: 0.75rem; font-weight: 500; color: var(--quiet); }
-.how li.m::before { left: 1.6rem; top: calc(0.75rem + 0.45em); }
-.how li.p::before { left: 1.5rem; top: calc(0.75rem + 0.38em); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

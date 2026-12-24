@@ -18,7 +18,7 @@ const pages: { path: string; h1: string }[] = [
   { path: '/projects/one-column/', h1: 'One Column' },
   { path: '/about/', h1: 'About me' },
   { path: '/writing/', h1: 'Writing' },
-  { path: '/paper-forms-to-data/', h1: 'From paper form to checked data' },
+  { path: '/paper-forms-to-data/', h1: 'I turn your paper forms into a web app.' },
   ...published,
 ];
 
@@ -374,14 +374,15 @@ test('the page for clients has its two tables, the price pages and a letter that
   await expect(page.locator('.prose table')).toHaveCount(2);
   for (const host of ['aws.amazon.com', 'cloud.google.com', 'azure.microsoft.com']) await expect(page.locator(`.prose table a[href*="${host}"]`)).toHaveCount(1);
   const write = page.getByRole('link', { name: 'Tell me about your form' });
-  await expect(write).toHaveCount(2);
+  // At the top, in the card beside the text (from a laptop on) and in the last block.
+  await expect(write).toHaveCount(3);
   for (const a of await write.all()) expect(await a.getAttribute('href')).toMatch(/^mailto:[^?]+\?subject=A%20paper%20form&body=What%20the%20form%20is/);
   // On a phone each row of a table is a small block with its labels.
   await page.setViewportSize({ width: 390, height: 780 });
   expect(await page.locator('.prose td[data-label]').first().evaluate((td) => getComputedStyle(td, '::before').content)).toContain('Fields');
   await page.goto('/');
   await page.getByRole('link', { name: 'freelance projects' }).click();
-  await expect(page.locator('main h1')).toHaveText('From paper form to checked data');
+  await expect(page.locator('main h1')).toHaveText('I turn your paper forms into a web app.');
 });
 
 test('a picture on the home page leads to the demo it shows, and one "back" returns to the same place', async ({ page }) => {
@@ -416,12 +417,13 @@ test('the lists read well: first lines level, the five projects first, and a pho
   await page.goto('/writing/');
   for (const row of await page.locator('.list.big > div').all()) {
     const [title, text] = await Promise.all([row.locator('h2 a'), row.locator('p').first()].map((l) => l.evaluate((e) => e.getClientRects()[0].top)));
-    expect(Math.abs(title - text)).toBeLessThan(24);
+    // The first entry has larger letters, so its top lies a little higher than the text beside it. A title's second line would be 44 px away there.
+    expect(Math.abs(title - text)).toBeLessThan(/first/.test((await row.getAttribute('class')) ?? '') ? 32 : 24);
   }
   await page.setViewportSize({ width: 390, height: 780 });
   await page.goto('/projects/till-paid/');
   const y = async (s: string) => (await page.locator(s).first().boundingBox())!.y;
-  expect(await y('#try')).toBeGreaterThan(await y('.glance'));
+  expect(await y('#try')).toBeGreaterThan(await y('.cols .lead'));
   expect(await y('#try')).toBeLessThan(await y('.cols .text'));
   expect(await y('.shots')).toBeGreaterThan(await y('.cols .text'));
 });

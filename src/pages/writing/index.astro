@@ -15,8 +15,8 @@ const list = await articles();
     <h1>Writing</h1>
     <p class="lede">Faults in my own code, each with the fix and the test. And things I measured.</p>
     <div class="list big">
-      {list.map((a) => (
-        <div>
+      {list.map((a, i) => (
+        <div class:list={{ first: i === 0 }}>
           <h2><a href={a.path}>{a.data.title}</a></h2>
           <p>{a.data.description}</p>
           <p class="quiet"><time datetime={a.data.date.toISOString().slice(0, 10)}>{day(a.data.date)}</time>, about {a.about.name}</p>
