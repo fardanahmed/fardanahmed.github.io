@@ -9,6 +9,7 @@ const SENTENCE = 'I turn paperwork into web apps.';
 const pages: { path: string; h1: string }[] = [
   { path: '/', h1: SENTENCE },
   { path: '/projects/', h1: 'Projects' },
+  { path: '/privacy/', h1: 'Privacy' },
   { path: '/projects/clinical-lab-portal/', h1: 'Clinical-lab portal' },
   { path: '/projects/client-reporting-engine/', h1: 'Client-reporting engine' },
   { path: '/projects/spent-once/', h1: 'Spent Once' },

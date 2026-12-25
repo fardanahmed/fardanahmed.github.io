@@ -5,7 +5,7 @@
 @font-face { font-family: 'Libre Franklin'; src: url('../assets/fonts/libre-franklin-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: Kalam; src: url('../assets/fonts/kalam.woff2') format('woff2'); font-display: swap; }
 :root {
-  --ink: #17233f; --quiet: #46536d; --pen: #2447b5; --pen-soft: #e9eefc; --desk: #ffd43a; --note: #fff6cf; --ground: #f3f6f9; --line: #c6cfdc; --edge: #76839b; --yes: #17663a; --no: #b3261e;
+  --ink: #17233f; --quiet: #46536d; --pen: #2447b5; --pen-soft: #e9eefc; --desk: #ffd43a; --field: #cfe1f5; --note: #fff6cf; --ground: #f3f6f9; --line: #c6cfdc; --edge: #76839b; --yes: #17663a; --no: #b3261e;
   --hand: Kalam, 'Segoe Print', cursive; --mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
   /* The vw caps here and on the headings do nothing at normal letter sizes. They hold when the browser's own letter size is doubled on a phone. */
   --gap: clamp(min(1.125rem, 5.5vw), 3.4vw, 4rem); --room: clamp(3.5rem, 6.6vw, 6.5rem);
@@ -49,11 +49,11 @@ main { overflow-x: clip; }
 .foot a, .acts a:not(.btn), .list .open a, .back a, .card li a, .prose tbody th a { display: inline-block; padding-block: 0.625rem; }
 
 /* Buttons. A press goes down. */
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; max-width: 100%; padding: 0.5rem min(1.4rem, 6vw); border-radius: 0.625rem; background: var(--pen); color: #fff; font-weight: 680; text-align: center; text-decoration: none; overflow-wrap: anywhere; transition: translate 0.12s, background-color 0.12s, box-shadow 0.12s; box-shadow: 0 0.2rem 0 #16307f; }
-.btn:hover { background: #1b3890; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; max-width: 100%; padding: 0.5rem min(1.4rem, 6vw); border-radius: 0.625rem; background: var(--desk); color: var(--ink); font-weight: 680; text-align: center; text-decoration: none; overflow-wrap: anywhere; transition: translate 0.12s, background-color 0.12s, box-shadow 0.12s; box-shadow: inset 0 0 0 1.5px var(--ink), 0 0.2rem 0 var(--ink); }
+.btn:hover { background: #ffe27a; }
 .btn.line { background: #fff; color: var(--pen); box-shadow: inset 0 0 0 1.5px var(--pen); }
 .btn.line:hover { background: var(--pen-soft); }
-.btn:active { translate: 0 0.2rem; box-shadow: none; }
+.btn:active { translate: 0 0.2rem; box-shadow: inset 0 0 0 1.5px var(--ink); }
 .btn.line:active { box-shadow: inset 0 0 0 1.5px var(--pen); }
 .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; margin-top: 1.5rem; }
 .acts a:not(.btn) { font-weight: 650; }
@@ -67,7 +67,7 @@ main { overflow-x: clip; }
 .split .where { margin-top: 0.75rem; font-weight: 650; }
 .split .where a { padding-block: 0.75rem; }
 .side { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-block: 1.75rem 2rem; }
-.side::before { content: ''; position: absolute; z-index: -1; inset: 0 -100vw; background: var(--desk); }
+.side::before { content: ''; position: absolute; z-index: -1; inset: 0 -100vw; background: var(--field); }
 @media (min-width: 64rem) {
   .over .head { position: absolute; inset: 0 0 auto; z-index: 5; }
   .split > .wrap { grid-template-columns: minmax(0, 11fr) minmax(0, 12fr); min-height: clamp(34rem, 100svh - 9rem, 52rem); }
@@ -86,26 +86,26 @@ main { overflow-x: clip; }
 .scene dl > div { position: relative; padding: 0.5em 0 0.45em; border-top: 1px solid var(--line); }
 .scene dl { margin-top: 0.7em; }
 .scene dt { position: relative; font-size: max(0.875em, 0.8125rem); line-height: 1.3; color: var(--quiet); }
-.paper { width: 94%; padding: 1em 1.3em 5.2em; background: #fffefa; rotate: -2deg; box-shadow: 0 2em 3em -1.6em #6b4e0099; }
+.paper { width: 94%; padding: 1em 1.3em 5.2em; background: #fffefa; rotate: -2deg; box-shadow: 0 1px 0 #17233f33, 0 0.4em 0.55em -0.3em #17233f70; }
 .paper .tag, .app .tag { font-size: 1rem; margin-bottom: 0.2rem; }
 .paper dl > div { border-color: #8f9bb0; }
 .paper dd { position: relative; font: 1.75em/1.25 var(--hand); color: var(--pen); }
 .glass {
-  position: relative; width: 94%; margin: -4.2em 0 0 auto; padding: 0.75em; border-radius: 1.6em;
-  background: linear-gradient(140deg, #ffffffb3, #ffffff66); -webkit-backdrop-filter: blur(3px) saturate(1.3); backdrop-filter: blur(3px) saturate(1.3);
-  box-shadow: inset 0 0 0 1.5px #ffffffe6, inset 0 0.1rem 1rem #ffffff80, 0 1.8em 2.6em -1em #6b4e0099;
+  position: relative; width: 94%; margin: -4.2em 0 0 auto; padding: 0.75em; border-radius: 0.625rem;
+  background: #fff;
+  box-shadow: 0 1px 0 #17233f33, 0 0.4em 0.55em -0.3em #17233f70;
   translate: var(--tx, 0) var(--ty, 0); transition: translate 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.app { padding: 1.2em 1.4em 1.4em; background: #fff; border-radius: 0.9em; }
+.app { padding: 1.2em 1.4em 1.4em; background: #fff; border-radius: 0.5rem; }
 .app dd { font-size: 1.2em; font-weight: 680; line-height: 1.3; }
-.scene mark, .names mark { background: none; color: inherit; text-decoration: underline var(--desk) 0.16em; text-underline-offset: 0.12em; text-decoration-skip-ink: none; }
+.scene mark, .names mark { background: none; color: inherit; text-decoration: underline #9db3ea 0.16em; text-underline-offset: 0.12em; text-decoration-skip-ink: none; }
 .scene mark { text-decoration-thickness: 0.26em; }
 .told { display: flex; align-items: center; min-height: 3.2em; border-top: 1px solid var(--line); }
 .told b { color: var(--yes); }
 .app .btn { width: 100%; }
 .scene figcaption { margin-top: 1.5rem; font-size: 1rem; text-align: center; text-wrap: balance; }
 /* A line of the paper and its line in the app belong together: point at one and both light up. */
-.scene dl > div::before { content: ''; position: absolute; inset: 0 -0.5em; background: #ffe88f; border-radius: 0.3em; opacity: 0; transition: opacity 0.15s; }
+.scene dl > div::before { content: ''; position: absolute; inset: 0 -0.5em; background: var(--pen-soft); border-radius: 0.3em; opacity: 0; transition: opacity 0.15s; }
 .scene dd { position: relative; }
 .scene:has([data-r='1']:hover) [data-r='1']::before, .scene:has([data-r='2']:hover) [data-r='2']::before, .scene:has([data-r='3']:hover) [data-r='3']::before, .scene:has([data-r='4']:hover) [data-r='4']::before { opacity: 1; }
 /* One moment at the start: each line on the paper is read, and it appears in the app. */
@@ -148,7 +148,7 @@ main { overflow-x: clip; }
 .work .about > p { margin-top: 0.75rem; max-width: 32rem; }
 .work .about > .acts { margin-top: 1.25rem; }
 .work .quiet { font-size: 1rem; }
-.vis { display: grid; grid-template-rows: 1fr auto; overflow: hidden; border-radius: 1.1rem; background: var(--ground); }
+.vis { display: grid; grid-template-rows: 1fr auto; overflow: hidden; border-radius: 0.625rem; background: var(--ground); }
 .page .vis { background: #fff; }
 .show { display: grid; align-items: center; padding: clamp(min(1.25rem, 5vw), 3vw, 2.75rem); }
 .foot-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; min-height: 5rem; padding: 0.9rem clamp(min(1.25rem, 5vw), 3vw, 2.75rem); border-top: 1px solid var(--line); font-size: 1rem; }
@@ -157,7 +157,6 @@ main { overflow-x: clip; }
 .no { color: var(--no); }
 .yes { color: var(--yes); }
 @media (min-width: 64rem) { .work { grid-template-columns: 4fr 7fr; } .work .about { padding-top: 0.5rem; } }
-@media (hover: hover) { .vis:hover .sheet { translate: 0 -0.35rem; box-shadow: 0 2.2rem 2.4rem -1.5rem #17233f80; } }
 /* The lab portal: one letter, as large as it matters. */
 .names .show { padding: 0; align-items: stretch; }
 .names .show > div { padding: clamp(min(1.25rem, 5vw), 3vw, 2.75rem); }
@@ -199,7 +198,7 @@ main { overflow-x: clip; }
 .stack mark { background: #ffb000; color: inherit; border-radius: 0.1em; box-shadow: 0 0 0 0.25em #ffb000; }
 /* NexusHQ: one payment, and the press that confirms it. */
 .pay .show { background: #dbe7ff; }
-.pay .sheet { width: min(100%, 29rem); margin-inline: auto; padding: 1.3rem min(1.6rem, 5vw) 1.4rem; border-radius: 0.8rem; }
+.pay .sheet { width: min(100%, 29rem); margin-inline: auto; padding: 1.3rem min(1.6rem, 5vw) 1.4rem; border-radius: 0.625rem; }
 .pay .big { font-size: 1.75rem; font-weight: 740; letter-spacing: -0.025em; line-height: 1.3; }
 /* Review Desk: a date that can be read both ways. */
 .doubt .show { gap: 1.25rem; background: #dff0df; }
@@ -224,7 +223,7 @@ main { overflow-x: clip; }
 @media (min-width: 64rem) { .posts .wrap { grid-template-columns: 4fr 8fr; } }
 
 /* For clients: the photo, once. */
-.client { background: var(--desk); }
+.client { background: var(--field); }
 .client .wrap { display: grid; gap: 0 2rem; }
 .client .say { padding-block: var(--room); }
 .client .say > p:not([class]) { margin-top: 1.25rem; max-width: 31rem; }
@@ -249,6 +248,7 @@ main { overflow-x: clip; }
 .page h1 { font-size: min(clamp(2.5rem, 1.3rem + 4vw, 4.75rem), 11vw); letter-spacing: -0.04em; }
 .page .lede { margin-top: 1.25rem; max-width: 42rem; font-size: min(1.25rem, 6.5vw); line-height: 1.45; color: var(--quiet); }
 .page .lede + .quiet { margin-top: 1rem; }
+.page .lede + .prose { margin-top: 2.5rem; }
 .page > .back { margin-top: 2rem; font-weight: 650; }
 .text h2, .prose > h2, .facts h2 { font-size: min(1.75rem, 8.75vw); letter-spacing: -0.025em; }
 .text > h2:not(:first-child) { margin-top: 2.75rem; }
@@ -263,7 +263,7 @@ main { overflow-x: clip; }
 .glance dt { font-weight: 700; }
 @media (min-width: 64rem) { .cols { grid-template-columns: 4fr 7fr; } .shots { grid-column: 1 / -1; } }
 .shots { display: grid; gap: 2rem; justify-items: start; }
-.shots .shot { display: block; width: 100%; overflow: hidden; border-radius: 0.8rem; box-shadow: 0 0 0 1px var(--line); cursor: zoom-in; }
+.shots .shot { display: block; width: 100%; overflow: hidden; border-radius: 0.625rem; box-shadow: 0 0 0 1px var(--line); cursor: zoom-in; }
 .shots img { display: block; width: 100%; height: auto; }
 /* A phone gets the phone picture, in which the words can be read. */
 .shots .shot.phone { max-width: 20rem; }
@@ -296,7 +296,7 @@ main { overflow-x: clip; }
 @media (min-width: 64rem) { .facts { grid-template-columns: 5fr 7fr; } .facts .lead { position: sticky; top: 2rem; align-self: start; } }
 
 /* Things to try. They lie on the desk: handwriting in blue, what the machine read in its own face. */
-.try { width: min(100%, 34rem); padding: clamp(min(1.1rem, 5vw), 2vw, 1.9rem); background: #fff; border-radius: 1rem; box-shadow: 0 2rem 3rem -1.6rem #6b4e0099; }
+.try { width: min(100%, 34rem); padding: clamp(min(1.1rem, 5vw), 2vw, 1.9rem); background: #fff; border-radius: 0.625rem; box-shadow: 0 2rem 3rem -1.6rem #6b4e0099; }
 .try .say { margin-top: 1rem; }
 [data-scan] .say, [data-claim] .say, [data-read] .say, [data-date] .say { min-height: 3em; }
 .try .acts { gap: 0.625rem; margin-top: 1.25rem; }
@@ -341,7 +341,7 @@ main { overflow-x: clip; }
 .ask .in { width: 100%; height: 3.25rem; margin-top: 0.375rem; padding-inline: 0.875rem; background: #fff; border: 1.5px solid var(--edge); border-radius: 0.5rem; font-weight: 400; }
 .ask .in::placeholder { color: var(--quiet); opacity: 1; }
 .switch { display: flex !important; align-items: center; gap: 0.8125rem; min-height: 3rem; cursor: pointer; }
-.switch input { appearance: none; flex: none; width: 3.5rem; height: 2rem; border: 1.5px solid var(--edge); border-radius: 2rem; background: #fff; position: relative; cursor: pointer; transition: background 0.15s; }
+.switch input { appearance: none; flex: none; width: 3.5rem; height: 2rem; border: 1.5px solid var(--edge); border-radius: 0.625rem; background: #fff; position: relative; cursor: pointer; transition: background 0.15s; }
 .switch input::after { content: ''; position: absolute; top: 0.22rem; left: 0.22rem; width: 1.375rem; height: 1.375rem; border-radius: 50%; background: var(--edge); transition: translate 0.15s, background 0.15s; }
 .switch input:checked { background: var(--pen); border-color: var(--pen); }
 .switch input:checked::after { translate: 1.5rem 0; background: #fff; }
