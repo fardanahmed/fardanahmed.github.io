@@ -86,14 +86,14 @@ main { overflow-x: clip; }
 .scene dl > div { position: relative; padding: 0.5em 0 0.45em; border-top: 1px solid var(--line); }
 .scene dl { margin-top: 0.7em; }
 .scene dt { position: relative; font-size: max(0.875em, 0.8125rem); line-height: 1.3; color: var(--quiet); }
-.paper { width: 94%; padding: 1em 1.3em 5.2em; background: #fffefa; rotate: -2deg; box-shadow: 0 2em 3em -1.6em #17233f66; }
+.paper { width: 94%; padding: 1em 1.3em 5.2em; background: #fffefa; rotate: -2deg; box-shadow: 0 1px 0 #17233f33, 0 0.4em 0.55em -0.3em #17233f70; }
 .paper .tag, .app .tag { font-size: 1rem; margin-bottom: 0.2rem; }
 .paper dl > div { border-color: #8f9bb0; }
 .paper dd { position: relative; font: 1.75em/1.25 var(--hand); color: var(--pen); }
 .glass {
   position: relative; width: 94%; margin: -4.2em 0 0 auto; padding: 0.75em; border-radius: 0.625rem;
   background: #fff;
-  box-shadow: 0 1.8em 2.6em -1em #17233f66;
+  box-shadow: 0 1px 0 #17233f33, 0 0.4em 0.55em -0.3em #17233f70;
   translate: var(--tx, 0) var(--ty, 0); transition: translate 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .app { padding: 1.2em 1.4em 1.4em; background: #fff; border-radius: 0.5rem; }
