@@ -99,4 +99,4 @@ It mounts the docs route by itself, because the app hides it outside development
 - After `npm audit` reaches zero, run the feature that the patched package serves. The audit only tells you which versions are installed.
 - When a fault gets past the tests, add the test first and watch it fail. Then apply the fix.
 
-Recite Right has 145 tests now. The tests for sign-in and users come from the starter. The ones for quizzes, search, surah text and the routes on the docs page were added in this project. Nobody uses it yet. [The code](https://github.com/fardanahmed/recite-right) is on GitHub.
+Recite Right has more than 150 tests now. The tests for sign-in and users come from the starter. The ones for quizzes, search, surah text and the routes on the docs page were added in this project. Nobody uses it yet. [The code](https://github.com/fardanahmed/recite-right) is on GitHub.
