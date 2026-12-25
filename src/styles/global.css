@@ -98,11 +98,11 @@ main { overflow-x: clip; }
 }
 .app { padding: 1.2em 1.4em 1.4em; background: #fff; border-radius: 0.9em; }
 .app dd { font-size: 1.2em; font-weight: 680; line-height: 1.3; }
-.app mark, .names mark { background: none; color: inherit; text-decoration: underline var(--desk) 0.16em; text-underline-offset: 0.12em; text-decoration-skip-ink: none; }
+.scene mark, .names mark { background: none; color: inherit; text-decoration: underline var(--desk) 0.16em; text-underline-offset: 0.12em; text-decoration-skip-ink: none; }
 .told { display: flex; align-items: center; min-height: 3.2em; border-top: 1px solid var(--line); }
 .told b { color: var(--yes); }
 .app .btn { width: 100%; }
-.scene figcaption { margin-top: 1.5rem; font-size: 1rem; text-align: center; }
+.scene figcaption { margin-top: 1.5rem; font-size: 1rem; text-align: center; text-wrap: balance; }
 /* A line of the paper and its line in the app belong together: point at one and both light up. */
 .scene dl > div::before { content: ''; position: absolute; inset: 0 -0.5em; background: #ffe88f; border-radius: 0.3em; opacity: 0; transition: opacity 0.15s; }
 .scene dd { position: relative; }
@@ -116,7 +116,8 @@ main { overflow-x: clip; }
 @keyframes read { 0% { opacity: 0; clip-path: inset(0 100% 0 0); } 45% { opacity: 1; clip-path: inset(0); } 100% { opacity: 0; } }
 @keyframes fill { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 @media (max-width: 63.99rem) {
-  .paper [data-r='3'], .paper [data-r='4'], .sign { display: none; }
+  /* Both show the same two lines: what stands in the app has to stand on the paper. */
+  .scene [data-r='3'], .scene [data-r='4'], .sign { display: none; }
   .scene dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(7em, 100%), 1fr)); column-gap: 1em; }
   .paper dd { font-size: 1.5em; }
   .glass { padding: 0.6em; }
@@ -276,6 +277,7 @@ main { overflow-x: clip; }
 /* The link stays inline: an inline block would put the row's baseline on the last line of a long title, and the text beside it would hang low. */
 .list.big h2 a { padding-block: 0.625rem; }
 .list.big p { max-width: 44rem; }
+.list.big h2 { padding-bottom: 0.3rem; }
 .list.big .quiet { font-size: 1rem; }
 @media (min-width: 60rem) { .list.big > div { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: baseline; } .list.big h2 { grid-row: span 3; } }
 /* Under the projects: the small ones and the measurements, in two columns of plain text. */

@@ -14,7 +14,7 @@ const rows = claim
   <div class="paper">
     <p class="tag">On paper</p>
     <p class="ftitle">{claim ? 'Expense claim' : 'Order form'}</p>
-    <dl>{rows.map(([name, hand], i) => <div data-r={i + 1}><dt>{name}</dt><dd>{hand}</dd></div>)}</dl>
+    <dl>{rows.map(([name, hand], i) => <div data-r={i + 1}><dt>{name}</dt>{!claim && i === 0 ? <dd>Sa<mark>n</mark>a Malik</dd> : <dd>{hand}</dd>}</div>)}</dl>
     {claim && <p class="sign"><i></i>Approved by (signature)</p>}
   </div>
   <div class="glass">

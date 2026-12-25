@@ -277,6 +277,8 @@ test('the glass never covers the handwriting, and with reduced motion nothing on
       // Beside the paper on a computer, under its first line on a phone.
       const hand = await page.locator('.paper dd:visible').evaluateAll((all) => all.map((e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect().toJSON(); }));
       expect(hand.length, `${width} px`).toBeGreaterThan(0);
+      // What stands in the app stands on the paper too.
+      expect(await page.locator('.app dt:visible').allTextContents(), `${path} at ${width} px`).toEqual(await page.locator('.paper dt:visible').allTextContents());
       for (const h of hand) expect(h.right <= box.left + 2 || h.bottom <= box.top + 2, `${path} at ${width} px`).toBe(true);
       // The words under the picture are free.
       expect(await page.locator('.scene figcaption').evaluate((e) => e.getBoundingClientRect().top), `${path} at ${width} px`).toBeGreaterThanOrEqual(box.bottom);
@@ -318,7 +320,7 @@ test('the first screen says who I am, shows the ways on and has one filled butto
   await expect(plain.locator('main h1')).toHaveText(SENTENCE);
   await expect(plain.locator('.words .btn')).toHaveAttribute('href', '#work');
   await expect(plain.locator('.where a')).toHaveAttribute('href', '/paper-forms-to-data/');
-  await expect(plain.locator('.app dd').last()).toBeVisible();
+  await expect(plain.locator('.app dd').first()).toBeVisible();
   await expect(plain.locator('#contact')).toHaveCount(1);
   await context.close();
 });
@@ -402,7 +404,7 @@ test('the page for clients has its two tables, the price pages and a letter that
   for (const a of await write.all()) expect(await a.getAttribute('href')).toMatch(/^mailto:[^?]+\?subject=A%20paper%20form&body=What%20the%20form%20is/);
   // On a phone each row of a table is a small block with its labels.
   await page.setViewportSize({ width: 390, height: 780 });
-  expect(await page.locator('.prose td[data-label]').first().evaluate((td) => getComputedStyle(td, '::before').content)).toContain('Fields');
+  expect(await page.locator('.prose td[data-label="Fields"]').first().evaluate((td) => getComputedStyle(td, '::before').content)).toContain('Fields');
   await page.goto('/');
   await page.getByRole('link', { name: 'freelance projects' }).click();
   await expect(page.locator('main h1')).toHaveText('I turn your paper forms into a web app.');
