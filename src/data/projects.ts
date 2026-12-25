@@ -183,10 +183,11 @@ export const projects: Project[] = [
       'Three steps, three people. You can\'t decide on your own claim, and whoever approved it can\'t pay it. An administrator follows the same rules.',
       'Every step is saved with who did it, when, and a note. A rejection needs a reason.',
       'When two people press a button at the same moment, one decision counts and the other person is told.',
+      'A double click on "Send" is one claim. The database refuses the same one a second time.',
     ],
     checked: ['More than 30 tests: the rules, two people deciding at once, who can see what, and the admin pages.', 'They run on every change.'],
     state: 'It began in 2025 as a small exercise in permissions, called PBAC. I rebuilt it in December 2026. Nobody uses it at work yet.',
-    stack: 'Python, Django, SQLite',
+    stack: 'Python, Django, SQLite, PostgreSQL',
     links: [{ label: 'Open Four Eyes', href: 'https://fardanahmed.github.io/four-eyes/' }, { label: 'Code on GitHub', href: 'https://github.com/fardanahmed/four-eyes' }],
   },
 ];
