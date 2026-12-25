@@ -14,6 +14,7 @@ const pages: { path: string; h1: string }[] = [
   { path: '/projects/spent-once/', h1: 'Spent Once' },
   { path: '/projects/four-eyes/', h1: 'Four Eyes' },
   { path: '/projects/nexushq/', h1: 'NexusHQ' },
+  { path: '/projects/review-desk/', h1: 'Review Desk' },
   { path: '/projects/one-column/', h1: 'One Column' },
   { path: '/about/', h1: 'About me' },
   { path: '/writing/', h1: 'Writing' },
@@ -59,6 +60,15 @@ test('the leave form follows the rules of the real service', () => {
   expect(decide(ask)).toMatchObject({ status: 'approved', balance: 0 });
   expect(decide({ ...ask, days: 11 })).toMatchObject({ status: 'rejected', balance: 10 });
   expect(decide({ ...ask, online: false })).toMatchObject({ status: 'unclear', balance: 10 });
+});
+
+test('a date with two readings is kept as the person says', async ({ page }) => {
+  await page.goto('/projects/review-desk/');
+  const say = page.locator('[data-date] .say');
+  await page.getByRole('button', { name: '3 April 2026' }).click();
+  await expect(say).toContainText('Kept as 3 April 2026');
+  await page.getByRole('button', { name: "Can't read it" }).click();
+  await expect(say).toContainText('Nobody has to guess');
 });
 
 test('six bookings for one time leave one booked', async ({ page }) => {

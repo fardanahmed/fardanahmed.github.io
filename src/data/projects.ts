@@ -142,9 +142,9 @@ export const projects: Project[] = [
     ],
     checked: [
       'One test writes a resume, saves the PDF, reads it back and expects the same words in the same order.',
-      '15 tests cover the rules and 9 run in a real browser, on every change.',
+      '25 tests cover the rules and 15 run in a real browser, on every change.',
     ],
-    proof: '15 tests cover the rules and 9 run in a real browser.',
+    proof: '25 tests cover the rules and 15 run in a real browser.',
     state: 'Online since December 2026. I made it after checking my own resume this way.',
     stack: 'JavaScript, HTML, CSS, PDF.js, Playwright',
     links: [
@@ -152,6 +152,39 @@ export const projects: Project[] = [
       { label: 'Code on GitHub', href: 'https://github.com/fardanahmed/one-column' },
     ],
     shot: 'One Column with a two-column resume. An orange line jumps between the columns, and a list above it names five things to look at.',
+  },
+  {
+    slug: 'review-desk',
+    name: 'Review Desk',
+    line: 'Software reads the document. A person checks only what it wasn\'t sure about.',
+    description:
+      'How I built Review Desk, for documents that Textract, Azure, Google or Tesseract has read. A person checks only the fields the software was unsure of.',
+    problem: [
+      'Software that reads forms gets some fields wrong. It says how sure it is about each one, and somebody still needs a screen to check the doubtful ones. Amazon had such a screen and has closed it to new customers.',
+    ],
+    built: [
+      'It opens what Amazon Textract, Azure Document Intelligence, Google Document AI or Tesseract has read, beside the page it came from.',
+      'A person is asked about the fields the software was unsure of, the ones it left empty, and dates with two readings like 03/04/2026.',
+      'A few of the sure fields are picked at random and checked too, because software can be sure and wrong. On the demo form it read 24 parcels as 29 and was 89 % sure.',
+      'For a field that matters, two different people have to give the same answer.',
+      'Every answer is kept with what was read, who checked it and when. The result comes out as JSON or CSV.',
+      'It all runs in the browser. Nothing is uploaded and there is no account.',
+    ],
+    checked: [
+      'More than 80 automated tests run on every change. More than half of them use the pages in a real browser.',
+      'The mistakes on the demo forms are real ones: Tesseract read six made-up forms and got 28 of 58 fields exactly right.',
+      'The tests also read sample files published by Amazon, Azure and Google. No company\'s own documents were used.',
+    ],
+    proof: 'More than 80 automated tests. The mistakes on its demo forms were really made by a text reader.',
+    state: 'Online since December 2026. Nobody uses it at work yet.',
+    stack: 'Astro, React, TypeScript, PDF.js, Tesseract, Playwright',
+    links: [
+      { label: 'Open Review Desk', href: 'https://fardanahmed.github.io/review-desk/' },
+      { label: 'Check your own file', href: 'https://fardanahmed.github.io/review-desk/viewer/' },
+      { label: 'Code on GitHub', href: 'https://github.com/fardanahmed/review-desk' },
+    ],
+    shot: 'The open desk. On the left a delivery note with three marked fields, on the right the question for the receiver, which the software was 64 % sure about, and the fields that went through without a person.',
+    shotPhone: 'Review Desk on a phone. The handwritten date 03/04/2026 with the question which date it is, and three answers to press.',
   },
   {
     slug: 'four-eyes',
@@ -178,7 +211,8 @@ export const projects: Project[] = [
 const first = ['clinical-lab-portal', 'four-eyes', 'spent-once', 'client-reporting-engine'];
 projects.sort((a, b) => (first.indexOf(a.slug) + 1 || 9) - (first.indexOf(b.slug) + 1 || 9));
 
-export const smaller = [
+// `measured`: a test series with an article of its own. The home page leaves those to the articles.
+export const smaller: { name: string; text: string; href?: string; measured?: true }[] = [
   {
     name: 'Cloud and code audit, ReliablyME',
     text: 'Audited the Azure account and 56 repositories, then planned the move of 8+ servers. The findings stay with the company.',
@@ -192,20 +226,24 @@ export const smaller = [
     name: "Tesseract's confidence, measured",
     text: 'How often is a text reader right when it says it is sure? 12,800 words, checked against what was on the page.',
     href: 'https://github.com/fardanahmed/tesseract-confidence',
+    measured: true,
   },
   {
     name: 'Seven ways to read a PDF form',
     text: 'A filled-in form with 14 fields, read in seven ways. Two got every field. None noticed when a field and the page showed different totals.',
     href: 'https://github.com/fardanahmed/pdf-form-fields',
+    measured: true,
   },
   {
     name: 'Day or month',
     text: 'Is 03/04/2026 in March or in April? 17 date readers and every day of a year. Only one got both ways of writing right.',
     href: 'https://github.com/fardanahmed/day-or-month',
+    measured: true,
   },
   {
     name: 'Comma or point',
     text: 'Is 1.234 one or one thousand? 28 number readers, 1,000 amounts, five countries. When the cents are missing, 22 of them get German amounts wrong and say nothing.',
     href: 'https://github.com/fardanahmed/comma-or-point',
+    measured: true,
   },
 ];
