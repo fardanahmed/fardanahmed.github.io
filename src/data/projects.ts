@@ -220,6 +220,12 @@ export const smaller: { name: string; text: string; href?: string; measured?: tr
     measured: true,
   },
   {
+    name: 'No double booking',
+    text: 'Ten people want one room at the same moment. Nine ways to stop it in PostgreSQL, 500 times each. Four of them let two people in.',
+    href: 'https://github.com/fardanahmed/no-double-booking',
+    measured: true,
+  },
+  {
     name: 'Handwritten numbers',
     text: '60 people wrote 1,680 numbers on real forms. Tesseract read 18 % of them right, PP-OCRv6 94 %. And what a person still has to check.',
     href: 'https://github.com/fardanahmed/handwritten-numbers',
