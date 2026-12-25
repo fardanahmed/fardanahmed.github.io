@@ -11,18 +11,28 @@ import Contact from '../../components/Contact.astro';
     <div class="facts">
     <div class="lead">
     <h1>About me</h1>
-    <p class="lede">I started in 2019, writing browser automation in C# and Selenium. Then I studied computer science part-time while working.</p>
-    <p class="lede">Now I build web products from the database to the page. I am open to remote roles and to relocation.</p>
+    <p class="lede">I started in 2019 with C# programs that sign in to US insurance portals and check policies in bulk. My computer science degree was part-time, online, and finished in April 2026.</p>
+    <p class="lede">Now I build whole web apps, mostly ones that replace paperwork.</p>
     <p class="acts"><a class="btn" href={`${import.meta.env.BASE_URL}Fardan-Ahmed-Khan-resume.pdf`}>Resume (PDF)</a></p>
     </div>
     <div class="panes">
+    <section aria-labelledby="hiring">
+    <h2 id="hiring">If you are hiring</h2>
+    <dl class="list">
+      <div><dt>Role</dt><dd>Full-stack or backend, TypeScript first. I fit best where documents have to become data: claims, lab forms, invoices.</dd></div>
+      <div><dt>Remote</dt><dd>As a contractor. Online until 20:00 UTC, which is 01:00 in Lahore.</dd></div>
+      <div><dt>On site</dt><dd>I am ready to move. I would need a work visa.</dd></div>
+      <div><dt>Start</dt><dd>Remote: 30 days after we agree. On site: that, plus the time a visa takes.</dd></div>
+      <div><dt>Code to read</dt><dd><a href="https://github.com/fardanahmed/nexushq-backend">The booking API</a> and <a href="https://github.com/fardanahmed/spent-once">the leave-request service</a>.</dd></div>
+    </dl>
+    </section>
     <section aria-labelledby="work">
     <h2 id="work">Work</h2>
     <dl class="list">
-      <div><dt>Sep 2026 to present</dt><dd>Contract Web Developer for a hospitality marketing agency in the USA. I built the reporting engine and move WordPress sites to Webflow.</dd></div>
-      <div><dt>Feb 2026 to present</dt><dd>Software Engineer at Averywell, part-time. I joined through an internship programme and built the lab portal.</dd></div>
-      <div><dt>Jan to Feb 2026</dt><dd>Cloud and Security Intern at ReliablyME. I did the cloud and code audit.</dd></div>
-      <div><dt>2019 to 2021</dt><dd>Junior Software Developer at CAA Financial. I automated six insurance carriers' portals in C# and Selenium.</dd></div>
+      <div><dt>Sep 2026 to present</dt><dd>Contract Web Developer for a hospitality marketing agency in the USA. I built the program behind its monthly client reports, and I move websites from WordPress to Webflow.</dd></div>
+      <div><dt>Feb 2026 to present</dt><dd>Software Engineer at Averywell, part-time. I joined through an internship programme and am the only developer of its lab portal, which is on a test server.</dd></div>
+      <div><dt>Jan to Feb 2026</dt><dd>Cloud and Security Intern at ReliablyME. I audited the cloud account and 56 repositories.</dd></div>
+      <div><dt>2019 to 2021</dt><dd>Junior Software Developer at CAA Financial. I automated six US insurance carriers' portals in C# and Selenium.</dd></div>
     </dl>
     </section>
     <section aria-labelledby="study">
@@ -39,7 +49,7 @@ import Contact from '../../components/Contact.astro';
       <div><dt>Cloud and CI</dt><dd>Azure, Docker, GitHub Actions.</dd></div>
       <div><dt>Testing</dt><dd>Playwright, Vitest, Jest, Selenium.</dd></div>
       <div><dt>AI</dt><dd>Azure Document Intelligence (OCR), Gemini API, Claude Code, MCP servers.</dd></div>
-      <div><dt>How I work</dt><dd>I use AI tools for code and text. What I show here was run, and the code is linked where it is public.</dd></div>
+      <div><dt>How I work</dt><dd>I use AI tools for code and text. AI agents write much of the code in my projects. I decide what gets built and what gets thrown out, and nothing goes live before the tests pass.</dd></div>
     </dl>
     </section>
     </div>
