@@ -178,13 +178,11 @@ test('the home page says where I work, in the words of the About page', async ({
   for (const line of lines) expect(about).toContain(line.replace(/, 2026$/, ''));
 });
 
-test('a project page shows three facts, and the list of projects names what each is built with', async ({ page }) => {
+test('a project page shows two facts, and the list of projects names what each is built with', async ({ page }) => {
   for (const p of projects) {
     await page.goto(`/projects/${p.slug}/`);
-    await expect(page.locator('.glance dt')).toHaveText(['Built with', 'Checked', 'Where it stands']);
-    await expect(page.locator('.glance dd').nth(1)).toHaveText(p.proof);
-    // A number in the proof line is also in the list of checks, so the two cannot drift apart.
-    for (const n of p.proof.match(/\d+/g) ?? []) expect(p.checked.join(' '), `${p.name}: ${n}`).toContain(n);
+    await expect(page.locator('.glance dt')).toHaveText(['Built with', 'Where it stands']);
+    await expect(page.locator('.glance dd').nth(1)).toHaveText(p.state);
   }
   await page.goto('/projects/');
   for (const p of projects) await expect(page.locator('.work', { has: page.getByRole('heading', { name: p.name }) })).toContainText(p.stack);

@@ -92,12 +92,10 @@ main { overflow-x: clip; }
 .paper dd { position: relative; font: 1.75em/1.25 var(--hand); color: var(--pen); }
 .glass {
   position: relative; width: 94%; margin: -4.2em 0 0 auto; padding: 0.75em; border-radius: 1.6em;
-  background: linear-gradient(140deg, #ffffffb3, #ffffff66); -webkit-backdrop-filter: blur(8px) saturate(1.3); backdrop-filter: blur(8px) saturate(1.3);
+  background: linear-gradient(140deg, #ffffffb3, #ffffff66); -webkit-backdrop-filter: blur(3px) saturate(1.3); backdrop-filter: blur(3px) saturate(1.3);
   box-shadow: inset 0 0 0 1.5px #ffffffe6, inset 0 0.1rem 1rem #ffffff80, 0 1.8em 2.6em -1em #6b4e0099;
   translate: var(--tx, 0) var(--ty, 0); transition: translate 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-/* Chrome can bend what lies behind the glass (scripts/glass.ts). The other browsers show it frosted. */
-.bends .glass { backdrop-filter: url(#bend) blur(2px) saturate(1.3); }
 .app { padding: 1.2em 1.4em 1.4em; background: #fff; border-radius: 0.9em; }
 .app dd { font-size: 1.2em; font-weight: 680; line-height: 1.3; }
 .app mark, .names mark { background: none; color: inherit; text-decoration: underline var(--desk) 0.16em; text-underline-offset: 0.12em; text-decoration-skip-ink: none; }
@@ -136,7 +134,7 @@ main { overflow-x: clip; }
 }
 .sign { padding-top: 0.2em; font-size: 0.875em; color: var(--quiet); }
 .sign i { display: block; height: 4em; margin-bottom: 0.4em; border-bottom: 1.5px solid var(--ink); }
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { .glass, .bends .glass { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 0 0 2px var(--edge); } }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { .glass { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 0 0 2px var(--edge); } }
 
 /* A project as a row: name and line on the left, on the right what it does. One shape for all of them. */
 .works { padding-block: var(--room); background: #fff; }
