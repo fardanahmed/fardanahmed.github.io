@@ -27,6 +27,7 @@ export const projects: Project[] = [
       'A student picks a time and pays the tutor directly. The time is held while they pay.',
       'The student sends the transaction ID. The tutor checks their own account and confirms. NexusHQ never touches the money.',
       'The database refuses a second booking that overlaps a live one, so two people can\'t get the same time.',
+      'When the connection drops and the student presses the button again, it\'s still one booking.',
       'Tutors can add weekly lessons, move a lesson, take days off and see how many people open their page.',
       'The tutor gets a notification when a student books, pays or cancels. A private link shows the lessons in the tutor\'s own calendar.',
       'Many tutors here charge by the month, so the app also shows who has not paid, writes the WhatsApp reminder and makes the receipt when the fee is in.',
@@ -79,7 +80,7 @@ export const projects: Project[] = [
       'Another system owns the leave balance. Sometimes it books the days and the line drops before the answer arrives. Call that an error, and the person sends it again and loses the days twice.',
     ],
     built: [
-      'A lost answer is "not clear yet". The days are held, and the HR system is asked again with the same reference until it says yes or no.',
+      'A lost answer is "not clear yet". The days are held, and the HR system is asked again with the same reference until it says yes or no. After an hour without an answer it calls for a person.',
       'The sender picks the request id, so pressing send ten times is still one booking.',
       'The days left are worked out from the requests, not stored a second time, so the two can\'t drift apart.',
       'PostgreSQL itself refuses a second leave on the same day, so that holds when two requests arrive together.',
@@ -209,7 +210,7 @@ export const projects: Project[] = [
       'A Django app for expense claims: one person sends it in, a second approves it and a third pays it. Every step is on record. More than 30 tests.',
     problem: ['Many approval tools check one thing: may this person approve? Then the person who may approve sends in a claim, and approves it.'],
     built: [
-      'Three steps, three people. You can\'t decide on your own claim, and whoever approved it can\'t pay it. An administrator follows the same rules.',
+      'Three steps, three people. You can\'t decide on your own claim, and whoever entered or approved it can\'t pay it. An administrator follows the same rules.',
       'Every step is saved with who did it, when, and a note. A rejection needs a reason.',
       'When two people press a button at the same moment, one decision counts and the other person is told.',
       'A double click on "Send" is one claim. The database refuses the same one a second time.',

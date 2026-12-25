@@ -65,7 +65,7 @@ While a request is unclear, its days are held. The person sees them as waiting a
 
 ## Ask again with the same reference
 
-An unclear request has to end as a yes or a no. Every 30 seconds a job asks the HR system again about each open one.
+An unclear request has to end as a yes or a no. Every 30 seconds a job asks the HR system again about each open one. After an hour without an answer it asks once an hour, and the request is marked: a person has to look.
 
 Asking again is safe because of one detail. The HR system gets the request's id as a reference, and it books each reference once. When the same reference arrives a second time, it answers for the booking it already made. Payment APIs call this an idempotency key.
 
@@ -148,7 +148,7 @@ Amir has 12 days and asks for 2. After the hang-up, the HR system has booked the
 - A call to another system has three outcomes: yes, no, and not known yet. Save the third one as its own status.
 - Hold what is at stake while you don't know.
 - Send a reference the other system can recognise, made by whoever started the request.
-- Ask again until the answer is clear, and treat a strange answer like no answer.
+- Ask again until the answer is clear, and treat a strange answer like no answer. After a while, call a person.
 - Test with a fake that does the work and then drops the connection.
 
 Spent Once is small. It has no sign-in, it runs on one server, and the HR system in it is a pretend one. Nobody uses it at work. The [code, with more than 50 tests,](https://github.com/fardanahmed/spent-once) is on GitHub. The leave form on [the first page of this site](https://fardanahmed.github.io/) follows the same rules, and you can switch its HR system off.
