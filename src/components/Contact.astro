@@ -1,18 +1,21 @@
 ---
-// The person: the last block of every page, on the ground of the first screen. One filled button, the other ways are plain links.
+// The person: the last block of every page. One filled button, the other ways are plain links. The slot "facts" stands beside it.
 interface Props { title?: string; write?: { label: string; href: string } }
 const { title = 'Hiring? Write to me.', write } = Astro.props;
 ---
 
 <section class="person" aria-labelledby="contact">
   <div class="wrap">
-    <h2 id="contact">{title}</h2>
-    <slot><p class="lede">I'm looking for a full-stack or backend role, remote or with relocation. I'm in Lahore, Pakistan.</p></slot>
-    <div class="acts">
-      {write ? <a class="btn" href={write.href}>{write.label}</a> : <a class="btn" href="mailto:fardanijaz@gmail.com">fardanijaz@gmail.com</a>}
-      <a href={`${import.meta.env.BASE_URL}Fardan-Ahmed-Khan-resume.pdf`}>Read my resume (PDF)</a>
-      <a href="https://linkedin.com/in/fardan-ahmed">Message me on LinkedIn</a>
-      <a href="https://github.com/fardanahmed">See my code on GitHub</a>
+    <div>
+      <h2 id="contact">{title}</h2>
+      <slot><p class="lede">I'm looking for a full-stack or backend role, remote or with relocation. I'm in Lahore, Pakistan.</p></slot>
+      <div class="acts">
+        {write ? <a class="btn" href={write.href}>{write.label}</a> : <a class="btn" href="mailto:fardanijaz@gmail.com">fardanijaz@gmail.com</a>}
+        <a href={`${import.meta.env.BASE_URL}Fardan-Ahmed-Khan-resume.pdf`}>Read my resume (PDF)</a>
+        <a href="https://linkedin.com/in/fardan-ahmed">Message me on LinkedIn</a>
+        <a href="https://github.com/fardanahmed">See my code on GitHub</a>
+      </div>
     </div>
+    <slot name="facts" />
   </div>
 </section>

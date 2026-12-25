@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
-import archivo from '@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2?url';
-import hand from '@fontsource/reenie-beanie/files/reenie-beanie-latin-400-normal.woff2?url';
+import letters from '../assets/fonts/libre-franklin-latin-wght-normal.woff2?url';
+import hand from '../assets/fonts/kalam.woff2?url';
 
 interface Props {
   title: string;
@@ -12,10 +12,10 @@ interface Props {
   // The picture a shared link shows. Each project and article has its own in public/og/.
   image?: string;
   article?: boolean;
-  // The home page: its first screen has the handwriting of the paper form.
-  ground?: boolean;
+  // The first screen is split, words and desk: the header lies over it, and the desk may show handwriting.
+  over?: boolean;
 }
-const { title, description, schema, noindex, image = '/og.png', article, ground } = Astro.props;
+const { title, description, schema, noindex, image = '/og.png', article, over } = Astro.props;
 const path = Astro.url.pathname;
 // Prefixes the base path, so links keep working when the site is served from /<repo>/ on GitHub Pages.
 const to = (href: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + href;
@@ -44,12 +44,12 @@ const isActive = (href: string) => path.startsWith(to(href));
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <link rel="alternate" type="application/rss+xml" title="Writing by Fardan Ahmed Khan" href={to('/rss.xml')} />
-    <link rel="preload" href={archivo} as="font" type="font/woff2" crossorigin />
-    {ground && <link rel="preload" href={hand} as="font" type="font/woff2" crossorigin />}
-    <meta name="theme-color" content="#edf5fb" />
+    <link rel="preload" href={letters} as="font" type="font/woff2" crossorigin />
+    {over && <link rel="preload" href={hand} as="font" type="font/woff2" crossorigin />}
+    <meta name="theme-color" content="#f3f6f9" />
     {schema && <script type="application/ld+json" is:inline set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />}
   </head>
-  <body>
+  <body class:list={[over && 'over']}>
     <a href="#main" class="btn sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-30">Skip to content</a>
     <header class="head">
     <div class="wrap top">
@@ -75,8 +75,5 @@ const isActive = (href: string) => path.startsWith(to(href));
       </nav>
       <p>© {new Date().getFullYear()} Fardan Ahmed Khan</p>
     </footer>
-    <script>
-      import '../scripts/glass';
-    </script>
   </body>
 </html>

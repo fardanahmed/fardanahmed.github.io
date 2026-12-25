@@ -49,19 +49,19 @@ for (const box of document.querySelectorAll<HTMLElement>('[data-claim]')) {
   const say = box.querySelector<HTMLElement>('.say')!;
   let approvedBy = '';
   let paid = false;
+  // The refusals are the app's own words (accounts/models.py, why_not), in the order in which it checks.
   const act = (who: string, action: string) => {
-    if (paid) return 'This one is finished. A decision cannot be changed.';
-    if (who === 'Amir') return 'Refused. This is your own expense, so someone else has to do it.';
+    if (paid) return 'Refused. This expense is reimbursed.';
+    if ((action === 'approve') === Boolean(approvedBy)) return `Refused. This expense is ${approvedBy ? 'approved' : 'pending'}.`;
+    if (who === (action === 'approve' ? 'Noor' : 'Bilal')) return 'Refused. You do not have the permission for this.';
+    if (who === 'Bilal') return 'Refused. This is your own expense. Someone else has to decide.';
     if (action === 'approve') {
-      if (approvedBy) return `Already approved by ${approvedBy}. A decision cannot be changed.`;
-      if (who !== 'Bilal') return 'Refused. Noor may pay, but not approve.';
       approvedBy = who;
-      return 'Approved by Bilal. Now someone else has to pay it.';
+      return `Approved by ${who}. Now someone else has to pay it.`;
     }
-    if (!approvedBy) return 'Refused. Nobody has approved it yet.';
-    if (who === approvedBy) return 'Refused. You approved it, so you cannot pay it as well.';
+    if (who === approvedBy) return 'Refused. You approved this expense. Someone else has to pay it.';
     paid = true;
-    return 'Paid back by Noor. Three people saw it, and all three are on record.';
+    return `Paid back by ${who}. Three people saw it, and all three are on record.`;
   };
   box.addEventListener('click', (e) => {
     const button = (e.target as Element).closest<HTMLButtonElement>('button');
@@ -77,9 +77,9 @@ for (const box of document.querySelectorAll<HTMLElement>('[data-read]')) {
     cv.classList.toggle('two', two);
     // Software reads row by row, so in two columns it goes left, right, left, right.
     const read = two ? [0, 3, 1, 4, 2, 5] : [0, 1, 2, 3, 4, 5];
-    const points = read.map((_, i) => (two ? [3 + (i % 2) * 50, (Math.floor(i / 2) + 0.5) * (100 / 3)] : [3, (i + 0.5) * (100 / 6)]));
-    cv.querySelector('path')!.setAttribute('d', `M${points.map((p) => p.join(' ')).join('L')}`);
-    box.querySelector('.say')!.textContent = `Software gets: ${read.map((i) => lines[i].textContent).join(' ')}`;
+    const say = box.querySelector('.say')!;
+    say.textContent = 'Software gets:';
+    for (const i of read) say.append(' ', ...[...lines[i].childNodes].map((n) => n.cloneNode(true)));
   };
   box.addEventListener('change', show);
   show();

@@ -1,14 +1,9 @@
 ---
-import type { ImageMetadata } from 'astro';
-import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Contact from '../../components/Contact.astro';
+import Work from '../../components/Work.astro';
 import { projects, smaller } from '../../data/projects';
 
-const shots = import.meta.glob<{ default: ImageMetadata }>('../../assets/shots/*-proof.png', { eager: true });
-const [first, ...rest] = projects;
-const [x, y, w, h] = first.picture!.field;
-const to = (slug: string) => `${import.meta.env.BASE_URL}projects/${slug}/`;
 ---
 
 <Base
@@ -17,29 +12,13 @@ const to = (slug: string) => `${import.meta.env.BASE_URL}projects/${slug}/`;
 >
   <div class="wrap page">
     <h1>Projects</h1>
-    <div class="list big">
-      {/* The first project leads, with the picture of its demo and a drop of glass on the field to look at. */}
-      <div class="first">
-        <div>
-          <h2><a href={to(first.slug)}>{first.name}</a></h2>
-          <p>{first.line}</p>
-          <p class="open">{first.links.length ? first.links.map((l) => <a href={l.href}>{l.label}</a>) : 'Private work'}</p>
-        </div>
-        <a class="shot" href={`${to(first.slug)}#try`}>
-          <Image src={shots[`../../assets/shots/${first.slug}-proof.png`].default} alt={first.picture!.alt} widths={[480, 800, 1200]} sizes="(min-width: 60rem) 45vw, 92vw" />
-          <span class="pen" style={`left:${x}%;top:${y}%;width:${w}%;height:${h}%`}></span>
-        </a>
-      </div>
-      {rest.map((p) => (
-        <div>
-          <h2><a href={to(p.slug)}>{p.name}</a></h2>
-          <p>{p.line}</p>
-          <p class="open">{p.links.length ? p.links.map((l) => <a href={l.href}>{l.label}</a>) : 'Private work'}</p>
-        </div>
-      ))}
+    <p class="hint">Names and numbers in the examples are made up.</p>
+    {projects.map((p) => <Work slug={p.slug} level="h2" stack />)}
+    <h2>Smaller work and measurements</h2>
+    <div class="small">
       {smaller.map((s) => (
         <div>
-          <h2>{s.href ? <a href={s.href}>{s.name}</a> : s.name}</h2>
+          <h3>{s.href ? <a href={s.href}>{s.name}</a> : s.name}</h3>
           <p>{s.text}</p>
         </div>
       ))}
@@ -47,3 +26,7 @@ const to = (slug: string) => `${import.meta.env.BASE_URL}projects/${slug}/`;
   </div>
   <Contact />
 </Base>
+
+<script>
+  import '../../scripts/scene';
+</script>

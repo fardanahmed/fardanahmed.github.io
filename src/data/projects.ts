@@ -6,13 +6,11 @@ export interface Project {
   problem: string[];
   built: string[];
   checked: string[];
-  // One line of proof: the home sheet and the facts under the title of the project page both print it.
+  // One line of proof, among the facts under the title of the project page.
   proof: string;
   state: string;
   stack: string;
   links: { label: string; href: string }[];
-  // The home page's picture (src/assets/shots/<slug>-proof.png): what it shows, and where the one field that matters stands, in percent of the picture (left, top, width, height).
-  picture?: { alt: string; field: [number, number, number, number] };
   // Describes the picture in src/assets/shots, for people who can't see it.
   shot?: string;
   // The same for the phone picture (<slug>-phone.png), which phones get in its place.
@@ -63,7 +61,6 @@ export const projects: Project[] = [
     slug: 'client-reporting-engine',
     name: 'Client-reporting engine',
     line: 'One monthly report per hotel, put together from its revenue and six marketing sources. If a number is missing, the report says why.',
-    picture: { alt: 'A sample monthly report with made-up numbers. The source for ad clicks is unticked, and its line says: Missing, Google Ads sent no data for this month.', field: [50, 31, 46.7, 24.3] },
     description:
       'A TypeScript reporting engine that joins hotel revenue with six marketing sources and labels every missing figure with its reason.',
     problem: [
@@ -83,7 +80,6 @@ export const projects: Project[] = [
     slug: 'spent-once',
     name: 'Spent Once',
     line: 'Leave requests for staff. The days are never booked twice, even when the HR system hangs up halfway.',
-    picture: { alt: 'The leave form of Spent Once with the HR system switched off. A request for 3 days was sent, and its line in the list says: Not clear yet.', field: [3.3, 86.6, 93.5, 9.9] },
     description:
       'A NestJS leave-request service that never books a day twice, even when the HR system books it and hangs up before it answers. More than 50 tests.',
     problem: [
@@ -105,7 +101,6 @@ export const projects: Project[] = [
     slug: 'clinical-lab-portal',
     name: 'Clinical-lab portal',
     line: 'Handwritten order forms become patient records. Software reads the form, and staff check every field beside the scan before it is saved.',
-    picture: { alt: 'The demo of the lab portal. A handwritten order form, and beside it the fields the app filled in: patient, sample and date. The date is the one to correct.', field: [51.9, 61.2, 44.8, 16.1] },
     description:
       'How I built an OCR portal for a clinical lab: Azure reads the paper order form, staff check each field beside the scan, then it is saved.',
     problem: [
@@ -152,6 +147,7 @@ export const projects: Project[] = [
       { label: 'Code on GitHub', href: 'https://github.com/fardanahmed/one-column' },
     ],
     shot: 'One Column with a two-column resume. An orange line jumps between the columns, and beside it stands the text that software gets, with the lines of two projects mixed.',
+    shotPhone: 'One Column on a phone: the text that software gets from a resume in two columns. The lines of two projects take turns, and every second line is marked in orange.',
   },
   {
     slug: 'review-desk',
@@ -190,7 +186,6 @@ export const projects: Project[] = [
     slug: 'four-eyes',
     name: 'Four Eyes',
     line: 'Expense claims with approval. Nobody can approve their own claim, the boss included.',
-    picture: { alt: 'The demo of Four Eyes. Amir, who sent the expense in, pressed Approve. The answer says: Refused. This is your own expense, so someone else has to do it.', field: [3.3, 81.3, 93.5, 14.3] },
     description:
       'A Django app for expense claims: one person sends it in, a second approves it and a third pays it. Every step is on record. More than 30 tests.',
     problem: ['Many approval tools check one thing: may this person approve? Then the person who may approve sends in a claim, and approves it.'],
@@ -207,7 +202,7 @@ export const projects: Project[] = [
   },
 ];
 
-// The order on the home page and in the list of projects: first the four that turn a paper process into an app.
+// The order in the list of projects: first the four that turn a paper process into an app.
 const first = ['clinical-lab-portal', 'four-eyes', 'spent-once', 'client-reporting-engine'];
 projects.sort((a, b) => (first.indexOf(a.slug) + 1 || 9) - (first.indexOf(b.slug) + 1 || 9));
 

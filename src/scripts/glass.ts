@@ -1,4 +1,4 @@
-// The record of the first screen as real glass, and the light that follows the pointer on the panes. Nothing here is needed to read or use the page.
+// The frame of the app as real glass. Nothing here is needed to read or use the page.
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const pointer = matchMedia('(hover: hover)').matches;
 
@@ -26,29 +26,18 @@ function bend(w: number, h: number, r: number) {
   document.body.insertAdjacentHTML('beforeend', `<svg aria-hidden="true" width="0" height="0" style="position:absolute"><filter id="bend" ${size} filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="${canvas.toDataURL()}" ${size} preserveAspectRatio="none" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" scale="90" xChannelSelector="R" yChannelSelector="G"/></filter></svg>`);
 }
 
-const record = document.querySelector<HTMLElement>('.record');
+const glass = document.querySelector<HTMLElement>('.glass');
 // Only Chrome and its relatives bend a background, and the others can't be asked: they accept the rule and show nothing. userAgentData exists in the first kind only.
-if (record && 'userAgentData' in navigator)
+if (glass && 'userAgentData' in navigator)
   new ResizeObserver(() => {
-    bend(record.offsetWidth, record.offsetHeight, parseFloat(getComputedStyle(record).borderTopLeftRadius));
+    bend(glass.offsetWidth, glass.offsetHeight, parseFloat(getComputedStyle(glass).borderTopLeftRadius));
     document.documentElement.classList.add('bends');
-  }).observe(record);
+  }).observe(glass);
 
 // The glass floats: it gives way a little to the pointer, so the paper moves behind it.
-const scene = record?.closest<HTMLElement>('.hero');
-if (record && scene && pointer && !calm) {
-  const go = (x: number, y: number) => (record.style.setProperty('--tx', `${x}px`), record.style.setProperty('--ty', `${y}px`));
+const scene = glass?.closest<HTMLElement>('.side');
+if (glass && scene && pointer && !calm) {
+  const go = (x: number, y: number) => (glass.style.setProperty('--tx', `${x}px`), glass.style.setProperty('--ty', `${y}px`));
   scene.addEventListener('pointermove', (e) => go((e.clientX / innerWidth - 0.5) * -28, (e.clientY / innerHeight - 0.5) * -20));
   scene.addEventListener('pointerleave', () => go(0, 0));
 }
-
-if (pointer)
-  for (const pane of document.querySelectorAll<HTMLElement>('.proof, .rows li, .list.big > div')) {
-    const light = pane.appendChild(document.createElement('span'));
-    light.className = 'sheen';
-    pane.addEventListener('pointermove', (e) => {
-      const box = pane.getBoundingClientRect();
-      light.style.setProperty('--x', `${e.clientX - box.left}px`);
-      light.style.setProperty('--y', `${e.clientY - box.top}px`);
-    });
-  }

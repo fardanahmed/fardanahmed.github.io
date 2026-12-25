@@ -1,0 +1,137 @@
+---
+// One project: its name and a line on the left, on the right the one thing it does, shown with real words so it can be read on every screen.
+// A press shows what comes after it, the next press goes back (scripts/scene.ts).
+import { projects } from '../data/projects';
+
+interface Props { slug: string; level: 'h2' | 'h3'; stack?: boolean }
+const { slug, level: Name, stack } = Astro.props;
+const p = projects.find((x) => x.slug === slug)!;
+const page = `${import.meta.env.BASE_URL}projects/${slug}/`;
+// The first address, and on the list of projects the code too. All of them are on the project's own page.
+const code = p.links.find((l) => l.label.endsWith('ode on GitHub'));
+const links = stack ? [p.links[0], code] : p.links.slice(0, 1);
+
+// A small resume in two columns, line by line.
+const left = ['Work', 'Teacher', 'City School', '2022 to 2026'];
+const right = ['Skills', 'First aid', 'French', 'Driving licence'];
+---
+
+<article class="work">
+  <div class="about">
+    <Name><a href={page}>{p.name}</a></Name>
+    <p>{p.line}</p>
+    {stack && <p class="quiet">{p.stack}</p>}
+    <p class="acts">
+      {links.map((l, i) => l && <a class:list={[i === 0 && 'btn line']} href={l.href}>{l === code ? 'Code on GitHub' : l.label}</a>)}
+      <a href={page} aria-label={`How I built it: ${p.name}`}>How I built it</a>
+    </p>
+    {!p.links.length && <p class="quiet">Private work, so there is no public link.</p>}
+  </div>
+
+  {slug === 'clinical-lab-portal' && (
+    <div class="vis names" data-swap>
+      <div class="show">
+        <div class="note"><p>On the form</p><p class="pen">Sa<mark>n</mark>a Malik</p></div>
+        <div class="typed"><p>What the software read</p><p><span data-before>Sa<mark>r</mark>a Malik</span><span data-after hidden>Sana Malik</span></p></div>
+      </div>
+      <div class="foot-bar">
+        <button class="btn line" type="button"><span data-before>Correct it</span><span data-after hidden>Start again</span></button>
+        <p role="status"><span data-before>One wrong letter is another patient.</span><span data-after hidden>Corrected. In the portal, staff do this before the record is saved.</span></p>
+      </div>
+    </div>
+  )}
+
+  {slug === 'four-eyes' && (
+    <div class="vis slip" data-swap>
+      <div class="show">
+        <dl class="sheet">
+          <div><dt>Team lunch, sent in by Bilal Khan</dt><dd class="big">$64.20</dd></div>
+          <div>
+            <dt>Approved by</dt>
+            <dd class="pen"><s data-before>Bilal Khan</s><span data-after hidden>Hina Butt</span></dd>
+          </div>
+        </dl>
+      </div>
+      <div class="foot-bar">
+        <button class="btn line" type="button"><span data-before>Let Hina approve it</span><span data-after hidden>Start again</span></button>
+        <p role="status"><span data-before>Bilal tried first. <b class="no">Refused:</b> nobody decides on their own expense.</span><span data-after hidden><b class="yes">Approved by Hina.</b> Now a third person has to pay it.</span></p>
+      </div>
+    </div>
+  )}
+
+  {slug === 'one-column' && (
+    <div class="vis mix">
+      <div class="show">
+        <div class="sheet">
+          <p><b>On the page</b></p>
+          <div class="cols2"><ul>{left.map((t) => <li>{t}</li>)}</ul><ul>{right.map((t) => <li><mark>{t}</mark></li>)}</ul></div>
+        </div>
+        <div class="sheet">
+          <p><b>What software gets</b></p>
+          <ul>{left.map((t, i) => <li>{t} <mark>{right[i]}</mark></li>)}</ul>
+        </div>
+      </div>
+      <div class="foot-bar"><p>Read row by row, the two columns run into each other.</p></div>
+    </div>
+  )}
+
+  {slug === 'spent-once' && (
+    <div class="vis" data-sent>
+      <dl class="show count" aria-live="polite">
+        <div><dt>Times sent</dt><dd><b>3</b></dd></div>
+        <div><dt>Times booked</dt><dd>1</dd></div>
+      </dl>
+      <div class="foot-bar">
+        <button class="btn line" type="button">Send it again</button>
+        <p>A request for two days off. It is known by its number, so it is booked once.</p>
+      </div>
+    </div>
+  )}
+
+  {slug === 'client-reporting-engine' && (
+    <div class="vis report">
+      <div class="show">
+        <table class="sheet">
+          <caption>Monthly report, March</caption>
+          <tbody>
+            <tr><th scope="row">Website visits</th><td>4,210</td></tr>
+            <tr><th scope="row">Ad clicks</th><td class="no">Missing: Google Ads sent no data for this month</td></tr>
+            <tr><th scope="row">Search clicks</th><td>1,094</td></tr>
+            <tr><th scope="row">Social reach</th><td>12,870</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="foot-bar"><p>A missing number is never printed as zero.</p></div>
+    </div>
+  )}
+
+  {slug === 'nexushq' && (
+    <div class="vis pay" data-swap>
+      <div class="show">
+        <div class="sheet">
+          <p class="big">Sam Rehman, PKR 2,500</p>
+          <p>Maths lesson, Friday at 3:00 pm</p>
+          <p data-before>Look for ID <b>4471 9203</b> in your bank or wallet app.</p>
+          <p data-after hidden><b class="yes">Paid</b></p>
+        </div>
+      </div>
+      <div class="foot-bar">
+        <button class="btn line" type="button"><span data-before>Payment received</span><span data-after hidden>Start again</span></button>
+        <p role="status"><span data-before>The tutor looks into the bank app and presses once.</span><span data-after hidden>The booking is paid, and the tutor can send a receipt.</span></p>
+      </div>
+    </div>
+  )}
+
+  {slug === 'review-desk' && (
+    <div class="vis doubt" data-swap>
+      <div class="show">
+        <div class="sheet"><p>On the delivery note</p><p class="pen">03/04/2026</p></div>
+        <div class="sheet"><p>In the record</p><p><span data-before>Not sure</span><span data-after hidden>3 April 2026</span></p></div>
+      </div>
+      <div class="foot-bar">
+        <button class="btn line" type="button"><span data-before>It's 3 April</span><span data-after hidden>Start again</span></button>
+        <p role="status"><span data-before>April or March? Software can't know, so it asks a person.</span><span data-after hidden>Saved, with a note of what was read, who answered and when.</span></p>
+      </div>
+    </div>
+  )}
+</article>

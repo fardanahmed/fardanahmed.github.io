@@ -7,13 +7,13 @@ const { slug } = Astro.props;
   <div class="try" data-scan>
     <p>The app has read this order form and filled in the fields. One is wrong. Click it to correct it.</p>
     <div class="scan">
-      <div class="hand" role="img" aria-label="Handwritten form: Sara Malik, blood sample, 14 March">
-        <p>Sara Malik</p><p>Blood sample</p><p>14 March</p>
+      <div class="hand" role="img" aria-label="Handwritten form: Sana Malik, blood sample, 14 March">
+        <p>Sana Malik</p><p>Blood sample</p><p>14 March</p>
       </div>
       <ul>
-        <li><button type="button"><b>Patient</b><span>Sara Malik</span></button></li>
+        <li><button type="button" data-fix="Sana Malik"><b>Patient</b><span>Sara Malik</span></button></li>
         <li><button type="button"><b>Sample</b><span>Blood sample</span></button></li>
-        <li><button type="button" data-fix="14 March"><b>Date</b><span>19 March</span></button></li>
+        <li><button type="button"><b>Date</b><span>14 March</span></button></li>
       </ul>
     </div>
     <p class="say" role="status">The patient is made up.</p>
@@ -47,7 +47,7 @@ const { slug } = Astro.props;
         <button class="btn" type="submit">Send the request</button>
         <button class="btn line" type="button" id="again" hidden>Start again</button>
       </div>
-      <output></output>
+      <output>You have 10 days left.</output>
     </div>
     <ul class="log" id="log" aria-label="Your requests"></ul>
   </form>
@@ -55,11 +55,11 @@ const { slug } = Astro.props;
 
 {slug === 'four-eyes' && (
   <div class="try" data-claim>
-    <p>Amir paid $38.50 for a taxi. Pick who you are, then try to get it approved and paid.</p>
+    <p>Bilal paid $64.20 for a team lunch. Pick who you are, then try to get it approved and paid back.</p>
     <fieldset class="who">
       <legend class="sr-only">Who you are</legend>
-      <label><input type="radio" name="person" value="Amir" checked />Amir, sent it in</label>
-      <label><input type="radio" name="person" value="Bilal" />Bilal, may approve and pay</label>
+      <label><input type="radio" name="person" value="Bilal" checked />Bilal, sent it in and may approve</label>
+      <label><input type="radio" name="person" value="Hina" />Hina, may approve and pay</label>
       <label><input type="radio" name="person" value="Noor" />Noor, may pay</label>
     </fieldset>
     <p class="acts"><button class="btn" type="button" value="approve">Approve</button> <button class="btn line" type="button" value="pay">Pay it back</button></p>
@@ -99,10 +99,9 @@ const { slug } = Astro.props;
       <p style="order:1"><b>Work</b></p>
       <p style="order:3">City School</p>
       <p style="order:5">2022 to 2026</p>
-      <p style="order:2"><b>Skills</b></p>
-      <p style="order:4">Teaching maths</p>
-      <p style="order:6">First aid</p>
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path /></svg>
+      <p style="order:2"><mark><b>Skills</b></mark></p>
+      <p style="order:4"><mark>Teaching maths</mark></p>
+      <p style="order:6"><mark>First aid</mark></p>
     </div>
     <p class="say" role="status"></p>
   </div>
