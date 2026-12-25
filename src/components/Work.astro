@@ -41,6 +41,26 @@ const right = ['Skills', 'First aid', 'French', 'Driving licence'];
     </div>
   )}
 
+  {slug === 'stack-to-sheet' && (
+    <div class="vis report stack" data-swap>
+      <div class="show">
+        <table class="sheet">
+          <caption>Four forms, one table</caption>
+          <tbody>
+            <tr><th scope="row">Kumasi Reading Club</th><td>900.00</td></tr>
+            <tr><th scope="row">Cusco Seed Library</th><td>750.00</td></tr>
+            <tr><th scope="row">Lahore Chess Circle</th><td><mark data-before>1,500.00</mark><span data-after hidden>1050.00</span></td></tr>
+            <tr><th scope="row">Tartu Kite Makers</th><td>1200.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="foot-bar">
+        <button class="btn line" type="button"><span data-before>Take 1,050.00</span><span data-after hidden>Start again</span></button>
+        <p role="status"><span data-before>The file says 1,500.00, but the form shows 1,050.00. So it asks.</span><span data-after hidden>Answered, and the spreadsheet can be saved.</span></p>
+      </div>
+    </div>
+  )}
+
   {slug === 'four-eyes' && (
     <div class="vis slip" data-swap>
       <div class="show">

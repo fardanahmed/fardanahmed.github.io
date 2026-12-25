@@ -69,6 +69,9 @@ for (const box of document.querySelectorAll<HTMLElement>('[data-claim]')) {
   });
 }
 
+for (const box of document.querySelectorAll<HTMLElement>('[data-stack]'))
+  box.addEventListener('change', (e) => (box.querySelector('.say')!.textContent = (e.target as HTMLInputElement).value));
+
 for (const box of document.querySelectorAll<HTMLElement>('[data-read]')) {
   const cv = box.querySelector<HTMLElement>('.cv')!;
   const lines = [...cv.querySelectorAll('p')];

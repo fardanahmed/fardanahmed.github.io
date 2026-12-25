@@ -194,6 +194,9 @@ main { overflow-x: clip; }
 .report td { padding-left: 1rem; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
 .report td.no { font-weight: 500; }
 @media (min-width: 22rem) { .report th { white-space: nowrap; } }
+/* Stack to Sheet: the same table, with one amount in question. */
+.stack .show { background: #cfe3f8; }
+.stack mark { background: #ffb000; color: inherit; border-radius: 0.1em; box-shadow: 0 0 0 0.25em #ffb000; }
 /* NexusHQ: one payment, and the press that confirms it. */
 .pay .show { background: #dbe7ff; }
 .pay .sheet { width: min(100%, 29rem); margin-inline: auto; padding: 1.3rem min(1.6rem, 5vw) 1.4rem; border-radius: 0.8rem; }
