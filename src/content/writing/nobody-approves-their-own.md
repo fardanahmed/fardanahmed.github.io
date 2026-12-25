@@ -117,4 +117,4 @@ So these rules stop the easy way and leave a trace of most others. For large sum
 - Let the write repeat the condition, so a page that is out of date can't win.
 - Test the way around as well as the rule.
 
-Four Eyes has [30 tests](https://github.com/fardanahmed/four-eyes), and nobody uses it at work. You can [try to approve your own claim](https://fardanahmed.github.io/four-eyes/) in the browser, with four people to choose from.
+Four Eyes has [more than 30 tests](https://github.com/fardanahmed/four-eyes), and nobody uses it at work. You can [try to approve your own claim](https://fardanahmed.github.io/four-eyes/) in the browser, with four people to choose from.
