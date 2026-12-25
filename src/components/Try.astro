@@ -87,6 +87,20 @@ const { slug } = Astro.props;
   </div>
 )}
 
+{slug === 'stack-to-sheet' && (
+  <div class="try" data-stack>
+    <p>One form says this. Choose what the next form in the stack says, and see whether it has to ask.</p>
+    <p class="written">03/04/2026</p>
+    <fieldset class="who">
+      <legend class="sr-only">Date on the next form</legend>
+      <label><input type="radio" name="next" value="It has to ask: 3 April or 4 March? 05/06 could be two dates too." checked />05/06/2026</label>
+      <label><input type="radio" name="next" value="3 April, no question. There is no month 24, so the day comes first." />24/03/2026</label>
+      <label><input type="radio" name="next" value="4 March, no question. There is no month 24, so the month comes first." />03/24/2026</label>
+    </fieldset>
+    <p class="say" role="status">It has to ask: 3 April or 4 March? 05/06 could be two dates too.</p>
+  </div>
+)}
+
 {slug === 'one-column' && (
   <div class="try" data-read>
     <p>Some software reads row by row. Switch the layout and watch what it gets.</p>

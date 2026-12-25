@@ -113,6 +113,35 @@ export const projects: Project[] = [
     links: [],
   },
   {
+    slug: 'stack-to-sheet',
+    name: 'Stack to Sheet',
+    line: 'Turns a stack of filled PDF forms into one spreadsheet, and asks where a value has two meanings.',
+    description:
+      'A free page that turns filled PDF forms into one spreadsheet, a row for each form. It asks before it guesses, and your files stay on your device.',
+    problem: [
+      'Somebody sends out a PDF form, forty come back filled, and somebody types them into a spreadsheet. Export tools take what is saved in the file. Sometimes that is not what the form shows, and 03/04/2026 can be two dates.',
+    ],
+    built: [
+      'Drop the forms and get one table for each kind of form, as an Excel or a CSV file.',
+      'It looks at the whole column before it asks. If another form in the stack says 24/03, it knows how 03/04 is meant.',
+      'In text fields it compares what is saved in the file with what the form shows. If they differ, a person picks, and can look at that place on the form.',
+      'A question nobody has answered stays an empty cell in the download, and the last column says why.',
+      'There is no server. The files are read in the browser and never leave the device.',
+    ],
+    checked: [
+      'More than 40 tests check the engine, on forms the tests make themselves.',
+      'Browser tests add files to the page in Chromium, Firefox and WebKit, download the spreadsheet and check what is in it.',
+    ],
+    state: 'Online since December 2026. It reads forms with fields, not scans.',
+    stack: 'TypeScript, React, Astro, PDF.js, Playwright',
+    links: [
+      { label: 'Open Stack to Sheet', href: 'https://fardanahmed.github.io/stack-to-sheet/' },
+      { label: 'Code on GitHub', href: 'https://github.com/fardanahmed/stack-to-sheet' },
+    ],
+    shot: 'Stack to Sheet with six filled forms as six rows of a table. One amount is marked, and beside the table a note asks which of two amounts is right.',
+    shotPhone: 'Stack to Sheet on a phone: the rows of the filled forms, and below them the question which of two amounts goes into the sheet.',
+  },
+  {
     slug: 'one-column',
     name: 'One Column',
     line: 'Shows the order in which software reads your resume, and what it gets wrong.',
@@ -192,8 +221,8 @@ export const projects: Project[] = [
   },
 ];
 
-// The order in the list of projects: first the four that turn a paper process into an app.
-const first = ['clinical-lab-portal', 'four-eyes', 'spent-once', 'client-reporting-engine'];
+// The order in the list of projects: first the five that turn a paper process into an app.
+const first = ['clinical-lab-portal', 'stack-to-sheet', 'four-eyes', 'spent-once', 'client-reporting-engine'];
 projects.sort((a, b) => (first.indexOf(a.slug) + 1 || 9) - (first.indexOf(b.slug) + 1 || 9));
 
 // `measured`: a test series with an article of its own. The home page leaves those to the articles.

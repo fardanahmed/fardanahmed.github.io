@@ -16,6 +16,7 @@ const pages: { path: string; h1: string }[] = [
   { path: '/projects/nexushq/', h1: 'NexusHQ' },
   { path: '/projects/review-desk/', h1: 'Review Desk' },
   { path: '/projects/one-column/', h1: 'One Column' },
+  { path: '/projects/stack-to-sheet/', h1: 'Stack to Sheet' },
   { path: '/about/', h1: 'About me' },
   { path: '/writing/', h1: 'Writing' },
   { path: '/paper-forms-to-data/', h1: 'I turn your paper forms into a web app.' },
@@ -84,6 +85,16 @@ test('two columns mix the words, one column does not', async ({ page }) => {
   await expect(say).toHaveText('Software gets: Work Skills City School Teaching maths 2022 to 2026 First aid');
   await page.getByLabel('One column').check();
   await expect(say).toHaveText('Software gets: Work City School 2022 to 2026 Skills Teaching maths First aid');
+});
+
+test('the next form in the stack says how a date is meant', async ({ page }) => {
+  await page.goto('/projects/stack-to-sheet/');
+  const say = page.locator('[data-stack] .say');
+  await expect(say).toContainText('It has to ask');
+  await page.getByLabel('24/03/2026').check();
+  await expect(say).toContainText('3 April, no question');
+  await page.getByLabel('03/24/2026').check();
+  await expect(say).toContainText('4 March, no question');
 });
 
 test('a claim needs three people', async ({ page }) => {
@@ -432,10 +443,10 @@ test('a link to a demo opens it with nothing over its first line, and one "back"
   }
 });
 
-test('the lists read well: first lines level, the four projects first, and a phone gets the demo before the long text', async ({ page }) => {
+test('the lists read well: first lines level, the paperwork projects first, and a phone gets the demo before the long text', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/projects/');
-  expect((await page.locator('.work h2').allTextContents()).slice(0, 4)).toEqual(['Clinical-lab portal', 'Four Eyes', 'Spent Once', 'Client-reporting engine']);
+  expect((await page.locator('.work h2').allTextContents()).slice(0, 5)).toEqual(['Clinical-lab portal', 'Stack to Sheet', 'Four Eyes', 'Spent Once', 'Client-reporting engine']);
   // A title of two lines: the text beside it starts at the title's first line, not at its last.
   await page.goto('/writing/');
   for (const row of await page.locator('.list.big > div').all()) {
