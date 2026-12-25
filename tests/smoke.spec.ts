@@ -405,7 +405,7 @@ test('the page for clients has its two tables, the price pages and a letter that
   for (const a of await write.all()) expect(await a.getAttribute('href')).toMatch(/^mailto:[^?]+\?subject=A%20paper%20form&body=What%20the%20form%20is/);
   // On a phone each row of a table is a small block with its labels.
   await page.setViewportSize({ width: 390, height: 780 });
-  expect(await page.locator('.prose td[data-label="Fields"]').first().evaluate((td) => getComputedStyle(td, '::before').content)).toContain('Fields');
+  expect(await page.locator('.prose td[data-label^="Right, of"]').first().evaluate((td) => getComputedStyle(td, '::before').content)).toContain('Right, of');
   await page.goto('/');
   await page.getByRole('link', { name: 'freelance projects' }).click();
   await expect(page.locator('main h1')).toHaveText('I turn your paper forms into a web app.');

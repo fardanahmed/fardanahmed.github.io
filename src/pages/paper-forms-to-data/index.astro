@@ -8,11 +8,10 @@ const write = {
   label: 'Tell me about your form',
   href: 'mailto:fardanijaz@gmail.com?subject=A%20paper%20form&body=What%20the%20form%20is%3A%0AHow%20many%20in%20a%20week%3A%0AWhere%20the%20data%20should%20go%3A',
 };
-// Own run on 24 Dec 2026: six made-up forms read by Tesseract, 58 fields compared exactly with what was put in.
+// github.com/fardanahmed/handwritten-numbers, results.json: 1,680 numbers on 60 real forms, right only when every digit is.
 const read = [
-  ['Typewriter font', 15, 13],
-  ['Neat handwriting fonts', 33, 15],
-  ['Joined-up handwriting font', 10, 0],
+  ['Tesseract, made for print', '307'],
+  ['PP-OCRv6', '1,580'],
 ];
 // List prices of the three readers for the fields of a form, read on their own price pages on 24 Dec 2026.
 const prices = [
@@ -50,38 +49,38 @@ const parts = [
         <h2 id="how">How it works</h2>
         <ol class="how">
           <li>Somebody scans the form, or takes a picture with a phone.</li>
-          <li>A reader from Amazon, Microsoft or Google turns the page into fields, each with a number for how sure it is.</li>
-          <li>Your person sees the page and the doubtful fields side by side, and accepts or corrects them. <a href="https://fardanahmed.github.io/review-desk/">Try it with made-up forms</a>.</li>
+          <li>A service from Amazon, Microsoft or Google reads the page into fields, each with a number for how sure it is.</li>
+          <li>Somebody on your side sees the page and the doubtful fields next to each other, and accepts or corrects them. <a href="https://fardanahmed.github.io/review-desk/">Try it with made-up forms</a>.</li>
           <li>The record goes to your database, your spreadsheet or the system you already use, with a note of who checked it.</li>
         </ol>
 
         <h2 id="cost">What it costs</h2>
         <p><b>From $300 for one kind of form</b>, however many copies of it come in. Before I start, you know the price and the date.</p>
         <p><b>You send</b> the empty form, some filled copies with made-up or blacked-out names, how many you get in a week, and where the data should end up.</p>
-        <p><b>You get</b> the working page, set up in an account that is yours, and a list of what the reader got wrong on your copies. The code is yours too.</p>
-        <p>If the reader can't handle your form, you hear that first, and the job ends there.</p>
+        <p><b>You get</b> the working page, set up in an account that is yours, and a list of what was read wrong on your copies. The code is yours too.</p>
+        <p>If the service can't read your form, you hear that first, and the job ends there.</p>
         <p><b>Afterwards</b> I fix what doesn't work as agreed, at no extra cost. Something new is a small job of its own, again with a price first.</p>
-        <p>The reader charges for each page, and you pay it directly. For 200 one-page forms a week that is about $26 to $43 a month, by their list prices of 24 December 2026:</p>
+        <p>The service charges for each page, and you pay it directly. For 200 one-page forms a week that is about $26 to $43 a month, by their list prices of 24 December 2026:</p>
         <table>
-          <thead><tr><th scope="col">Reader</th><th scope="col">For 1,000 pages</th></tr></thead>
+          <thead><tr><th scope="col">Service</th><th scope="col">For 1,000 pages</th></tr></thead>
           <tbody>{prices.map(([name, price, href]) => <tr><td><a href={href}>{name}</a></td><td data-label="For 1,000 pages">{price}</td></tr>)}</tbody>
         </table>
 
         <h2 id="wrong">What the software gets wrong</h2>
-        <p>Typed forms come out mostly right. Handwriting often doesn't, and that is why a person looks at the doubtful fields.</p>
-        <p>I tried it with six made-up forms and a free reader, and compared all 58 fields with what was written:</p>
+        <p>Handwriting is often read wrong. That is why somebody on your side looks at the doubtful fields.</p>
+        <p>I gave two free programs 1,680 numbers that 60 people had written on real forms:</p>
         <table>
-          <thead><tr><th scope="col">Filled in with</th><th scope="col">Fields</th><th scope="col">Read exactly right</th></tr></thead>
-          <tbody>{read.map(([name, fields, right]) => <tr><td>{name}</td><td data-label="Fields">{fields}</td><td data-label="Read exactly right">{right}</td></tr>)}</tbody>
+          <thead><tr><th scope="col">Program</th><th scope="col">Right, of 1,680</th></tr></thead>
+          <tbody>{read.map(([name, right]) => <tr><td>{name}</td><td data-label="Right, of 1,680">{right}</td></tr>)}</tbody>
         </table>
-        <p>These were computer fonts and a free reader. The paid readers are made for forms, so your numbers will differ. That is why I try it on your own copies first.</p>
-        <p>The reader says how sure it is, and that is how the page knows what to show your person. But it can be sure and wrong: "24 parcels" was read as 29, and the reader said it was 89 % sure. So the page also checks what any program can know. A delivery at "09:90" is not a time.</p>
+        <p>The program says how sure it is, so your app can show the doubtful numbers to your staff. With the better of the two, and when it is known how many digits there have to be, somebody looks at every tenth number. After that 23 of the 1,680 are still wrong. So your app also points out what can't be true, such as a delivery at 09:90.</p>
+        <p>Those were clean scans, and only numbers. Names and words are harder, and I have not measured the paid services. That is why I try it on your own copies first. <a href="https://github.com/fardanahmed/handwritten-numbers">The whole test</a> is public.</p>
 
         <h2 id="not-needed">When you don't need me</h2>
         <ul>
           <li>You get a handful of forms a week. Typing them is cheaper.</li>
           <li>The people who fill in the form could do it on a phone. Then a web form is better, because nothing has to be read. I can build that too.</li>
-          <li>A mistake doesn't matter much. Then use the reader alone.</li>
+          <li>A mistake doesn't matter much. Then use the program alone.</li>
         </ul>
 
         <h2 id="built">What I have built so far</h2>
