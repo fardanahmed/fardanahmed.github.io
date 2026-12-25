@@ -22,6 +22,16 @@ const tableLabels = {
   },
 };
 
+// A sample keeps the indentation of its file, so it can be compared with it. On the page that is only empty space, and on a phone half the line.
+const samplesFromTheLeft = {
+  name: 'samples-from-the-left',
+  code(node, ctx) {
+    const lines = node.value.split('\n');
+    const empty = Math.min(...lines.filter((l) => l.trim()).map((l) => l.search(/\S/)));
+    if (empty > 0) ctx.setProperty(node, 'value', lines.map((l) => l.slice(empty)).join('\n'));
+  },
+};
+
 export default defineConfig({
   site: origin,
   base: pathname,
@@ -33,5 +43,5 @@ export default defineConfig({
   // Astro 7 drops spaces at line ends by default; this keeps the words apart.
   compressHTML: true,
   // Code in the articles is plain ink, like the rest of the sheet.
-  markdown: { syntaxHighlight: false, processor: satteri({ hastPlugins: [tableLabels] }) },
+  markdown: { syntaxHighlight: false, processor: satteri({ mdastPlugins: [samplesFromTheLeft], hastPlugins: [tableLabels] }) },
 });
