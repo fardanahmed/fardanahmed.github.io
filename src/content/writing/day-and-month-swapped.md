@@ -1,6 +1,6 @@
 ---
 title: Day and month swapped when parsing dates
-description: 17 ways to read 03/04/2026 in JavaScript, Python and SQL, measured on every day of a year. And how to find out which comes first, the day or the month.
+description: 17 ways to read 03/04/2026 in JavaScript, Python, SQL and .NET, measured on every day of a year. And how to find out if the day or the month comes first.
 date: 2027-02-02
 project: day-or-month
 ---
