@@ -82,11 +82,12 @@ export const projects: Project[] = [
       'A lost answer is "not clear yet". The days are held, and the HR system is asked again with the same reference until it says yes or no.',
       'The sender picks the request id, so pressing send ten times is still one booking.',
       'The days left are worked out from the requests, not stored a second time, so the two can\'t drift apart.',
+      'PostgreSQL itself refuses a second leave on the same day, so that holds when two requests arrive together.',
       'It comes with a page where you can cut the line to a pretend HR system and watch both books.',
     ],
     checked: ['More than 50 tests over real HTTP, with connections that really drop. One sends ten copies of a request at the same moment and finds one booking.'],
     state: 'It began as a take-home assignment in May 2026. I rewrote it in December, because the first version got the lost answer wrong.',
-    stack: 'NestJS, TypeScript, TypeORM, SQLite, Jest',
+    stack: 'NestJS, TypeScript, TypeORM, PostgreSQL, Jest',
     links: [{ label: 'Open Spent Once', href: 'https://fardanahmed.github.io/spent-once/' }, { label: 'Code on GitHub', href: 'https://github.com/fardanahmed/spent-once' }],
   },
   {
