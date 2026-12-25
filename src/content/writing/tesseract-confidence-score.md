@@ -66,6 +66,8 @@ On the faded pages 727 of 3,200 words were missing from the answer. They don't h
 
 The way to notice is to count. If the form has ten fields and nine came back, the tenth needs a person.
 
+On pages like these a small blur before Tesseract helps a lot. I measured that in [Improve Tesseract accuracy on faded pages](/writing/improve-tesseract-accuracy-faded-pages/).
+
 ## Look at the value first
 
 `10:4]` isn't a time, whatever its score is. Most values on a form have a shape that a program can check in one line:
