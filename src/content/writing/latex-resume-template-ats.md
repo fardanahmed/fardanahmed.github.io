@@ -21,20 +21,20 @@ I had tested [two-column resumes](/writing/two-column-resume/) in this way befor
 
 ## The result
 
-Three of the ten come in several styles, so there are thirteen files. The eleven ways are eight programs, three of them in two modes. For each file I counted in how many of the eleven all the sentences, job titles and skills came out whole and under the right heading, and in how many the dates stayed with their job.
+I built moderncv in three of its styles and latexcv in two, so there are thirteen files. The eleven ways are eight programs, three of them in two modes. For each file I counted in how many of the eleven all the sentences, job titles and skills came out whole and under the right heading, and in how many the dates stayed with their job. The stars are from December 2026.
 
 | Template | Stars | Text right, of 11 | Dates right, of 11 |
 | --- | --- | --- | --- |
 | [sb2nov/resume](https://github.com/sb2nov/resume) | 7,108 | 11 | 11 |
 | [moderncv](https://github.com/moderncv/moderncv), classic | 1,015 | 11 | 11 |
 | [Jake's resume](https://github.com/jakegut/resume) | 2,830 | 11 | 10 |
-| moderncv, banking | | 11 | 8 |
+| moderncv, banking | 1,015 | 11 | 8 |
 | [billryan/resume](https://github.com/billryan/resume) | 11,621 | 9 | 10 |
 | [mcdowell-cv](https://github.com/dnl-blkv/mcdowell-cv) | 2,723 | 9 | 9 |
-| moderncv, contemporary | | 9 | 7 |
+| moderncv, contemporary | 1,015 | 9 | 7 |
 | [latexcv](https://github.com/jankapunkt/latexcv), classic | 3,379 | 8 | 7 |
 | [YAAC](https://github.com/darwiin/yaac-another-awesome-cv) | 1,057 | 7 | 7 |
-| latexcv, sidebar | | 6 | 10 |
+| latexcv, sidebar | 3,379 | 6 | 10 |
 | [AltaCV](https://github.com/liantze/AltaCV) | 1,592 | 5 | 8 |
 | [Deedy](https://github.com/deedy/Deedy-Resume) | 5,067 | 5 | 7 |
 | [Awesome-CV](https://github.com/posquit0/Awesome-CV) | 29,147 | 0 | 5 |
@@ -100,7 +100,7 @@ It isn't free of side effects. pdfminer.six got 16 of 19 pieces right without th
 
 ## Which one I would take
 
-sb2nov/resume, if I had to start today. It has one column and no icons, and it was the only one where nothing at all went wrong. Jake's resume is close behind: one program, pdftotext, moved the dates below the sentences.
+sb2nov/resume, if I had to start today. It has one column and no icons, and it was the only one where nothing at all went wrong. Two came close. In Jake's resume pdftotext moved the dates below the sentences, and in the classic moderncv pypdf's layout mode wrote the name as "AlexRivera".
 
 If you have a template you like, keep it and look at what comes out:
 
