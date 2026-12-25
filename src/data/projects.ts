@@ -218,6 +218,12 @@ export const smaller: { name: string; text: string; href?: string; measured?: tr
     measured: true,
   },
   {
+    name: 'Handwritten numbers',
+    text: '60 people wrote 1,680 numbers on real forms. Tesseract read 18 % of them right, PP-OCRv6 94 %. And what a person still has to check.',
+    href: 'https://github.com/fardanahmed/handwritten-numbers',
+    measured: true,
+  },
+  {
     name: 'Day or month',
     text: 'Is 03/04/2026 in March or in April? 17 date readers and every day of a year. Only one got both ways of writing right.',
     href: 'https://github.com/fardanahmed/day-or-month',
@@ -225,7 +231,7 @@ export const smaller: { name: string; text: string; href?: string; measured?: tr
   },
   {
     name: 'Comma or point',
-    text: 'Is 1.234 one or one thousand? 28 number readers, 1,000 amounts, five countries. When the cents are missing, 22 of them get German amounts wrong and say nothing.',
+    text: 'Is 1.234 one or one thousand? 36 number readers, 1,000 amounts, five countries. When the cents are missing, 22 of them get German amounts wrong and say nothing.',
     href: 'https://github.com/fardanahmed/comma-or-point',
     measured: true,
   },
