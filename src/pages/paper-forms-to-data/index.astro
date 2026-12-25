@@ -33,16 +33,16 @@ const parts = [
 <Base
   title="Paper forms to checked data | Fardan Ahmed Khan"
   description="Software reads your paper forms, your people check what it wasn't sure about, and the data lands where you need it. What goes wrong and what it costs."
-  ground
+  over
 >
-  <section class="hero">
+  <section class="split">
     <div class="wrap">
       <div class="words">
         <h1>I turn your paper forms into a web app.</h1>
         <p class="lede">You get forms on paper, or as scans, and somebody types them in. I build the software that reads them, and the page where your people check the parts it wasn't sure about.</p>
-        <p class="doors"><a class="btn" href={write.href}>{write.label}</a></p>
+        <p class="acts"><a class="btn" href={write.href}>{write.label}</a></p>
       </div>
-      <Scene />
+      <div class="side"><Scene kind="order" /></div>
     </div>
   </section>
   <div class="wrap page">
@@ -75,10 +75,10 @@ const parts = [
         <p>You pay them directly, from your own account. Plain text without fields costs far less, about $1.50 for 1,000 pages at all three.</p>
 
         <h2 id="first-job">A small first job</h2>
-        <p>One form, from start to finish.</p>
+        <p>One form, from start to finish. From $300, a fixed price that you know before I start.</p>
         <p><b>You send</b> the empty form, some filled copies with made-up or blacked-out names, how many you get in a week, and where the data should end up.</p>
         <p><b>You get</b> a working page for that one form, a list of what the reader got wrong on your copies, and the code in your own repository.</p>
-        <p>You know the price before I start. If the reader can't handle your form, you hear that first, and the job ends there.</p>
+        <p>If the reader can't handle your form, you hear that first, and the job ends there.</p>
 
         <h2 id="not-needed">When you don't need me</h2>
         <ul>
@@ -106,9 +106,14 @@ const parts = [
       </aside>
     </div>
   </div>
-  <Contact title="Before you write" write={write}>
+  <Contact title="Send me one empty form" write={write}>
     <p><b>Who does the work?</b> I do, alone. I live in Lahore, five hours ahead of London in winter. English is fine for everything.</p>
     <p><b>Where does the data go?</b> Into your own accounts. I test with made-up forms.</p>
     <p><b>What about health or bank data?</b> The software can be built for it. Which country it may be stored in is a question for whoever handles your legal side, and I need the answer before we start.</p>
   </Contact>
 </Base>
+
+<script>
+  import '../../scripts/scene';
+  import '../../scripts/glass';
+</script>

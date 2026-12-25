@@ -2,11 +2,9 @@
 
 My portfolio site: static pages built with Astro. Each project page has a small demo you can try to break.
 
-Two colours have one meaning each on every page: teal is what a machine did, red is what a person did. The marks describe what a product does, never how it was built.
+The look has one idea: yellow is a desk with paper on it, white is the app, and blue is a pen and everything you can press.
 
 Articles are Markdown files in `src/content/writing/`. Each one needs a share picture at `public/og/writing-<file name>.png`; the tests fail without it.
-
-The pictures of the demos on the home page are made by `node tools/proof-shots.mjs <address of the served site>`. It prints where the marked field stands, for `picture.field` in `src/data/projects.ts`.
 
 ```bash
 npm install

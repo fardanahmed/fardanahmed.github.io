@@ -17,21 +17,25 @@ const phone = p.shotPhone && shots[`../../assets/shots/${p.slug}-phone.png`].def
 const full = async (src: ImageMetadata) => (await getImage({ src })).src;
 ---
 
-<Base title={`${p.name}: how I built it | Fardan Ahmed Khan`} description={p.description} image={`/og/${p.slug}.png`}>
-  <div class="wrap page">
-    <article class="cols">
-      <div class="lead">
-        <h1>{p.name}</h1>
-        <p class="lede">{p.line}</p>
-        {p.links.length > 0 && <div class="acts">{p.links.map((l, i) => <a class:list={['btn', i > 0 && 'line']} href={l.href}>{l.label}</a>)}</div>}
+<Base title={`${p.name}: how I built it | Fardan Ahmed Khan`} description={p.description} image={`/og/${p.slug}.png`} over>
+  <article>
+    <div class="split">
+      <div class="wrap">
+        <div class="words">
+          <h1>{p.name}</h1>
+          <p class="lede">{p.line}</p>
+          {p.links.length > 0 && <div class="acts">{p.links.map((l, i) => <a class:list={[i === 0 && 'btn']} href={l.href}>{l.label}</a>)}</div>}
+        </div>
+        <div class="side" id="try"><Try slug={p.slug} /></div>
       </div>
-      <div class="demo" id="try"><Try slug={p.slug} /></div>
+    </div>
+    <div class="wrap cols">
+      <dl class="glance">
+        <div><dt>Built with</dt><dd>{p.stack}.</dd></div>
+        <div><dt>Checked</dt><dd>{p.proof}</dd></div>
+        <div><dt>Where it stands</dt><dd>{p.state}</dd></div>
+      </dl>
       <div class="text">
-        <dl class="glance">
-          <div><dt>Built with</dt><dd>{p.stack}.</dd></div>
-          <div><dt>Checked</dt><dd>{p.proof}</dd></div>
-          <div><dt>Where it stands</dt><dd>{p.state}</dd></div>
-        </dl>
         <h2>The problem</h2>
         {p.problem.map((t) => <p>{t}</p>)}
         <h2>What I built</h2>
@@ -43,7 +47,7 @@ const full = async (src: ImageMetadata) => (await getImage({ src })).src;
       {shot && (
         <div class="shots">
           <a class:list={['shot', phone && 'wide']} href={await full(shot)}>
-            <Image src={shot} alt={p.shot!} widths={[600, 1200]} sizes="(min-width: 60rem) 37rem, 90vw" />
+            <Image src={shot} alt={p.shot!} widths={[600, 1200, 1800]} sizes="(min-width: 95rem) 92rem, 93vw" />
           </a>
           {phone && (
             <a class="shot phone" href={await full(phone)}>
@@ -52,8 +56,8 @@ const full = async (src: ImageMetadata) => (await getImage({ src })).src;
           )}
         </div>
       )}
-    </article>
-  </div>
+    </div>
+  </article>
   <Contact />
 </Base>
 

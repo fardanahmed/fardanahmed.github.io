@@ -1,22 +1,44 @@
 ---
-// The lab portal in one picture: the form as it comes in, and the record it becomes.
-// What it shows: the name of the field, how it was written, and how the record has it when that differs.
-const form = [['Patient', 'Sara Malik'], ['Sample', 'Blood'], ['Date', '14 March', '14 March 2026']];
+// One form twice: the paper as somebody filled it in, and in front of it, in a frame of glass, the app it becomes.
+// The button does the one thing the app is for. What stands in [data-before] and [data-after] changes places (scripts/scene.ts).
+interface Props { kind: 'claim' | 'order' }
+const { kind } = Astro.props;
+const to = (href: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + href;
+const claim = kind === 'claim';
+const rows = claim
+  ? [['What for', 'Airport taxi'], ['Amount', '$38.50'], ['Date', '12 March'], ['Paid by', 'Amir Shah']]
+  : [['Patient', 'Sana Malik'], ['Sample', 'Blood'], ['Date', '14 March'], ['Doctor', 'H. Raza']];
 ---
 
-<figure class="scene" aria-label="A handwritten order form, and the patient record it becomes">
-  <div class="sheet">
-    <p class="ftitle">Order form</p>
-    <dl>
-      {form.map(([name, hand], i) => <div data-r={i + 1}><dt>{name}</dt><dd>{hand}</dd></div>)}
-    </dl>
-    <p class="made-up">The patient is made up.</p>
+<figure class="scene" data-swap>
+  <div class="paper">
+    <p class="tag">On paper</p>
+    <p class="ftitle">{claim ? 'Expense claim' : 'Order form'}</p>
+    <dl>{rows.map(([name, hand], i) => <div data-r={i + 1}><dt>{name}</dt><dd>{hand}</dd></div>)}</dl>
+    {claim && <p class="sign"><i></i>Approved by (signature)</p>}
   </div>
-  <div class="record">
-    <p class="ftitle">Patient record</p>
-    <dl>
-      {form.map(([name, hand, typed = hand], i) => <div data-r={i + 1}><dt>{name}</dt><dd>{typed}</dd></div>)}
-    </dl>
-    <a class="btn line" href={`${import.meta.env.BASE_URL}projects/clinical-lab-portal/#try`}>Try the demo</a>
+  <div class="glass">
+    <div class="app">
+      <p class="tag">In the app</p>
+      <p class="ftitle">{claim ? 'Expense claim' : 'Patient record'}</p>
+      <dl>
+        {rows.map(([name, hand], i) => (
+          <div data-r={i + 1}>
+            <dt>{name}</dt>
+            {!claim && i === 0 ? <dd><span data-before>Sa<mark>r</mark>a Malik</span><span data-after hidden>Sana Malik</span></dd> : <dd>{hand}</dd>}
+          </div>
+        ))}
+      </dl>
+      <p class="told" role="status">
+        <span data-before>{claim ? 'Waits for approval' : 'Please check the name'}</span>
+        <b data-after hidden>{claim ? 'Approved by Bilal Khan' : 'Corrected and saved'}</b>
+      </p>
+      <button class="btn line" type="button"><span data-before>{claim ? 'Approve' : 'Correct it'}</span><span data-after hidden>Start again</span></button>
+    </div>
   </div>
+  <figcaption>
+    {claim
+      ? <>This is <a href={to('/projects/four-eyes/')}>Four Eyes</a>, an expense app I built.</>
+      : <>From <a href={to('/projects/clinical-lab-portal/')}>the lab portal</a> I built. The names are made up.</>}
+  </figcaption>
 </figure>

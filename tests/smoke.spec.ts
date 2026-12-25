@@ -89,19 +89,19 @@ test('two columns mix the words, one column does not', async ({ page }) => {
 test('a claim needs three people', async ({ page }) => {
   await page.goto('/projects/four-eyes/');
   const say = page.locator('[data-claim] .say');
-  const as = async (who: RegExp, action: string) => {
+  const as = async (who: string, action: string, answer: string) => {
     await page.getByLabel(who).check();
     await page.getByRole('button', { name: action }).click();
+    await expect(say).toHaveText(answer);
   };
-  await as(/^Amir/, 'Approve');
-  await expect(say).toContainText('your own expense');
-  await as(/^Bilal/, 'Pay it back');
-  await expect(say).toContainText('Nobody has approved');
-  await as(/^Bilal/, 'Approve');
-  await as(/^Bilal/, 'Pay it back');
-  await expect(say).toContainText('You approved it');
-  await as(/^Noor/, 'Pay it back');
-  await expect(say).toContainText('Paid back by Noor');
+  await as('Bilal', 'Approve', 'Refused. This is your own expense. Someone else has to decide.');
+  await as('Noor', 'Approve', 'Refused. You do not have the permission for this.');
+  await as('Hina', 'Pay it back', 'Refused. This expense is pending.');
+  await as('Hina', 'Approve', 'Approved by Hina. Now someone else has to pay it.');
+  await as('Bilal', 'Pay it back', 'Refused. You do not have the permission for this.');
+  await as('Hina', 'Pay it back', 'Refused. You approved this expense. Someone else has to pay it.');
+  await as('Noor', 'Pay it back', 'Paid back by Noor. Three people saw it, and all three are on record.');
+  await as('Hina', 'Approve', 'Refused. This expense is reimbursed.');
 });
 
 test('the old project address still works', async ({ page }) => {
@@ -113,11 +113,11 @@ test('the resume and the live projects open from the home page', async ({ page, 
   await page.goto('/');
   const resume = await request.get((await page.getByRole('link', { name: /resume \(PDF\)/ }).getAttribute('href'))!);
   expect(resume.headers()['content-type']).toContain('application/pdf');
-  await expect(page.getByRole('link', { name: 'Try it, no sign-up' })).toHaveAttribute('href', 'https://www.nexushq.tech/try/');
   await expect(page.getByRole('link', { name: 'Open One Column' })).toHaveAttribute('href', 'https://fardanahmed.github.io/one-column/');
-  // A project row on the home page has one link, to its own page. The live address is on the list of projects.
-  for (const row of await page.locator('.proof').all()) await expect(row.locator('.more a')).toHaveCount(1);
+  // Every project with a page of its own can be reached from the home page.
+  for (const p of projects) expect(await page.locator(`main a[href="/projects/${p.slug}/"]`).count(), p.slug).toBeGreaterThan(0);
   await page.goto('/projects/');
+  await expect(page.getByRole('link', { name: 'Try it, no sign-up' })).toHaveAttribute('href', 'https://www.nexushq.tech/try/');
   await expect(page.getByRole('link', { name: 'Open Spent Once' })).toHaveAttribute('href', 'https://fardanahmed.github.io/spent-once/');
   await expect(page.getByRole('link', { name: 'Open Four Eyes' })).toHaveAttribute('href', 'https://fardanahmed.github.io/four-eyes/');
 });
@@ -157,10 +157,13 @@ test('a project page links to its article', async ({ page }) => {
   await expect(page.locator('main h1')).toHaveText('What to do when the answer never arrives');
 });
 
-test('a project page shows its links first and uses the full width', async ({ page }) => {
+test('a project page shows its links and its demo first, and uses the full width', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/projects/nexushq/');
-  await expect(page.getByRole('link', { name: 'Try it, no sign-up' })).toBeInViewport({ ratio: 1 });
+  for (const p of projects) {
+    await page.goto(`/projects/${p.slug}/`);
+    if (p.links.length) await expect(page.getByRole('link', { name: p.links[0].label })).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('#try .try')).toBeInViewport({ ratio: 0.9 });
+  }
   const [sheet, head] = await Promise.all(['.cols', '.top'].map((s) => page.locator(s).evaluate((e) => e.getBoundingClientRect().width)));
   expect(sheet).toBeGreaterThan(head * 0.8);
 });
@@ -175,7 +178,7 @@ test('the home page says where I work, in the words of the About page', async ({
   for (const line of lines) expect(about).toContain(line.replace(/, 2026$/, ''));
 });
 
-test('a project page shows three facts under its title, and the home page names what it is built with', async ({ page }) => {
+test('a project page shows three facts, and the list of projects names what each is built with', async ({ page }) => {
   for (const p of projects) {
     await page.goto(`/projects/${p.slug}/`);
     await expect(page.locator('.glance dt')).toHaveText(['Built with', 'Checked', 'Where it stands']);
@@ -183,8 +186,8 @@ test('a project page shows three facts under its title, and the home page names 
     // A number in the proof line is also in the list of checks, so the two cannot drift apart.
     for (const n of p.proof.match(/\d+/g) ?? []) expect(p.checked.join(' '), `${p.name}: ${n}`).toContain(n);
   }
-  await page.goto('/');
-  for (const p of projects.filter((p) => p.picture)) await expect(page.locator('.proof', { has: page.getByRole('heading', { name: p.name }) })).toContainText(p.stack);
+  await page.goto('/projects/');
+  for (const p of projects) await expect(page.locator('.work', { has: page.getByRole('heading', { name: p.name }) })).toContainText(p.stack);
 });
 
 test('the NexusHQ page gives a phone its own picture, and a picture opens', async ({ page, request }) => {
@@ -216,7 +219,7 @@ test('links that stand alone are tall enough to tap, and the footer has the menu
   await page.setViewportSize({ width: 390, height: 780 });
   for (const path of ['/', '/projects/', '/writing/', '/writing/six-people-one-slot/']) {
     await page.goto(path);
-    const low = await page.locator('.more a, .list h2 a, .list .open a, .back a, .foot a, .top a, .doors a, .where a, .acts a').evaluateAll((all) =>
+    const low = await page.locator('.list h2 a, .list .open a, .back a, .foot a, .top a, .where a, .acts a').evaluateAll((all) =>
       all.filter((a) => a.getBoundingClientRect().height > 0 && a.getBoundingClientRect().height < 44).map((a) => `${a.textContent} ${a.getBoundingClientRect().height}`),
     );
     expect(low, path).toEqual([]);
@@ -226,35 +229,60 @@ test('links that stand alone are tall enough to tap, and the footer has the menu
   await page.goto('/about/');
   await expect(page.getByRole('main').getByRole('link', { name: 'Resume (PDF)', exact: true })).toBeInViewport();
   await page.goto('/');
-  await expect(page.locator('.rows.dated time')).toHaveCount(3);
+  await expect(page.locator('.posts time')).toHaveCount(3);
 });
 
-test('the picture on the first screen: each line of the form has its field in the record, and pointing at one lights up both', async ({ page }) => {
+test('the picture on the first screen: each line of the paper has its line in the app, and pointing at one lights up both', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1, name: SENTENCE, exact: true })).toHaveCount(1);
-  const names = (box: string) => page.locator(`${box} dt`).allTextContents();
-  expect(await names('.sheet')).toEqual(['Patient', 'Sample', 'Date']);
-  expect(await names('.record')).toEqual(await names('.sheet'));
-  await expect(page.locator('.record dd')).toHaveText(['Sara Malik', 'Blood', '14 March 2026']);
-  const lit = () => page.locator('.record dl > div').evaluateAll((all) => all.map((e) => getComputedStyle(e).backgroundColor === 'rgb(255, 255, 255)'));
-  expect(await lit()).toEqual([false, false, false]);
-  await page.locator('.sheet dt').nth(1).hover();
-  await expect.poll(lit).toEqual([false, true, false]);
-  await page.getByRole('link', { name: 'Try the demo' }).click();
-  await expect(page).toHaveURL(/\/projects\/clinical-lab-portal\/#try$/);
+  for (const part of ['dt', 'dd']) expect(await page.locator(`.app ${part}`).allTextContents()).toEqual(await page.locator(`.paper ${part}`).allTextContents());
+  await expect(page.locator('.app dd')).toHaveText(['Airport taxi', '$38.50', '12 March', 'Amir Shah']);
+  const lit = (box: string) => page.locator(`${box} dl > div`).evaluateAll((all) => all.map((e) => getComputedStyle(e, '::before').opacity));
+  // The lines light up once by themselves when the page opens.
+  await expect.poll(() => lit('.paper')).toEqual(['0', '0', '0', '0']);
+  await page.locator('.paper dt').nth(1).hover();
+  for (const box of ['.app', '.paper']) await expect.poll(() => lit(box), box).toEqual(['0', '1', '0', '0']);
+});
+
+test('the buttons on the home page and on the page for clients do what they say, and go back', async ({ page }) => {
+  await page.goto('/');
+  const claim = page.locator('.scene');
+  await expect(claim.locator('.told')).toHaveText('Waits for approval', { useInnerText: true });
+  await claim.getByRole('button', { name: 'Approve' }).click();
+  await expect(claim.locator('.told')).toHaveText('Approved by Bilal Khan', { useInnerText: true });
+  await claim.getByRole('button', { name: 'Start again' }).click();
+  await expect(claim.locator('.told')).toHaveText('Waits for approval', { useInnerText: true });
+  await expect(page.locator('.typed')).toContainText('Sara Malik', { useInnerText: true });
+  await page.getByRole('button', { name: 'Correct it' }).click();
+  await expect(page.locator('.typed')).toContainText('Sana Malik', { useInnerText: true });
+  await expect(page.locator('.names [role=status]')).toHaveText('Corrected. In the portal, staff do this before the record is saved.', { useInnerText: true });
+  // Sent again and again, booked once.
+  const counts = page.locator('.count dd');
+  await expect(counts).toHaveText(['3', '1']);
+  await page.getByRole('button', { name: 'Send it again' }).click();
+  await page.getByRole('button', { name: 'Send it again' }).click();
+  await expect(counts).toHaveText(['5', '1']);
+  await page.goto('/paper-forms-to-data/');
+  await page.getByRole('button', { name: 'Correct it' }).click();
+  await expect(page.locator('.app dd').first()).toHaveText('Sana Malik', { useInnerText: true });
 });
 
 test('the glass never covers the handwriting, and with reduced motion nothing on the first screen moves', async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: 'reduce' });
   const page = await context.newPage();
-  for (const width of [320, 390, 768, 1024, 1440, 1920]) {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto('/');
-    const glass = await page.locator('.record').evaluate((e) => e.getBoundingClientRect().left);
-    const hand = await page.locator('.sheet dd').evaluateAll((all) => all.map((e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect().right; }));
-    for (const right of hand) expect(right, `${width} px`).toBeLessThanOrEqual(glass + 2);
-  }
+  for (const path of ['/', '/paper-forms-to-data/'])
+    for (const width of [320, 390, 768, 1024, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(path);
+      const box = await page.locator('.glass').evaluate((e) => e.getBoundingClientRect().toJSON());
+      // Beside the paper on a computer, under its first line on a phone.
+      const hand = await page.locator('.paper dd:visible').evaluateAll((all) => all.map((e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect().toJSON(); }));
+      expect(hand.length, `${width} px`).toBeGreaterThan(0);
+      for (const h of hand) expect(h.right <= box.left + 2 || h.bottom <= box.top + 2, `${path} at ${width} px`).toBe(true);
+      // The words under the picture are free.
+      expect(await page.locator('.scene figcaption').evaluate((e) => e.getBoundingClientRect().top), `${path} at ${width} px`).toBeGreaterThanOrEqual(box.bottom);
+    }
   expect(await page.evaluate(() => document.querySelector('.scene')!.getAnimations({ subtree: true }).length)).toBe(0);
   await context.close();
 });
@@ -264,14 +292,20 @@ test('the first screen says who I am, shows the ways on and has one filled butto
     await page.setViewportSize(size);
     await page.goto('/');
     await expect(page.getByText(/^Full-stack software engineer\. .* with React, Next\.js and Node\.js\.$/)).toBeInViewport({ ratio: 1 });
-    for (const name of ['See my work', 'Resume (PDF)']) await expect(page.locator('.doors').getByRole('link', { name }), `${size.width} px`).toBeInViewport({ ratio: 1 });
+    for (const name of ['See my work', 'Resume (PDF)']) await expect(page.locator('.words').getByRole('link', { name }), `${size.width} px`).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('.paper')).toBeInViewport();
     expect(await page.getByText('part-time', { exact: true }).evaluate((e) => e.getClientRects().length)).toBe(1);
   }
   await page.setViewportSize({ width: 1440, height: 900 });
-  // One filled button on the first screen. Email, LinkedIn and GitHub are in the last block.
-  await expect(page.locator('.hero .btn')).toHaveText(['See my work', 'Try the demo']);
-  await expect(page.locator('.hero .btn:not(.line)')).toHaveCount(1);
-  await expect(page.locator('.hero a')).toHaveCount(4);
+  // The headline has two lines from a phone to a large screen.
+  for (const width of [320, 390, 768, 1024, 1440, 1920, 2560]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await page.locator('h1').evaluate((e) => Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight))), `${width} px`).toBe(2);
+  }
+  await page.setViewportSize({ width: 1440, height: 900 });
+  // One way on among the words, one button in the app. Email, LinkedIn and GitHub are in the last block.
+  await expect(page.locator('.words .btn')).toHaveText(['See my work']);
+  await expect(page.locator('.scene .btn')).toHaveCount(1);
   for (const name of ['Message me on LinkedIn', 'See my code on GitHub']) await expect(page.locator('.person .acts').getByRole('link', { name })).toHaveCount(1);
   // The next part begins on the first screen, so it is plain that the page goes on.
   await expect(page.getByRole('heading', { name: 'My work' })).toBeInViewport();
@@ -284,11 +318,10 @@ test('the first screen says who I am, shows the ways on and has one filled butto
   const plain = await context.newPage();
   await plain.goto('/');
   await expect(plain.locator('main h1')).toHaveText(SENTENCE);
-  await expect(plain.locator('.doors a').first()).toHaveAttribute('href', '#work');
+  await expect(plain.locator('.words .btn')).toHaveAttribute('href', '#work');
   await expect(plain.locator('.where a')).toHaveAttribute('href', '/paper-forms-to-data/');
-  await expect(plain.locator('.record dd').last()).toBeVisible();
+  await expect(plain.locator('.app dd').last()).toBeVisible();
   await expect(plain.locator('#contact')).toHaveCount(1);
-  await expect(plain.locator('.proof')).toHaveCount(4);
   await context.close();
 });
 
@@ -304,49 +337,41 @@ for (const path of ['/', '/projects/nexushq/', '/writing/six-people-one-slot/'])
       await expect(page.getByRole('link', { name: 'Read my resume (PDF)' })).toBeInViewport();
     });
 
-test('the two marks describe a product, never the builder', async ({ page }) => {
-  for (const p of pages) {
-    await page.goto(p.path);
-    // A mark stands beside what a product does. "I", "my" or "me" beside one would say who did the building.
-    const marked = await page.locator('.m, .p').allInnerTexts();
-    for (const text of marked) expect(text, p.path).not.toMatch(/\b(I|I'm|I've|my|me)\b/i);
-    for (const text of marked) expect(text, p.path).toMatch(/^(Machine|Person) /);
-    const article = p.path.startsWith('/writing/') && p.path !== '/writing/';
-    if (article) {
-      expect(marked, p.path).toEqual([]);
-      await expect(page.locator('.made')).toHaveText('I use AI tools for code and text. What is described here was run, and the code is linked.');
-    }
+test('every article and the About page say how AI was used', async ({ page }) => {
+  for (const { path } of published) {
+    await page.goto(path);
+    await expect(page.locator('.made')).toHaveText('I use AI tools for code and text. What is described here was run, and the code is linked.');
   }
   await page.goto('/about/');
   await expect(page.getByRole('main')).toContainText('I use AI tools for code and text.');
-  await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'About me' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'My work' })).toBeVisible();
 });
 
-test('each of the four projects on the home page has a picture with a drop of glass on one field', async ({ page, browser }) => {
+test('the pictures wait until they are needed, a phone gets the phone picture, and the page stays light on a dark phone', async ({ page, browser }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  const rows = page.locator('.proof');
-  await expect(rows).toHaveCount(4);
-  for (const row of await rows.all()) {
-    const img = row.locator('img');
+  await expect(page.locator('main img')).toHaveCount(1);
+  await page.goto('/projects/nexushq/');
+  const images = page.locator('main img');
+  await expect(images).toHaveCount(2);
+  for (const img of await images.all()) {
     await expect(img).toHaveAttribute('loading', 'lazy');
     for (const attr of ['width', 'height', 'sizes', 'alt']) expect(await img.getAttribute(attr), attr).toBeTruthy();
-    await expect(row.locator('.shot .pen')).toHaveCount(1);
   }
-  // The page stays light when the phone is set to dark.
   const context = await browser.newContext({ colorScheme: 'dark', isMobile: true, hasTouch: true, viewport: { width: 390, height: 780 } });
   const phone = await context.newPage();
   await phone.goto('/');
-  expect(await phone.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(237, 245, 251)');
+  expect(await phone.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(243, 246, 249)');
+  await phone.goto('/projects/one-column/');
+  await expect(phone.locator('.shots img:visible')).toHaveCount(1);
+  await expect(phone.locator('.shots img:visible')).toHaveAttribute('alt', /on a phone/);
   await context.close();
 });
 
 test('the demos of the lab portal, the report and the leave form respond', async ({ page }) => {
   await page.goto('/projects/clinical-lab-portal/');
-  await page.getByRole('button', { name: 'Date 19 March' }).click();
+  await page.getByRole('button', { name: 'Patient Sara Malik' }).click();
   await expect(page.locator('[data-scan] .say')).toContainText('Corrected.');
+  await expect(page.getByRole('button', { name: 'Patient Sana Malik' })).toBeVisible();
   await page.goto('/projects/client-reporting-engine/');
   await page.getByLabel('Ad clicks').uncheck();
   await expect(page.locator('[data-feed]')).toContainText('Missing: Google Ads');
@@ -385,23 +410,22 @@ test('the page for clients has its two tables, the price pages and a letter that
   await expect(page.locator('main h1')).toHaveText('I turn your paper forms into a web app.');
 });
 
-test('a picture on the home page leads to the demo it shows, and one "back" returns to the same place', async ({ page }) => {
+test('a link to a demo opens it with nothing over its first line, and one "back" returns to the same place', async ({ page }) => {
   for (const size of [{ width: 1440, height: 900 }, { width: 390, height: 780 }]) {
     await page.setViewportSize(size);
-    await page.goto('/');
-    const picture = page.locator('.proof .shot').nth(1);
-    await picture.scrollIntoViewIfNeeded();
-    const before = await page.evaluate(() => scrollY);
-    await picture.click();
-    await expect(page).toHaveURL(/\/projects\/four-eyes\/#try$/);
-    // The demo begins on the screen, with nothing over its first line, and the next press works.
-    const top = () => page.locator('#try').evaluate((e) => Math.round(e.getBoundingClientRect().top));
+    await page.goto('/projects/four-eyes/#try');
+    const top = () => page.locator('#try .try').evaluate((e) => Math.round(e.getBoundingClientRect().top));
     await expect.poll(top, `${size.width} px`).toBeLessThan(size.height / 2);
     expect(await top(), `${size.width} px`).toBeGreaterThanOrEqual(0);
     await page.getByRole('button', { name: 'Approve' }).click();
     await expect(page.locator('[data-claim] .say')).toContainText('your own expense');
+    await page.goto('/');
+    const link = page.getByRole('link', { name: 'How I built it: Spent Once' });
+    await link.scrollIntoViewIfNeeded();
+    const before = await page.evaluate(() => scrollY);
+    await link.click();
+    await expect(page).toHaveURL(/\/projects\/spent-once\/$/);
     await page.goBack();
-    await expect(page).toHaveURL(/\/$/);
     await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(before - 40);
     expect(await page.evaluate(() => scrollY)).toBeLessThan(before + 40);
   }
@@ -410,20 +434,17 @@ test('a picture on the home page leads to the demo it shows, and one "back" retu
 test('the lists read well: first lines level, the four projects first, and a phone gets the demo before the long text', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/projects/');
-  expect((await page.locator('.list h2').allTextContents()).slice(0, 4)).toEqual(['Clinical-lab portal', 'Four Eyes', 'Spent Once', 'Client-reporting engine']);
-  await page.goto('/');
-  expect(await page.locator('.proof h3').allTextContents()).toEqual(['Clinical-lab portal', 'Four Eyes', 'Spent Once', 'Client-reporting engine']);
+  expect((await page.locator('.work h2').allTextContents()).slice(0, 4)).toEqual(['Clinical-lab portal', 'Four Eyes', 'Spent Once', 'Client-reporting engine']);
   // A title of two lines: the text beside it starts at the title's first line, not at its last.
   await page.goto('/writing/');
   for (const row of await page.locator('.list.big > div').all()) {
     const [title, text] = await Promise.all([row.locator('h2 a'), row.locator('p').first()].map((l) => l.evaluate((e) => e.getClientRects()[0].top)));
-    // The first entry has larger letters, so its top lies a little higher than the text beside it. A title's second line would be 44 px away there.
-    expect(Math.abs(title - text)).toBeLessThan(/first/.test((await row.getAttribute('class')) ?? '') ? 32 : 24);
+    expect(Math.abs(title - text)).toBeLessThan(28);
   }
   await page.setViewportSize({ width: 390, height: 780 });
   await page.goto('/projects/nexushq/');
   const y = async (s: string) => (await page.locator(s).first().boundingBox())!.y;
-  expect(await y('#try')).toBeGreaterThan(await y('.cols .lead'));
-  expect(await y('#try')).toBeLessThan(await y('.cols .text'));
-  expect(await y('.shots')).toBeGreaterThan(await y('.cols .text'));
+  expect(await y('#try')).toBeGreaterThan(await y('.words'));
+  expect(await y('#try')).toBeLessThan(await y('.text'));
+  expect(await y('.shots')).toBeGreaterThan(await y('.text'));
 });
