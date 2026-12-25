@@ -71,6 +71,7 @@ const isActive = (href: string) => path.startsWith(to(href));
           <li><a href={to('/')}>Home</a></li>
           {links.map((l) => <li><a href={to(l.href)}>{l.label}</a></li>)}
           <li><a href="mailto:fardanijaz@gmail.com">Email me</a></li>
+          <li><a href={to('/privacy/')}>Privacy</a></li>
         </ul>
       </nav>
       <p>© {new Date().getFullYear()} Fardan Ahmed Khan</p>
