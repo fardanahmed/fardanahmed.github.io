@@ -6,8 +6,6 @@ export interface Project {
   problem: string[];
   built: string[];
   checked: string[];
-  // One line of proof, among the facts under the title of the project page.
-  proof: string;
   state: string;
   stack: string;
   links: { label: string; href: string }[];
@@ -16,9 +14,6 @@ export interface Project {
   // The same for the phone picture (<slug>-phone.png), which phones get in its place.
   shotPhone?: string;
 }
-
-// The NexusHQ test count stands here once. The proof line and the list of checks both read it.
-const nexusTests = 'More than 180 automated tests';
 
 export const projects: Project[] = [
   {
@@ -41,11 +36,10 @@ export const projects: Project[] = [
     checked: [
       'One test sends six bookings for the same time at once. One gets it and five are refused.',
       'Before inviting anyone, I had Claude Code attack the API on purpose: bookings racing each other, wrong input, a dead database and a tutor with 13,000 bookings. Every fault it found was reproduced and fixed, and 17 tests that failed on the old code pass now.',
-      `${nexusTests} cover the API and the site. They run on every change.`,
+      'More than 180 automated tests cover the API and the site. They run on every change.',
       'An accessibility scan runs with them.',
       'Once a day a check on the live site opens a test account, books a lesson and confirms a made-up payment.',
     ],
-    proof: `${nexusTests}. One of them sends six bookings for the same time at once.`,
     state: 'Online since December 2026. No tutor uses it yet.',
     stack: 'Astro, React, Tailwind, TypeScript, Express, MongoDB, Playwright',
     links: [
@@ -71,7 +65,6 @@ export const projects: Project[] = [
       'A missing figure is never printed as zero. It carries the reason it is missing.',
     ],
     checked: ['41 tests, including full reports compared with known-good numbers. If one source changes a figure by accident, a test fails.'],
-    proof: '41 tests, including full reports compared with known-good numbers.',
     state: 'Client work, so there is no public link.',
     stack: 'TypeScript, Node.js, Next.js, Vitest, and the GA4, Google Ads, Meta and Search Console APIs',
     links: [],
@@ -92,7 +85,6 @@ export const projects: Project[] = [
       'It comes with a page where you can cut the line to a pretend HR system and watch both books.',
     ],
     checked: ['More than 50 tests over real HTTP, with connections that really drop. One sends ten copies of a request at the same moment and finds one booking.'],
-    proof: 'More than 50 tests over real HTTP, with connections that really drop.',
     state: 'It began as a take-home assignment in May 2026. I rewrote it in December, because the first version got the lost answer wrong.',
     stack: 'NestJS, TypeScript, TypeORM, SQLite, Jest',
     links: [{ label: 'Open Spent Once', href: 'https://fardanahmed.github.io/spent-once/' }, { label: 'Code on GitHub', href: 'https://github.com/fardanahmed/spent-once' }],
@@ -115,7 +107,6 @@ export const projects: Project[] = [
       '26 automated tests.',
       'An accessibility scan of seven pages finds no problems since the November 2026 update.',
     ],
-    proof: '26 automated tests, and an accessibility scan of seven pages.',
     state: 'I am the only developer, part-time, for Averywell. It runs on a staging server and is not in daily use yet.',
     stack: 'Next.js, React, TypeScript, Express, Prisma, PostgreSQL, Azure Document Intelligence',
     links: [],
@@ -139,7 +130,6 @@ export const projects: Project[] = [
       'One test writes a resume, saves the PDF, reads it back and expects the same words in the same order.',
       'More than 40 tests run on every change, many of them in a real browser.',
     ],
-    proof: 'More than 40 tests, many of them in a real browser.',
     state: 'Online since December 2026. I made it after checking my own resume this way.',
     stack: 'JavaScript, HTML, CSS, PDF.js, Playwright',
     links: [
@@ -171,7 +161,6 @@ export const projects: Project[] = [
       'The mistakes on the demo forms are real ones: Tesseract read six made-up forms and got 28 of 58 fields exactly right.',
       'The tests also read sample files published by Amazon, Azure and Google. No company\'s own documents were used.',
     ],
-    proof: 'More than 80 automated tests. The mistakes on its demo forms were really made by a text reader.',
     state: 'Online since December 2026. Nobody uses it at work yet.',
     stack: 'Astro, React, TypeScript, PDF.js, Tesseract, Playwright',
     links: [
@@ -195,7 +184,6 @@ export const projects: Project[] = [
       'When two people press a button at the same moment, one decision counts and the other person is told.',
     ],
     checked: ['More than 30 tests: the rules, two people deciding at once, who can see what, and the admin pages.', 'They run on every change.'],
-    proof: 'More than 30 tests: the rules, two people deciding at once, who can see what, and the admin pages.',
     state: 'It began in 2025 as a small exercise in permissions, called PBAC. I rebuilt it in December 2026. Nobody uses it at work yet.',
     stack: 'Python, Django, SQLite',
     links: [{ label: 'Open Four Eyes', href: 'https://fardanahmed.github.io/four-eyes/' }, { label: 'Code on GitHub', href: 'https://github.com/fardanahmed/four-eyes' }],
