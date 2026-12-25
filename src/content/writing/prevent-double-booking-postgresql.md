@@ -47,7 +47,7 @@ Most programs do something else. They check whether the room is free, and then t
 
 This is PostgreSQL 19. On version 18 the same four let two people in. [The test](https://github.com/fardanahmed/no-double-booking) is public, and you can run it yourself.
 
-Ten people at exactly the same moment is much harder than a normal day, so read nothing into 480 against 500. On a normal day you get fewer doubles. You still get them, and they are hard to find, because nothing looks wrong in the code.
+Ten people at exactly the same moment is much harder than a normal day, so read nothing into 480 against 500. A normal day brings fewer doubles. The gap is still there, and a double is hard to explain afterwards, because the code looks right.
 
 ## Why looking first goes wrong
 
@@ -80,7 +80,7 @@ A unique index on room and start time stops two bookings that both start at 10:0
 
 ## Ways that work, with some care
 
-**Lock the room, then look.** `SELECT … FOR UPDATE` on the row of the room makes the second person wait until the first is done. The lock, the look and the save belong into one transaction, at `READ COMMITTED`, which is the default. At `REPEATABLE READ` the second person waits and then still doesn't see the booking. And every program that saves a booking has to do it. With one import script that doesn't, the room is booked twice.
+**Lock the room, then look.** `SELECT … FOR UPDATE` on the row of the room makes the second person wait until the first is done. The lock, the look and the save belong in one transaction, at `READ COMMITTED`, which is the default. At `REPEATABLE READ` the second person waits and then still doesn't see the booking. And every program that saves a booking has to do it. One import script that doesn't is enough for a double booking.
 
 **`SERIALIZABLE`.** PostgreSQL notices that two transactions got in each other's way and stops one of them. Your program has to start that one again. In my test that happened 3,354 times in 500 rounds. This too only works when every program that saves a booking uses it.
 
@@ -98,7 +98,7 @@ return db.execute(f'{SAVE} ON CONFLICT DO NOTHING', wish).rowcount == 1
 
 Zero means that the room is taken, as long as the table has no other rule that can refuse a row. `DO UPDATE` doesn't work with this kind of rule.
 
-Don't leave out the `ON CONFLICT DO NOTHING`. A plain `INSERT` is safe too, and you get an error with the code `23P01` when the room is taken. But when my ten people came together, they waited for each other in a circle until PostgreSQL stopped one of them. That took 2.5 seconds for a round, in place of 6 milliseconds, and about every fourth request ended with a deadlock error.
+Don't leave out the `ON CONFLICT DO NOTHING`. A plain `INSERT` is safe too, and you get an error with the code `23P01` when the room is taken. But when my ten people came together, each waited for another one, and none could go on. PostgreSQL ends such a deadlock by stopping one of them, with the code `40P01`. A round took 2.5 seconds in place of 6 milliseconds, and about every fourth request was stopped like this.
 
 Since PostgreSQL 18 there is a shorter way to write it:
 
@@ -127,11 +127,11 @@ CONSTRAINT "one_leave_a_day" EXCLUDE USING gist (
 
 For bookings it would be `WHERE (status <> 'cancelled')`.
 
-The `'[]'` is easy to miss. Without it, the end does not belong to the range. That is right for hours: one meeting ends at 11:00 and the next one starts at 11:00. It is wrong for days, because the last day off is still a day off.
+The `'[]'` is easy to miss. Without it, the end does not belong to the range. That is right for hours: one meeting ends at 11:00 and the next one starts at 11:00. It is wrong for days. Somebody on leave from Monday to Friday is also away on Friday.
 
 ## Adding it to a table in use
 
-PostgreSQL checks all rows first and locks the table for that time. With 100,000 bookings that took about two seconds. Nobody can book while it runs.
+PostgreSQL checks all rows first and locks the table for that time. With 100,000 bookings that took about two seconds. While it runs, nobody can book or even read the bookings, so do it at a quiet hour.
 
 If the table already has doubles, PostgreSQL refuses to add the rule. This shows how many rooms have a problem:
 
