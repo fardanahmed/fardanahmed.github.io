@@ -151,7 +151,7 @@ export const projects: Project[] = [
       { label: 'Open One Column', href: 'https://fardanahmed.github.io/one-column/' },
       { label: 'Code on GitHub', href: 'https://github.com/fardanahmed/one-column' },
     ],
-    shot: 'One Column with a two-column resume. An orange line jumps between the columns, and a list above it names five things to look at.',
+    shot: 'One Column with a two-column resume. An orange line jumps between the columns, and beside it stands the text that software gets, with the lines of two projects mixed.',
   },
   {
     slug: 'review-desk',
