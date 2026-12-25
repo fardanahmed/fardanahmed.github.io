@@ -337,10 +337,11 @@ for (const path of ['/', '/projects/nexushq/', '/writing/six-people-one-slot/'])
       await expect(page.getByRole('link', { name: 'Read my resume (PDF)' })).toBeInViewport();
     });
 
-test('every article and the About page say how AI was used', async ({ page }) => {
+test('every article says how AI was used, as About does, and its code samples start at the left edge', async ({ page }) => {
   for (const { path } of published) {
     await page.goto(path);
     await expect(page.locator('.made')).toHaveText('I use AI tools for code and text. What is described here was run, and the code is linked.');
+    for (const code of await page.locator('pre').allInnerTexts()) expect(code, path).toMatch(/^\S/m);
   }
   await page.goto('/about/');
   await expect(page.getByRole('main')).toContainText('I use AI tools for code and text.');
