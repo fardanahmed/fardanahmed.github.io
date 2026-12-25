@@ -124,13 +124,13 @@ export const projects: Project[] = [
     built: [
       'Drop the forms and get one table for each kind of form, as an Excel or a CSV file.',
       'It looks at the whole column before it asks. If another form in the stack says 24/03, it knows how 03/04 is meant.',
-      'It compares what is saved in the file with what the page shows. If they differ, it draws that place of the form and a person picks.',
+      'In text fields it compares what is saved in the file with what the form shows. If they differ, a person picks, and can look at that place on the form.',
       'A question nobody has answered stays an empty cell in the download, and the last column says why.',
       'There is no server. The files are read in the browser and never leave the device.',
     ],
     checked: [
       'More than 40 tests check the engine, on forms the tests make themselves.',
-      'Others drop files onto the page in Chromium, Firefox and WebKit, download the spreadsheet and read it again.',
+      'Browser tests add files to the page in Chromium, Firefox and WebKit, download the spreadsheet and check what is in it.',
     ],
     state: 'Online since December 2026. It reads forms with fields, not scans.',
     stack: 'TypeScript, React, Astro, PDF.js, Playwright',

@@ -7,7 +7,9 @@ project: pdf-form-fields
 
 People send your form back as a PDF, and you want one row for each person. If the forms still have their fields, you don't need Acrobat for that, and nobody has to type anything again.
 
-You need Python and one short script:
+The short way is a page I made for this, [Stack to Sheet](https://fardanahmed.github.io/stack-to-sheet/). Drop the forms there and download the Excel file. The forms stay on your computer.
+
+If you'd rather have a script that you can read and change, you need Python:
 
 1. Open [to_table.py](https://github.com/fardanahmed/pdf-form-fields/blob/3edb46ef4b2f7c6b07330fc6e688e5f30154741c/to_table.py) and press "Download raw file".
 2. Put it beside the folder with your forms, and open a terminal there.
@@ -107,6 +109,10 @@ There is a price: you can't add up a column of text. Turn the one column you nee
 Import it instead of opening it. In Excel that is Data, then From Text/CSV, and there you set the columns to Text. Microsoft's page, linked above, has the steps.
 
 LibreOffice asks you when you open the file. Mark all columns and choose Text. That kept all 53 answers.
+
+## The same forms on the page
+
+I dropped the same nine files onto Stack to Sheet. The six forms became six rows, and it said for each of the other three why it can't read it. Dates and amounts arrived as real dates and numbers, everything else as it was typed. It asked me two things: whether 1.234 is one thousand or a bit more than one, and what to do with "after Easter" in a column of dates.
 
 ## What I didn't test
 

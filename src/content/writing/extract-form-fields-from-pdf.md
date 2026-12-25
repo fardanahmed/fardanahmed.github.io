@@ -87,6 +87,8 @@ None of the seven ways says a word about it. This does:
 
 It also finds answers that are too long for their box, because the page doesn't show all of them. Which one is right, a person has to say.
 
+If you only need the answers in a spreadsheet, [Stack to Sheet](https://fardanahmed.github.io/stack-to-sheet/) makes this comparison in the browser and asks which of the two is right.
+
 ## What I didn't test
 
 My form is one form, made by a program. I left out signatures, passwords and forms that exist only in Adobe's older XFA format. The [scripts, the four files and all results](https://github.com/fardanahmed/pdf-form-fields) are there. `python run.py your-form.pdf` shows what each way sees in yours.
