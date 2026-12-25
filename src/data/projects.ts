@@ -142,9 +142,9 @@ export const projects: Project[] = [
     ],
     checked: [
       'One test writes a resume, saves the PDF, reads it back and expects the same words in the same order.',
-      '25 tests cover the rules and 15 run in a real browser, on every change.',
+      'More than 40 tests run on every change, many of them in a real browser.',
     ],
-    proof: '25 tests cover the rules and 15 run in a real browser.',
+    proof: 'More than 40 tests, many of them in a real browser.',
     state: 'Online since December 2026. I made it after checking my own resume this way.',
     stack: 'JavaScript, HTML, CSS, PDF.js, Playwright',
     links: [
@@ -192,15 +192,15 @@ export const projects: Project[] = [
     line: 'Expense claims with approval. Nobody can approve their own claim, the boss included.',
     picture: { alt: 'The demo of Four Eyes. Amir, who sent the expense in, pressed Approve. The answer says: Refused. This is your own expense, so someone else has to do it.', field: [3.3, 81.3, 93.5, 14.3] },
     description:
-      'A Django app for expense claims: one person sends it in, a second approves it and a third pays it. Every step is on record. 30 tests.',
+      'A Django app for expense claims: one person sends it in, a second approves it and a third pays it. Every step is on record. More than 30 tests.',
     problem: ['Many approval tools check one thing: may this person approve? Then the person who may approve sends in a claim, and approves it.'],
     built: [
       'Three steps, three people. You can\'t decide on your own claim, and whoever approved it can\'t pay it. An administrator follows the same rules.',
       'Every step is saved with who did it, when, and a note. A rejection needs a reason.',
       'When two people press a button at the same moment, one decision counts and the other person is told.',
     ],
-    checked: ['30 tests: the rules, two people deciding at once, who can see what, and the admin pages.', 'They run on every change.'],
-    proof: '30 tests: the rules, two people deciding at once, who can see what, and the admin pages.',
+    checked: ['More than 30 tests: the rules, two people deciding at once, who can see what, and the admin pages.', 'They run on every change.'],
+    proof: 'More than 30 tests: the rules, two people deciding at once, who can see what, and the admin pages.',
     state: 'It began in 2025 as a small exercise in permissions, called PBAC. I rebuilt it in December 2026. Nobody uses it at work yet.',
     stack: 'Python, Django, SQLite',
     links: [{ label: 'Open Four Eyes', href: 'https://fardanahmed.github.io/four-eyes/' }, { label: 'Code on GitHub', href: 'https://github.com/fardanahmed/four-eyes' }],
