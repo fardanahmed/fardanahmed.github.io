@@ -89,7 +89,7 @@ A single form has no column. Then a person has to say it. In a tool where people
   return [`${x} ${months[y - 1]} ${year}`, `${y} ${months[x - 1]} ${year}`];
 ```
 
-[review.ts, lines 14 and 15](https://github.com/fardanahmed/nexushq-review/blob/6c00bf28ef01b73c76a3bfcc79349d6753bd1478/src/lib/review.ts#L14-L15)
+[review.ts, lines 14 and 15](https://github.com/fardanahmed/review-desk/blob/6c00bf28ef01b73c76a3bfcc79349d6753bd1478/src/lib/review.ts#L14-L15)
 
 If the form is yours, you can end the question. Print the month as a word, or use `<input type="date">`: people see the order they know, and your program always gets year, month and day in the same order.
 

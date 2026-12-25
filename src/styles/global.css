@@ -307,7 +307,8 @@ main { overflow-x: clip; }
 /* Things to try. The handwriting is the page, the boxes are what the machine read, the ring is what a person corrected. */
 .try { border-radius: 1.25rem; padding: clamp(min(1rem, 5vw), round(2.5vw, 1px), 1.75rem); }
 .try .say { margin-top: 1rem; }
-[data-scan] .say, [data-claim] .say, [data-read] .say { min-height: 3em; }
+[data-scan] .say, [data-claim] .say, [data-read] .say, [data-date] .say { min-height: 3em; }
+.written { width: fit-content; max-width: 100%; margin-top: 1.25rem; padding: 0.25rem 1.5rem 0.5rem; font: min(3.4rem, 15vw) / 1.2 var(--hand); background: #fff; border-radius: 0.25rem; box-shadow: 0 1.25rem 2rem -1.5rem rgb(var(--shade) / 0.6); rotate: -1.2deg; }
 .scan { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-top: 1.25rem; }
 .scan .hand { padding: 0.5rem 1.25rem 1.25rem; background: #fff; border-radius: 0.25rem; box-shadow: 0 1.25rem 2rem -1.5rem rgb(var(--shade) / 0.6); rotate: -1.2deg; }
 .scan .hand p { border-bottom: 1px solid var(--hair); font: min(2.1rem, 10.5vw) / 1.35 var(--hand); }

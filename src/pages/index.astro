@@ -107,7 +107,7 @@ const schema = {
           </div>
         </li>
       ))}
-      {smaller.map((s) => (
+      {smaller.filter((s) => !s.measured).map((s) => (
         <li>
           <h3>{s.href ? <a href={s.href}>{s.name}</a> : s.name}</h3>
           <p>{s.text}</p>
