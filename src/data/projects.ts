@@ -85,7 +85,7 @@ export const projects: Project[] = [
     line: 'Leave requests for staff. The days are never booked twice, even when the HR system hangs up halfway.',
     picture: { alt: 'The leave form of Spent Once with the HR system switched off. A request for 3 days was sent, and its line in the list says: Not clear yet.', field: [3.3, 86.6, 93.5, 9.9] },
     description:
-      'A NestJS leave-request service that never books a day twice, even when the HR system books it and hangs up before it answers. 41 tests.',
+      'A NestJS leave-request service that never books a day twice, even when the HR system books it and hangs up before it answers. More than 50 tests.',
     problem: [
       'Another system owns the leave balance. Sometimes it books the days and the line drops before the answer arrives. Call that an error, and the person sends it again and loses the days twice.',
     ],
@@ -95,8 +95,8 @@ export const projects: Project[] = [
       'The days left are worked out from the requests, not stored a second time, so the two can\'t drift apart.',
       'It comes with a page where you can cut the line to a pretend HR system and watch both books.',
     ],
-    checked: ['41 tests over real HTTP, with connections that really drop. One sends ten copies of a request at the same moment and finds one booking.'],
-    proof: '41 tests over real HTTP, with connections that really drop.',
+    checked: ['More than 50 tests over real HTTP, with connections that really drop. One sends ten copies of a request at the same moment and finds one booking.'],
+    proof: 'More than 50 tests over real HTTP, with connections that really drop.',
     state: 'It began as a take-home assignment in May 2026. I rewrote it in December, because the first version got the lost answer wrong.',
     stack: 'NestJS, TypeScript, TypeORM, SQLite, Jest',
     links: [{ label: 'Open Spent Once', href: 'https://fardanahmed.github.io/spent-once/' }, { label: 'Code on GitHub', href: 'https://github.com/fardanahmed/spent-once' }],

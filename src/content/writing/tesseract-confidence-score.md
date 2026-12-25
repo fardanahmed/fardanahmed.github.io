@@ -1,7 +1,7 @@
 ---
 title: Can you trust Tesseract's confidence score?
 description: I checked 12,800 words against the number Tesseract gave them. A code that was read right never got above 93, and some words got no number at all.
-date: 2027-01-12
+date: 2027-03-09
 project: tesseract-confidence
 ---
 

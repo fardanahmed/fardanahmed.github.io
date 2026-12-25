@@ -151,4 +151,4 @@ Amir has 12 days and asks for 2. After the hang-up, the HR system has booked the
 - Ask again until the answer is clear, and treat a strange answer like no answer.
 - Test with a fake that does the work and then drops the connection.
 
-Spent Once is small. It has no sign-in, it runs on one server with SQLite, and the HR system in it is a pretend one. Nobody uses it at work. The [code and its 41 tests](https://github.com/fardanahmed/spent-once) are on GitHub. The leave form on [the first page of this site](https://fardanahmed.github.io/) follows the same rules, and you can switch its HR system off.
+Spent Once is small. It has no sign-in, it runs on one server with SQLite, and the HR system in it is a pretend one. Nobody uses it at work. The [code, with more than 50 tests,](https://github.com/fardanahmed/spent-once) is on GitHub. The leave form on [the first page of this site](https://fardanahmed.github.io/) follows the same rules, and you can switch its HR system off.
