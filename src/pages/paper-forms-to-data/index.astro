@@ -22,9 +22,8 @@ const prices = [
 ];
 const parts = [
   ['how', 'How it works'],
+  ['cost', 'What it costs'],
   ['wrong', 'What the software gets wrong'],
-  ['cost', 'What it costs to run'],
-  ['first-job', 'A small first job'],
   ['not-needed', "When you don't need me"],
   ['built', 'What I have built so far'],
 ];
@@ -40,7 +39,7 @@ const parts = [
       <div class="words">
         <h1>I turn your paper forms into a web app.</h1>
         <p class="lede">You get forms on paper, or as scans, and somebody types them in. I build the software that reads them, and the page where your people check the parts it wasn't sure about.</p>
-        <p class="acts"><a class="btn" href={write.href}>{write.label}</a></p>
+        <p class="acts"><a class="btn" href={write.href}>{write.label}</a> <span>From $300 for one kind of form.</span></p>
       </div>
       <div class="side"><Scene kind="order" /></div>
     </div>
@@ -52,33 +51,31 @@ const parts = [
         <ol class="how">
           <li>Somebody scans the form, or takes a picture with a phone.</li>
           <li>A reader from Amazon, Microsoft or Google turns the page into fields, each with a number for how sure it is.</li>
-          <li>Your person sees the page and the doubtful fields side by side, and accepts or corrects them.</li>
+          <li>Your person sees the page and the doubtful fields side by side, and accepts or corrects them. <a href="https://fardanahmed.github.io/review-desk/">Try it with made-up forms</a>.</li>
           <li>The record goes to your database, your spreadsheet or the system you already use, with a note of who checked it.</li>
         </ol>
 
-        <h2 id="wrong">What the software gets wrong</h2>
-        <p>I made six forms, had a free reader (Tesseract) read them, and compared all 58 fields with what was written.</p>
-        <table>
-          <thead><tr><th scope="col">Filled in with</th><th scope="col">Fields</th><th scope="col">Read exactly right</th></tr></thead>
-          <tbody>{read.map(([name, fields, right]) => <tr><td>{name}</td><td data-label="Fields">{fields}</td><td data-label="Read exactly right">{right}</td></tr>)}</tbody>
-        </table>
-        <p>No person wrote on these forms, the handwriting is computer fonts. "Exactly" is strict too: one wrong capital counts as wrong. The paid readers are made for forms, so your numbers will differ. Expect the same kind of mistake, though. "24 parcels" was read as 29, and the reader said it was 89 % sure.</p>
-        <p>So the checking is the part I care about most. In that test, sending a person everything below 80 % meant 32 fields to look at, and 4 mistakes still got through. At 90 % it was 42 fields and none. Where your line belongs depends on what a mistake costs you.</p>
-        <p>A few plain rules help too. One of those 4 was a delivery at "09:90". Any program can know that this isn't a time.</p>
-
-        <h2 id="cost">What it costs to run</h2>
-        <p>The readers charge for each page. These are their list prices for reading the fields of a form, on 24 December 2026:</p>
+        <h2 id="cost">What it costs</h2>
+        <p><b>From $300 for one kind of form</b>, however many copies of it come in. Before I start, you know the price and the date.</p>
+        <p><b>You send</b> the empty form, some filled copies with made-up or blacked-out names, how many you get in a week, and where the data should end up.</p>
+        <p><b>You get</b> the working page, set up in an account that is yours, and a list of what the reader got wrong on your copies. The code is yours too.</p>
+        <p>If the reader can't handle your form, you hear that first, and the job ends there.</p>
+        <p><b>Afterwards</b> I fix what doesn't work as agreed, at no extra cost. Something new is a small job of its own, again with a price first.</p>
+        <p>The reader charges for each page, and you pay it directly. For 200 one-page forms a week that is about $26 to $43 a month, by their list prices of 24 December 2026:</p>
         <table>
           <thead><tr><th scope="col">Reader</th><th scope="col">For 1,000 pages</th></tr></thead>
           <tbody>{prices.map(([name, price, href]) => <tr><td><a href={href}>{name}</a></td><td data-label="For 1,000 pages">{price}</td></tr>)}</tbody>
         </table>
-        <p>You pay them directly, from your own account. Plain text without fields costs far less, about $1.50 for 1,000 pages at all three.</p>
 
-        <h2 id="first-job">A small first job</h2>
-        <p>One form, from start to finish. From $300, a fixed price that you know before I start.</p>
-        <p><b>You send</b> the empty form, some filled copies with made-up or blacked-out names, how many you get in a week, and where the data should end up.</p>
-        <p><b>You get</b> a working page for that one form, a list of what the reader got wrong on your copies, and the code in your own repository.</p>
-        <p>If the reader can't handle your form, you hear that first, and the job ends there.</p>
+        <h2 id="wrong">What the software gets wrong</h2>
+        <p>Typed forms come out mostly right. Handwriting often doesn't, and that is why a person looks at the doubtful fields.</p>
+        <p>I tried it with six made-up forms and a free reader, and compared all 58 fields with what was written:</p>
+        <table>
+          <thead><tr><th scope="col">Filled in with</th><th scope="col">Fields</th><th scope="col">Read exactly right</th></tr></thead>
+          <tbody>{read.map(([name, fields, right]) => <tr><td>{name}</td><td data-label="Fields">{fields}</td><td data-label="Read exactly right">{right}</td></tr>)}</tbody>
+        </table>
+        <p>These were computer fonts and a free reader. The paid readers are made for forms, so your numbers will differ. That is why I try it on your own copies first.</p>
+        <p>The reader says how sure it is, and that is how the page knows what to show your person. But it can be sure and wrong: "24 parcels" was read as 29, and the reader said it was 89 % sure. So the page also checks what any program can know. A delivery at "09:90" is not a time.</p>
 
         <h2 id="not-needed">When you don't need me</h2>
         <ul>
@@ -89,15 +86,16 @@ const parts = [
 
         <h2 id="built">What I have built so far</h2>
         <ul>
-          <li><a href={to('/projects/clinical-lab-portal/')}>The lab portal</a>: handwritten order forms from doctors, read by Azure, checked beside the scan, saved to patient records. I'm its only developer. It runs on a test server and isn't in daily use yet.</li>
+          <li><a href="https://fardanahmed.github.io/review-desk/">Review Desk</a>: the scan beside its fields, and you check only the doubtful ones. You can try it.</li>
+          <li><a href={to('/projects/clinical-lab-portal/')}>The lab portal</a>: handwritten order forms from doctors, checked beside the scan and saved to patient records. I'm its only developer. It isn't in daily use yet.</li>
           <li><a href={to('/projects/four-eyes/')}>Four Eyes</a>: approvals where nobody can decide on their own request. You can try it.</li>
-          <li><a href={to('/projects/spent-once/')}>Spent Once</a>: what to do when the other system doesn't answer, so nothing is saved twice. You can try it.</li>
+          <li><a href={to('/projects/spent-once/')}>Spent Once</a>: leave requests that are never booked twice, even when the HR system hangs up. You can try it.</li>
         </ul>
       </article>
       {/* On a wide screen the empty half holds the button and the parts of the page, as beside an article. */}
       <aside class="card" aria-label="On this page">
         <p><b>Fardan Ahmed Khan</b></p>
-        <p>Full-stack software engineer in Lahore, Pakistan.</p>
+        <p>Software engineer in Lahore, Pakistan.</p>
         <p class="acts"><a class="btn line" href={write.href}>{write.label}</a></p>
         <nav aria-labelledby="inside">
           <h2 id="inside">On this page</h2>
@@ -106,8 +104,9 @@ const parts = [
       </aside>
     </div>
   </div>
-  <Contact title="Send me one empty form" write={write}>
-    <p><b>Who does the work?</b> I do, alone. I live in Lahore, five hours ahead of London in winter. English is fine for everything.</p>
+  <Contact title="Start with one form" write={write}>
+    <p><b>What happens when you write?</b> I ask what I need to know. Then you get a price and a date. Asking costs nothing.</p>
+    <p><b>Who does the work?</b> I do, alone. I live in Lahore, five hours ahead of London in winter and ten ahead of New York. English is fine for everything.</p>
     <p><b>Where does the data go?</b> Into your own accounts. I test with made-up forms.</p>
     <p><b>What about health or bank data?</b> The software can be built for it. Which country it may be stored in is a question for whoever handles your legal side, and I need the answer before we start.</p>
   </Contact>

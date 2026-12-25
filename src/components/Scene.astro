@@ -14,7 +14,7 @@ const rows = claim
   <div class="paper">
     <p class="tag">On paper</p>
     <p class="ftitle">{claim ? 'Expense claim' : 'Order form'}</p>
-    <dl>{rows.map(([name, hand], i) => <div data-r={i + 1}><dt>{name}</dt><dd>{hand}</dd></div>)}</dl>
+    <dl>{rows.map(([name, hand], i) => <div data-r={i + 1}><dt>{name}</dt>{!claim && i === 0 ? <dd>Sa<mark>n</mark>a Malik</dd> : <dd>{hand}</dd>}</div>)}</dl>
     {claim && <p class="sign"><i></i>Approved by (signature)</p>}
   </div>
   <div class="glass">
@@ -30,7 +30,7 @@ const rows = claim
         ))}
       </dl>
       <p class="told" role="status">
-        <span data-before>{claim ? 'Waits for approval' : 'Please check the name'}</span>
+        <span data-before>{claim ? 'Waits for approval' : 'Sana or Sara? Please check.'}</span>
         <b data-after hidden>{claim ? 'Approved by Bilal Khan' : 'Corrected and saved'}</b>
       </p>
       <button class="btn line" type="button"><span data-before>{claim ? 'Approve' : 'Correct it'}</span><span data-after hidden>Start again</span></button>
