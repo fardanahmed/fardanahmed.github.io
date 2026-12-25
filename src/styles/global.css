@@ -99,6 +99,7 @@ main { overflow-x: clip; }
 .app { padding: 1.2em 1.4em 1.4em; background: #fff; border-radius: 0.9em; }
 .app dd { font-size: 1.2em; font-weight: 680; line-height: 1.3; }
 .scene mark, .names mark { background: none; color: inherit; text-decoration: underline var(--desk) 0.16em; text-underline-offset: 0.12em; text-decoration-skip-ink: none; }
+.scene mark { text-decoration-thickness: 0.26em; }
 .told { display: flex; align-items: center; min-height: 3.2em; border-top: 1px solid var(--line); }
 .told b { color: var(--yes); }
 .app .btn { width: 100%; }
