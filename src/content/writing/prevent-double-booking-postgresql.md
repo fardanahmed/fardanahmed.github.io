@@ -60,7 +60,9 @@ return True
 
 [ways.py, lines 22 to 25](https://github.com/fardanahmed/no-double-booking/blob/99bb3223aa16f77a316c98866d4a0ea2cb1fc563/ways.py#L22-L25)
 
-Two people ask at the same moment. Both look, and both see a free room, because nobody has saved yet. Then both save. A transaction around it doesn't help: PostgreSQL doesn't show you what somebody else has not finished saving.
+`TAKEN` asks for a booking that overlaps, and `SAVE` is a plain `INSERT`.
+
+Now two people ask at the same moment. Both look, and both see a free room, because nobody has saved yet. Then both save. A transaction around it doesn't help: PostgreSQL doesn't show you what somebody else has not finished saving.
 
 A popular answer is to put both steps into one statement:
 
