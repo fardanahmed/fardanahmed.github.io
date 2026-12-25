@@ -13,9 +13,9 @@ On the page it looks right. In the text the hyphen has turned into a soft hyphen
 queue­lite
 ```
 
-[pypdf.txt, line 16](https://github.com/fardanahmed/one-column/blob/b2580f1ac3c7248bae9f18bce527999f3006faa8/measure/latex/output/awesome-cv/pypdf.txt#L16)
+[pypdf.txt, line 16](https://github.com/fardanahmed/one-column/blob/649e4892581a27d1e7f819d5e7b7b9875d553735/measure/latex/output/awesome-cv/pypdf.txt#L16)
 
-If your resume says "full-stack" or "front-end", the same thing happens to those.
+If your resume says "full-stack" or "front-end", the same thing happens to those. In the sample PDF of the template itself it is "open-source" and "start-up".
 
 I had tested [two-column resumes](/writing/two-column-resume/) in this way before, with files from a word processor and a browser. This time I took the ten English LaTeX resume templates I found with more than 1,000 stars, and put the same made-up resume into each.
 
@@ -51,7 +51,7 @@ BackendDeveloper-ExampleLogistics March2024-present
 ·Wrote210automatedtestsandaloadtestthatrunsbeforeeveryrelease.
 ```
 
-[pdfplumber.txt, lines 8 to 10](https://github.com/fardanahmed/one-column/blob/b2580f1ac3c7248bae9f18bce527999f3006faa8/measure/latex/output/latexcv-classic/pdfplumber.txt#L8-L10)
+[pdfplumber.txt, lines 8 to 10](https://github.com/fardanahmed/one-column/blob/649e4892581a27d1e7f819d5e7b7b9875d553735/measure/latex/output/latexcv-classic/pdfplumber.txt#L8-L10)
 
 It did that to eight of the thirteen files. In six of them a search for "Backend Developer" finds nothing.
 
@@ -64,19 +64,27 @@ Github github.com/alexrivera MOBILE-ALT +1 555 0100 @ alex.rivera@example.com Ma
 SUITCASE EXPERIENCE
 ```
 
-[PDF.js.txt, lines 3 and 4](https://github.com/fardanahmed/one-column/blob/b2580f1ac3c7248bae9f18bce527999f3006faa8/measure/latex/output/yaac/PDF.js.txt#L3-L4)
+[PDF.js.txt, lines 3 and 4](https://github.com/fardanahmed/one-column/blob/649e4892581a27d1e7f819d5e7b7b9875d553735/measure/latex/output/yaac/PDF.js.txt#L3-L4)
 
 A program that looks for a heading called "Experience" may not take "Suitcase experience" for one. Mine didn't. [One Column](https://fardanahmed.github.io/one-column/), my own checker, said about this file: "No heading called Experience or Education."
 
 ## Two repairs
 
-For Awesome-CV it is one word. Open `awesome-cv.cls`, find `Renderer=HarfBuzz` and write `Renderer=Node`. I built both versions and compared the pages: not one pixel changed, and "queue-lite" was "queue-lite" again in all eleven. This is how the script makes the second version:
+For Awesome-CV the reason is hidden deep. In its font, Source Sans 3, the hyphen and the soft hyphen share one shape, and the program that loads the font writes the wrong one of them into the PDF. These lines above `\documentclass` put it right:
 
-```python
-        (root / "awesome-cv-node.cls").write_text(text_of_class.replace("Renderer=HarfBuzz", "Renderer=Node"), encoding="utf-8")
+```latex
+\directlua{luatexbase.add_to_callback("luaotfload.patch_font_unsafe", function(font)
+  local data = type(font) == "table" and font.hb and font.hb.shared
+  local hyphen = data and data.unicodes[0x2D]
+  if hyphen then data.nominals[hyphen] = 0x2D end
+end, "a hyphen stays a hyphen")}
 ```
 
-[build.py, line 73](https://github.com/fardanahmed/one-column/blob/b2580f1ac3c7248bae9f18bce527999f3006faa8/measure/latex/build.py#L73)
+[build.py, lines 25 to 29](https://github.com/fardanahmed/one-column/blob/649e4892581a27d1e7f819d5e7b7b9875d553735/measure/latex/build.py#L25-L29)
+
+I compared the pages with and without them: not one pixel changed, and "queue-lite" was "queue-lite" again in all eleven. The template's own sample went from 46 soft hyphens to none.
+
+My first repair was shorter and wrong. `Renderer=Node` in `awesome-cv.cls` brings the hyphens back too, but the job titles are set in small capitals, and "Backend Developer" was then read as "BACKEND DEVELOPER".
 
 For the spaces there is a switch, if your template is built with pdfLaTeX. Put this line above `\documentclass`:
 
@@ -84,7 +92,7 @@ For the spaces there is a switch, if your template is built with pdfLaTeX. Put t
 \AddToHook{begindocument}{\pdfinterwordspaceon}
 ```
 
-[build.py, line 22, does the same](https://github.com/fardanahmed/one-column/blob/b2580f1ac3c7248bae9f18bce527999f3006faa8/measure/latex/build.py#L22)
+[build.py, line 22, does the same](https://github.com/fardanahmed/one-column/blob/649e4892581a27d1e7f819d5e7b7b9875d553735/measure/latex/build.py#L22)
 
 After that pdfplumber read latexcv like this:
 
@@ -94,7 +102,7 @@ Backend Developer - Example Logistics March 2024 - present
 · Wrote 210 automated tests and a load test that runs before every release.
 ```
 
-[pdfplumber.txt, lines 8 to 10](https://github.com/fardanahmed/one-column/blob/b2580f1ac3c7248bae9f18bce527999f3006faa8/measure/latex/output/latexcv-classic-spaces/pdfplumber.txt#L8-L10)
+[pdfplumber.txt, lines 8 to 10](https://github.com/fardanahmed/one-column/blob/649e4892581a27d1e7f819d5e7b7b9875d553735/measure/latex/output/latexcv-classic-spaces/pdfplumber.txt#L8-L10)
 
 It isn't free of side effects. pdfminer.six got 16 of 19 pieces right without the switch, and 12 with it. I would use it only if your own file needs it.
 
@@ -110,7 +118,7 @@ python -c "import pypdf; print(pypdf.PdfReader('resume.pdf').pages[0].extract_te
 python -c "import pdfplumber; print(pdfplumber.open('resume.pdf').pages[0].extract_text())"
 ```
 
-[measure/read.py has the same two calls](https://github.com/fardanahmed/one-column/blob/b2580f1ac3c7248bae9f18bce527999f3006faa8/measure/read.py#L30-L46)
+[measure/read.py has the same two calls](https://github.com/fardanahmed/one-column/blob/649e4892581a27d1e7f819d5e7b7b9875d553735/measure/read.py#L30-L46)
 
 Look for glued words, for words you never wrote, and search for something with a hyphen in it.
 
@@ -118,4 +126,4 @@ Look for glued words, for words you never wrote, and search for something with a
 
 I tested no applicant tracking system. Which program each of them uses to read a PDF is mostly not public, so "ATS friendly" can only mean that the common ones get it right. It was one short resume on one page. mcdowell-cv doesn't build with the LaTeX of November 2026, not even its own sample, so I used the one of June 2025 for it.
 
-The [files, the output and the scripts](https://github.com/fardanahmed/one-column/tree/b2580f1ac3c7248bae9f18bce527999f3006faa8/measure/latex) are there if you want to try yours.
+The [files, the output and the scripts](https://github.com/fardanahmed/one-column/tree/649e4892581a27d1e7f819d5e7b7b9875d553735/measure/latex) are there if you want to try yours.
