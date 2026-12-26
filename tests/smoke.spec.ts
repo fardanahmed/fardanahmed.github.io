@@ -227,11 +227,25 @@ test('an article on a wide screen has a card beside it that stays in view and ne
   await expect(card).toBeHidden();
 });
 
+test('in the price table a name and its price stand on one line', async ({ page }) => {
+  await page.goto('/paper-forms-to-data/');
+  const off = await page.locator('.prose tbody tr:has(a)').evaluateAll((rows) => rows.map((row) => {
+    const [name, price] = [row.querySelector('a')!.firstChild!, row.lastElementChild!.firstChild!].map((text) => {
+      const range = document.createRange();
+      range.selectNodeContents(text);
+      return range.getBoundingClientRect().top;
+    });
+    return Math.round(name! - price!);
+  }));
+  expect(off.length).toBeGreaterThan(2);
+  expect(new Set(off)).toEqual(new Set([0]));
+});
+
 test('links that stand alone are tall enough to tap, and the footer has the menu', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 780 });
   for (const path of ['/', '/projects/', '/writing/', '/writing/six-people-one-slot/', '/paper-forms-to-data/']) {
     await page.goto(path);
-    const low = await page.locator('.list h2 a, .list .open a, .back a, .foot a, .top a, .where a, .acts a, .work h2 a, .work h3 a, .also h3 a, .posts h3 a, .prose tbody th a, .prose td:first-child a, .prose pre + p > a:only-child').evaluateAll((all) =>
+    const low = await page.locator('.list h2 a, .list .open a, .back a, .foot a, .top a, .where a, .acts a, .work h2 a, .work h3 a, .also h3 a, .posts h3 a, .small h3 a, .prose tbody th a, .prose td:first-child a, .prose pre + p > a:only-child').evaluateAll((all) =>
       all.filter((a) => a.getBoundingClientRect().height > 0 && a.getBoundingClientRect().height < 44).map((a) => `${a.textContent} ${a.getBoundingClientRect().height}`),
     );
     expect(low, path).toEqual([]);
