@@ -229,6 +229,16 @@ projects.sort((a, b) => (first.indexOf(a.slug) + 1 || 9) - (first.indexOf(b.slug
 // `measured`: a test series with an article of its own. The home page leaves those to the articles.
 export const smaller: { name: string; text: string; href?: string; measured?: true }[] = [
   {
+    name: 'Rules or model',
+    text: 'The totals of 100 receipts. A language model on my own computer got 92 right, 35 lines of plain rules got 82. When the two disagree, a person should look.',
+    href: 'https://github.com/fardanahmed/rules-or-model',
+  },
+  {
+    name: 'Chrome or Obscura',
+    text: 'Can a new browser for AI agents replace Chrome in my tests? On this site 72 of 89 pass, with about a third of the memory. Most tests of my file tools stop.',
+    href: 'https://github.com/fardanahmed/chrome-or-obscura',
+  },
+  {
     name: 'Cloud and code audit, ReliablyME',
     text: 'Audited the Azure account and 56 repositories, then planned the move of 8+ servers. The findings stay with the company.',
   },
@@ -251,7 +261,7 @@ export const smaller: { name: string; text: string; href?: string; measured?: tr
   },
   {
     name: 'No double booking',
-    text: 'Ten people want one room at the same moment. Nine ways to stop it in PostgreSQL, 500 times each. Four of them let two people in.',
+    text: 'Ten people want one room at the same moment. Nine ways to save the booking in PostgreSQL and eight in SurrealDB, 500 times each. Four and five of them let two people in.',
     href: 'https://github.com/fardanahmed/no-double-booking',
     measured: true,
   },
