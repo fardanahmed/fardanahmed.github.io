@@ -173,9 +173,9 @@ export const projects: Project[] = [
   {
     slug: 'review-desk',
     name: 'Review Desk',
-    line: 'Software reads the document. A person checks only what it wasn\'t sure about.',
+    line: 'Software reads the document. A person checks what it wasn\'t sure about.',
     description:
-      'How I built Review Desk, for documents that Textract, Azure, Google or Tesseract has read. A person checks only the fields the software was unsure of.',
+      'How I built Review Desk, for documents that Textract, Azure, Google or Tesseract has read. A person checks the fields the software was unsure of.',
     problem: [
       'Software that reads forms gets some fields wrong. It says how sure it is about each one, and somebody still needs a screen to check the doubtful ones. Amazon had such a screen and has closed it to new customers.',
     ],

@@ -40,6 +40,8 @@ for (const p of pages) {
     // The picture a shared link shows must exist.
     const image = new URL((await page.locator('meta[property="og:image"]').getAttribute('content'))!).pathname;
     expect((await page.request.get(image)).headers()['content-type']).toBe('image/png');
+    // A link in the header that stays on the page has a place to go.
+    for (const id of await page.locator('.top a[href^="#"]').evaluateAll((all) => all.map((a) => a.getAttribute('href')!))) await expect(page.locator(id), id).toHaveCount(1);
     expect(errors).toEqual([]);
   });
 }
@@ -225,11 +227,25 @@ test('an article on a wide screen has a card beside it that stays in view and ne
   await expect(card).toBeHidden();
 });
 
+test('in the price table a name and its price stand on one line', async ({ page }) => {
+  await page.goto('/paper-forms-to-data/');
+  const off = await page.locator('.prose tbody tr:has(a)').evaluateAll((rows) => rows.map((row) => {
+    const [name, price] = [row.querySelector('a')!.firstChild!, row.lastElementChild!.firstChild!].map((text) => {
+      const range = document.createRange();
+      range.selectNodeContents(text);
+      return range.getBoundingClientRect().top;
+    });
+    return Math.round(name! - price!);
+  }));
+  expect(off.length).toBeGreaterThan(2);
+  expect(new Set(off)).toEqual(new Set([0]));
+});
+
 test('links that stand alone are tall enough to tap, and the footer has the menu', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 780 });
-  for (const path of ['/', '/projects/', '/writing/', '/writing/six-people-one-slot/']) {
+  for (const path of ['/', '/projects/', '/writing/', '/writing/six-people-one-slot/', '/paper-forms-to-data/']) {
     await page.goto(path);
-    const low = await page.locator('.list h2 a, .list .open a, .back a, .foot a, .top a, .where a, .acts a').evaluateAll((all) =>
+    const low = await page.locator('.list h2 a, .list .open a, .back a, .foot a, .top a, .where a, .acts a, .work h2 a, .work h3 a, .also h3 a, .posts h3 a, .small h3 a, .prose tbody th a, .prose td:first-child a, .prose pre + p > a:only-child').evaluateAll((all) =>
       all.filter((a) => a.getBoundingClientRect().height > 0 && a.getBoundingClientRect().height < 44).map((a) => `${a.textContent} ${a.getBoundingClientRect().height}`),
     );
     expect(low, path).toEqual([]);
@@ -348,6 +364,13 @@ for (const path of ['/', '/projects/nexushq/', '/writing/six-people-one-slot/'])
       await expect(page.locator('#contact')).toBeInViewport();
       await expect(page.getByRole('link', { name: 'Read my resume (PDF)' })).toBeInViewport();
     });
+
+test('on the privacy page "Write to me" leads to the contact block of the home page', async ({ page }) => {
+  await page.goto('/privacy/');
+  await page.getByRole('banner').getByRole('link', { name: 'Write to me' }).click();
+  await expect(page).toHaveURL(/\/#contact$/);
+  await expect(page.locator('#contact')).toBeInViewport();
+});
 
 test('every article says how AI was used, as About does, and its code samples start at the left edge', async ({ page }) => {
   for (const { path } of published) {

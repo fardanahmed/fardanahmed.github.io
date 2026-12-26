@@ -46,7 +46,7 @@ main { overflow-x: clip; }
 .foot { padding-block: 1.5rem 3rem; font-size: 1rem; color: var(--quiet); }
 @media (max-width: 44.99rem) { .foot ul { gap: 0 min(1.1rem, 3.4vw); } }
 /* Links that stand alone get a touch area of 44 px. Links inside a sentence stay as they are. */
-.foot a, .acts a:not(.btn), .list .open a, .back a, .card li a, .prose tbody th a { display: inline-block; padding-block: 0.625rem; }
+.foot a, .acts a:not(.btn), .list .open a, .back a, .card li a, .prose pre + p > a:only-child { display: inline-block; padding-block: 0.625rem; }
 
 /* Buttons. A press goes down. */
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; max-width: 100%; padding: 0.5rem min(1.4rem, 6vw); border-radius: 0.625rem; background: var(--desk); color: var(--ink); font-weight: 680; text-align: center; text-decoration: none; overflow-wrap: anywhere; transition: translate 0.12s, background-color 0.12s, box-shadow 0.12s; box-shadow: inset 0 0 0 1.5px var(--ink), 0 0.2rem 0 var(--ink); }
@@ -279,7 +279,7 @@ main { overflow-x: clip; }
 .list.big > div { grid-template-columns: minmax(0, 1fr); padding-block: 1.6rem 1.5rem; }
 .list.big h2 { font-size: min(clamp(1.625rem, 1.2rem + 1.3vw, 2.25rem), 8vw); line-height: 1.12; }
 /* The link stays inline: an inline block would put the row's baseline on the last line of a long title, and the text beside it would hang low. */
-.list.big h2 a { padding-block: 0.625rem; }
+.list.big h2 a, .work :is(h2, h3) a, .also h3 a, .posts h3 a, .small h3 a { padding-block: 0.625rem; }
 .list.big p { max-width: 44rem; }
 .list.big h2 { padding-bottom: 0.3rem; }
 .list.big .quiet { font-size: 1rem; }
@@ -366,6 +366,8 @@ main { overflow-x: clip; }
 .prose table { width: 100%; border-collapse: collapse; background: #fff; font-variant-numeric: tabular-nums; }
 .prose :is(th, td) { padding: 0.7rem min(1.25rem, 4vw); border-top: 1px solid var(--line); text-align: left; vertical-align: top; font-weight: 400; }
 .prose thead th { border-top: 0; font-weight: 700; }
+/* Inline too, so that a name stays on one line with its price. */
+.prose tbody :is(th, td:first-child) a { padding-block: 0.75rem; }
 /* On a phone each row of a table becomes a small block. */
 @media (max-width: 480px) {
   .prose :is(table, thead, tbody, tr, th, td) { display: block; }
